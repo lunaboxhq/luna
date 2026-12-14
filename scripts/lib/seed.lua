@@ -11,6 +11,11 @@ local stamp = require("scripts.lib.stamp")
 
 local seed = {}
 
+-- Removes a path if there is one (a missing path is not an error; a link is a path even when it dangles).
+local function remove(path, opts)
+  if fs.exists(path) or fs.readlink(path) then assert(fs.remove(path, opts)) end
+end
+
 ---scripts/seed.lock -> `{version, name, commit, arch = {[arch] = {url, sha256, bytes}}}`.
 ---@return table
 function seed.lock()
@@ -45,7 +50,7 @@ function seed.fetch()
   local file = ".downloads/seed/" .. info.url:match("[^/]*$")
   backend.download(info.url, info.sha256, file,
     "the seed " .. lock.name .. " (" .. lock.version .. ", " .. seed.arch() .. ")")
-  assert(fs.remove(dir, { recursive = true }))
+  remove(dir, { recursive = true })
   -- (the tarball holds one directory)
   local report, err = archive.extract(file, dir, { strip = 1, max = 8 * 1024 * 1024 * 1024 })
   if not report then run.die("the seed does not unpack: " .. tostring(err)) end
@@ -65,13 +70,13 @@ function seed.gen0(opts)
   local want = assert(stamp.sha256_file(dir .. "/luna"))
   local have = fs.is_file("build/gen0/luna") and stamp.sha256_file("build/gen0/luna")
   if have ~= want then
-    assert(fs.remove("build/gen0/luna"))
+    remove("build/gen0/luna")
     assert(fs.copy(dir .. "/luna", "build/gen0/luna"))
   end
   for _, name in ipairs({ "clang", "clang++" }) do
     local link = "build/gen0/" .. name
     if fs.readlink(link) ~= "luna" then
-      assert(fs.remove(link))
+      remove(link)
       assert(fs.symlink("luna", link))
     end
   end
@@ -81,7 +86,7 @@ function seed.gen0(opts)
   local sha = seed.lock().arch[seed.arch()].sha256 .. "\n"
   if not (fs.is_file(mark) and fs.read(mark) == sha and fs.is_dir("lib/luna/targets")) then
     for _, sub in ipairs({ "lib/luna/targets", "lib/clang" }) do
-      assert(fs.remove(sub, { recursive = true }))
+      remove(sub, { recursive = true })
       assert(fs.mkdir(sub:match("^(.*)/[^/]*$"), { parents = true }))
       assert(fs.copy(dir .. "/" .. sub, sub, { recursive = true }))
     end
