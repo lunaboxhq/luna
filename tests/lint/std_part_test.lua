@@ -21,7 +21,7 @@ end
 local function reports(out)
   local lines = {}
   for line in out:gmatch("[^\n]+") do
-    if not line:find("^luna lint:") then lines[#lines + 1] = line end
+    if not line:find("^● ") then lines[#lines + 1] = line end
   end
   return lines
 end
