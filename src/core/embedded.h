@@ -21,8 +21,8 @@
 
 /* Lua modules embedded in luna as source: the internal `luna.*` ones (the
  * `luna build` pipeline, src/cmd/build/) and the `@std.*` ones written in Lua
- * (src/std/<name>/<name>.lua). xmake generates the table
- * (scripts/xmake/embed_lua.lua), sorted by name, and it ends with an
+ * (src/std/<name>/<name>.lua). `luna build` generates the table
+ * (scripts/lib/embed_lua.lua), sorted by name, and it ends with an
  * entry whose name is NULL. */
 struct luna_embedded_lua {
     const char *name;      /* name for require: "luna.cmd.build.cli", "@std.test" */

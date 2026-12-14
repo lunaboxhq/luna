@@ -21,7 +21,7 @@
 #include "lua.h"
 
 /* LPeg's re module (re.lua, fetched with LPeg, unchanged) as bytes, so a
- * binary never reads it from disk (scripts/xmake/lpeg.lua writes it). */
+ * binary never reads it from disk (scripts/lib/gen/lpeg.lua writes it). */
 #include "re_lua.h"
 
 int luaopen_lpeg(lua_State *L);

@@ -3,7 +3,7 @@
 
 [package]
 name = "luna"
-version = "0.2.1"
+version = "0.2.2"
 description = "A Lua 5.1 runtime and toolchain in one static binary"
 
 [build]
@@ -36,7 +36,7 @@ luna = ["test"]
 
 [tasks.fmt]
 desc = "Lua in luna's style (luna fmt --check)"
-luna = ["fmt", "--check", "src", "scripts", "tests", "xmake.lua"]
+luna = ["fmt", "--check", "src", "scripts", "tests"]
 
 [tasks.lint]
 desc = "luna lint over @std, which must stay at no errors"
@@ -74,13 +74,13 @@ script = "scripts/tasks/tour.lua"
 desc = "LuaLS for another target: luna task luals -- aarch64 (the host's is part of `luna build`)"
 script = "scripts/tasks/luals.lua"
 
+[tasks.frontend]
+desc = "luna's own C as a list a shell can compile (build/gen/frontend.units), for the first luna of docker's gen 0"
+script = "scripts/tasks/frontend.lua"
+
 [tasks.bootstrap]
 desc = "gen 1 -> 2 -> 3, gen 2 == gen 3 byte for byte, then the quick tests with gen 3"
 script = "scripts/tasks/bootstrap.lua"
-
-[tasks.parity]
-desc = "The xmake path and the luna path agree (run after xmake): units, trees, quick tests with both"
-script = "scripts/tasks/parity.lua"
 
 [tasks.check]
 desc = "A checkpoint: fmt, lint, every suite, then the bootstrap"
@@ -91,8 +91,8 @@ desc = "luna build"
 luna = ["build"]
 
 [tasks.all]
-desc = "prepare, compile, tour: what `xmake` and `xmake tour` build together"
-depends = ["prepare", "compile", "tour"]
+desc = "prepare, gen0, compile, tour: luna, its mirrors, LuaLS and the documentation site"
+depends = ["prepare", "gen0", "compile", "tour"]
 
 [tasks.clean]
 desc = "Delete the tests' cache and logs (build/tests); `-- all` also build/ (not gen 0)"

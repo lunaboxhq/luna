@@ -94,7 +94,7 @@ installers' options.
 
 ### From source
 
-The only host requirement is **[xmake](https://xmake.io)**. See
+The only host requirement is a luna: a release, from above. See
 [Building from source](#building-from-source).
 
 ## A short tour
@@ -362,27 +362,30 @@ error (`E0413`), never at run time.
 
 ## Building from source
 
-The only host requirement is **[xmake](https://xmake.io)**.
+luna is built by luna. The only host requirement is a luna release (the seed's way
+in); nothing else, no other build tool and no compiler from your system.
 
 ```sh
 git clone https://github.com/wux4an/luna
 cd luna
-xmake                     # ./luna (the first build takes a long time)
-xmake smoke               # the tests the changes reach (every test: xmake smoke all)
+luna task all             # ./luna (the first build takes a long time)
+luna task smoke           # the tests the changes reach (every test: luna task smoke -- all)
 ```
 
-The first build downloads the seed (Alba, checked against the sha256 pinned in
-[`scripts/seed.lock`](scripts/seed.lock)), makes luna's backend (LLVM, Clang and
-LLD) from Alpine's packages and LLVM's sources, and builds luna with it. There is
-also a second path with the same result, written in luna itself: `luna build` in the
-repository, with `luna task prepare` and `luna task gen0` before it.
+`luna task all` fetches the pinned sources (`luna task prepare`), downloads the seed
+(Alba, checked against the sha256 pinned in [`scripts/seed.lock`](scripts/seed.lock))
+and makes luna's backend (LLVM, Clang and LLD) from Alpine's packages and LLVM's
+sources (`luna task gen0`), builds luna with it (`luna build`) and builds the
+documentation site (`luna task tour`). With no luna at all, `sh scripts/seed.sh`
+unpacks the seed into `build/seed/`.
 
-`xmake bootstrap` (or `luna task bootstrap`) rebuilds luna with itself and checks
-that generations 2 and 3 are byte-identical.
+`luna task bootstrap` rebuilds luna with itself and checks that generations 2 and 3
+are byte-identical.
 
-**Docker** is not needed. It stays as the one way to build luna from nothing, with
-no earlier luna (`xmake f --gen0=docker`), and a weekly workflow checks that it
-gives the same luna as the seed.
+**Docker** is not needed. It stays as the one way to make generation 0 from nothing,
+with no earlier luna (`luna task gen0 -- --docker`, then `scripts/gen0/frontend.sh`
+compiles the first luna), and a weekly workflow checks that it gives the same luna
+as the seed.
 
 ## How it works
 

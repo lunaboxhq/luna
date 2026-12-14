@@ -8,7 +8,7 @@ local test = require("@std.test")
 
 test("LPeg's own test suite", function()
   local source = assert(fs.read("build/testdata/lpeg/test.lua"),
-    "LPeg's tests missing: build with xmake, run from the root")
+    "LPeg's tests missing: run `luna task prepare`, then from the root")
   -- Its first line is a shebang, which Lua's loadstring does not accept.
   local chunk = assert(loadstring(source:gsub("^#[^\n]*", ""), "@lpeg/test.lua"))
   local printed = {}

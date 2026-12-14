@@ -24,7 +24,7 @@ The alternative is the usual design, where a compiler driver calls the system's 
 
 ## The cost
 
-The executable is large. You build it once, from source, with xmake and Docker. After that, it needs nothing else to run: keep it with its `lib/` directory and it works. The first build of a program for a target can take minutes, because luna compiles every standard module the program uses for that target. Later builds reuse the cache.
+The executable is large. You install it once, from a release or built from source with `luna task all`. After that, it needs nothing else to run: keep it with its `lib/` directory and it works. The first build of a program for a target can take minutes, because luna compiles every standard module the program uses for that target. Later builds reuse the cache.
 
 ## The parts of the binary
 

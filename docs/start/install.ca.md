@@ -116,7 +116,7 @@ Luna és un programa estàtic. No necessita res més a la teva màquina i no fa 
 
 ## Compila des del codi font
 
-Necessites un programa: **xmake**, l'eina de compilació. Instal·la'l des de [xmake.io](https://xmake.io). `xmake` compila luna a Linux; per a macOS i Windows, fes servir una versió publicada.
+Necessites un programa: un luna. Qualsevol versió publicada serveix (instal·la-la amb una de les maneres anteriors). Luna es compila amb luna, i no cal res més: ni cap altra eina de compilació ni cap compilador del teu sistema. Compilar des del codi font funciona a Linux; per a macOS i Windows, fes servir una versió publicada.
 
 1. Clona el repositori i entra-hi.
 
@@ -128,10 +128,12 @@ Necessites un programa: **xmake**, l'eina de compilació. Instal·la'l des de [x
 2. Compila luna.
 
    ```sh
-   xmake
+   luna task all
    ```
 
-   La primera compilació triga molt. Descarrega la llavor, que és la versió Alba (0.1.0), i la comprova amb la suma fixada a `scripts/seed.lock`. Després la llavor compila el backend de luna, que és LLVM, Clang i LLD, a partir dels paquets d'Alpine i del codi font de LLVM, i compila luna amb ell. Les compilacions següents reutilitzen aquesta feina.
+   La primera compilació triga molt. `luna task prepare` descarrega les fonts fixades i genera les taules. `luna task gen0` descarrega la llavor, que és la versió Alba (0.1.0), i la comprova amb la suma fixada a `scripts/seed.lock`; després la llavor compila el backend de luna, que és LLVM, Clang i LLD, a partir dels paquets d'Alpine i del codi font de LLVM. `luna build` compila luna amb ell, i `luna task tour` compila el lloc de documentació de luna. Les compilacions següents reutilitzen aquesta feina. Si no necessites el lloc, executa `luna task prepare gen0 compile`.
+
+   Si no tens cap luna, `sh scripts/seed.sh` descarrega i descomprimeix la llavor a `build/seed/`; fes servir `build/seed/luna` en lloc de `luna`.
 
 3. Comprova la versió.
 
@@ -143,9 +145,9 @@ Necessites un programa: **xmake**, l'eina de compilació. Instal·la'l des de [x
    luna 0.2.1 creciente (<commit>)
    ```
 
-`xmake` escriu l'executable a `./luna`, a l'arrel del repositori. L'executable pesa uns 257 MiB, perquè el compilador hi va dins. Una compilació des d'un commit que no és una versió publicada diu `creciente` (creixent) en lloc del nom de la versió.
+`luna build` escriu l'executable a `./luna`, a l'arrel del repositori. L'executable pesa uns 257 MiB, perquè el compilador hi va dins. Una compilació des d'un commit que no és una versió publicada diu `creciente` (creixent) en lloc del nom de la versió.
 
-Docker no cal. És una manera més de compilar luna, des de zero i sense cap luna anterior: `xmake f --gen0=docker`. És com el projecte comprova que la llavor és honesta.
+Docker no cal. És una manera més de fer la generació 0, des de zero i sense cap luna anterior: `luna task gen0 -- --docker`. És com el projecte comprova que la llavor és honesta.
 
 ## Targets
 
@@ -163,6 +165,6 @@ Els bundles amb la biblioteca C, les seves capçaleres i les biblioteques de run
 
 ## Executa les proves (opcional)
 
-`xmake smoke` executa totes les proves. Les proves s'executen amb un entorn buit, així que demostren que luna no necessita res del teu sistema. L'execució triga una estona.
+`luna task smoke -- all` executa totes les proves. Les proves s'executen amb un entorn buit, així que demostren que luna no necessita res del teu sistema. L'execució triga una estona.
 
 Següent: [El teu primer programa](hello.md).

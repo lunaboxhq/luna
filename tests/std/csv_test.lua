@@ -50,7 +50,8 @@ test.describe("decode", function()
   end)
 
   test("csv-spectrum", function()
-    local names = assert(fs.list(SPECTRUM .. "/csvs"), "csv-spectrum missing: build with xmake, run from the root")
+    local names = assert(fs.list(SPECTRUM .. "/csvs"),
+      "csv-spectrum missing: run `luna task prepare`, then from the root")
     test.ok(#names >= 11)
     for _, name in ipairs(names) do
       local base = name:match("^(.*)%.csv$")

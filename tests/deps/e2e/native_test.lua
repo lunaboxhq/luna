@@ -82,7 +82,7 @@ test("run, run <file>, test, build: the module is compiled with its defines and 
   test.eq({ run.code, run.stdout }, { 0, "13\thelper\n" }, run.stderr)
 end)
 
--- (the other targets' bundles are installed only where `xmake bundle <arch>` ran)
+-- (the other targets' bundles are installed only where `luna task bundle -- <arch>` ran)
 local prefix = require("@std.env").executable():match("^(.*)/[^/]*$")
 local cross = fs.is_dir(prefix .. "/lib/luna/targets/aarch64-unknown-linux-musl")
   and fs.is_dir(prefix .. "/lib/luna/targets/riscv64-unknown-linux-musl")

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Smoke tests of ./luna. Runs with an empty environment (no PATH): proves
-# that luna uses nothing from the system. Usage: xmake smoke   (or sh tests/compiler/smoke.sh)
+# that luna uses nothing from the system. Usage: luna task smoke (or sh tests/compiler/smoke.sh)
 # LUNA=<path> tests another binary (e.g. a bootstrap generation).
 set -u
 root="$(cd "$(dirname "$0")/../.." && pwd)"

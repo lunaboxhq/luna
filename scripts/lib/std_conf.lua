@@ -1,9 +1,7 @@
 -- How a native @std module (src/std/<name>/) is compiled: every .c of the module
 -- and of its deps/<lib>/ (not under included/), each deps/<lib>/ (and its
 -- included/) an include path, and the defines, include paths and sources of an
--- optional build.conf (internals/specs/std-conventions.md). The luna path's
--- twin of scripts/xmake/std_build.lua; `luna task parity` compares the
--- translation units the two make.
+-- optional build.conf (internals/specs/std-conventions.md).
 
 local std_conf = {}
 
@@ -63,7 +61,7 @@ end
 
 -- The per-system rule (internals/specs/native-per-os.md): a module's own file `<part>_<system>.c` (system: linux,
 -- darwin, windows, posix = linux and darwin) is compiled only for that system's targets; any other file compiles
--- everywhere. src/cmd/build/runtime.lua (std_for_system) and scripts/xmake/std_build.lua apply the same rule.
+-- everywhere. src/cmd/build/runtime.lua (std_for_system) applies the same rule.
 local SYSTEM_FILES = {
   linux = { linux = true, posix = true },
   macos = { darwin = true, posix = true },

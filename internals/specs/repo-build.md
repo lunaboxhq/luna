@@ -1,5 +1,7 @@
 # Spec: luna's repository as a luna project
 
+> **Superseded (0.2.2):** xmake is gone. luna is built only by luna: see [luna-only-build.md](luna-only-build.md). What follows is the history of the luna path and of its parity with xmake; its decisions about xmake describe what was true then.
+
 Status: **implemented** (2026-11-10; Decisions 11-18 are the approval, 19-23 what the work found).
 Measured on 3 cores: a full `luna build` (luna, mirrors and LuaLS) about 4.5 minutes; a rebuild after
 an edit of a `src/cmd` Lua file about 1 minute; a no-op `luna build` about 4 seconds (gap 2, a

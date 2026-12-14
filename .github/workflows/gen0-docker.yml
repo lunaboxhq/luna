@@ -1,11 +1,15 @@
-# The from-nothing check of the seed (internals/specs/release-pipeline.md, phase 5). Every luna is built from the
-# seed (scripts/seed.lock, the release Alba) and the backend `luna task backend` makes; docker's gen 0 (Alpine's
-# static LLVM, LLD built from source, scripts/gen0/) is the one way to build luna with no earlier luna. Weekly and by
-# hand this workflow builds both and checks that they give the same luna:
+# The from-nothing check of the seed (internals/specs/release-pipeline.md, phase 5, and luna-only-build.md). Every luna
+# is built from the seed (scripts/seed.lock, the release Alba) and the backend `luna task backend` makes; docker's gen 0
+# (Alpine's static LLVM, LLD built from source, scripts/gen0/build.sh with the container's own compiler) is the one way
+# to build luna with no earlier luna. Its first luna (gen 1) is compiled by gen 0's clang with scripts/gen0/frontend.sh
+# (no xmake, no luna compiles anything: a luna of the other job only fetches the sources and writes the list of files),
+# then `luna build` and `luna task bootstrap` take over. Weekly and by hand this workflow builds both and checks that
+# they give the same luna:
 #
 #   seed ── luna from the seed, its backend, the bootstrap (gen 2 == gen 3)
-#     └── docker ── luna from docker's gen 0, its own bootstrap (gen 2 == gen 3), then the bootstrap again
-#                   linked with the seed path's backend: gen 2 must equal the seed path's gen 2 byte for byte
+#     └── docker ── luna from docker's gen 0 (gen 1 by the shell script), its own bootstrap (gen 2 == gen 3), then the
+#                   bootstrap again linked with the seed path's backend: gen 2 must equal the seed path's gen 2
+#                   byte for byte
 #
 # (The backends themselves are different files, made by different compilers: the check is that the luna each
 # compiler builds is the same bytes, so both bootstraps link the same backend.) A difference fails the run.
@@ -29,7 +33,6 @@ permissions:
 
 env:
   LUNA_JOBS: 2
-  XMAKE_VERSION: 3.0.9
 
 jobs:
   seed:
@@ -42,10 +45,6 @@ jobs:
         run: |
           (sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL &)
           df -h /
-      - name: Install xmake
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: ${{ env.XMAKE_VERSION }}
       # (the backend's objects: they are the long part, and a week-old cache of the same sources is enough)
       - uses: actions/cache@v4
         with:
@@ -53,8 +52,14 @@ jobs:
             build/backend/x86_64-unknown-linux-musl/obj
             build/backend/tools
           key: backend-objects-x86_64-${{ hashFiles('scripts/backend.lock', 'scripts/alpine.lock', 'scripts/lib/backend.lua', 'scripts/lib/backend_units.lua', 'src/backend/**') }}
-      - name: Build luna (xmake, the seed)
-        run: xmake -y
+      - name: The seed
+        run: sh scripts/seed.sh
+      - name: Sources and tables
+        run: build/seed/luna task prepare
+      - name: Gen 0
+        run: build/seed/luna task gen0
+      - name: Build luna
+        run: build/gen0/luna build -q
       - name: Bootstrap (gen 2 == gen 3)
         run: LUNA_BOOTSTRAP_NOTESTS=1 ./luna task bootstrap
       - name: Keep what the other job compares
@@ -64,6 +69,8 @@ jobs:
           cp build/bootstrap/gen2/luna out/gen2
           sha256sum out/gen2 | tee out/gen2.sha256
           tar -C lib/luna -c --zstd -f out/host.tar.zst host
+          # the seed's luna with its lib/: the docker job runs the tasks that only fetch and write text with it
+          tar -C build -c --zstd -f out/seed.tar.zst seed
           ls -l out
       - uses: actions/upload-artifact@v4
         with:
@@ -84,28 +91,34 @@ jobs:
         run: |
           (sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL &)
           df -h /
-      - name: Install xmake
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: ${{ env.XMAKE_VERSION }}
       - uses: actions/download-artifact@v4
         with:
           name: seed-path
           path: seed-path
-      - name: Build gen 0's image
-        run: sh scripts/ci/gen0_image.sh
-      - name: Build luna (xmake, docker's gen 0)
-        run: LUNA_GEN0=docker xmake -y
-      # (xmake leaves no build/gen0.stamp, which the luna path's tasks want as the sign that gen 0 exists)
-      - name: Bootstrap with docker's own backend (gen 2 == gen 3)
-        run: |
-          echo "docker, by xmake" > build/gen0.stamp
-          LUNA_BOOTSTRAP_NOTESTS=1 ./luna task bootstrap
-      - name: Bootstrap with the seed path's backend
+      - name: Unpack the seed's luna (it fetches sources and writes text; it compiles nothing here)
         run: |
           set -eu
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends zstd
+          mkdir -p "$RUNNER_TEMP/prep"
+          tar -C "$RUNNER_TEMP/prep" --zstd -xf seed-path/seed.tar.zst
+      - name: Build gen 0's image
+        run: sh scripts/ci/gen0_image.sh
+      # gen 0 in the container: LLD from source, the backend and the host bundle, the gen 0 compiler
+      - name: Gen 0 (docker)
+        run: ${{ runner.temp }}/prep/seed/luna task gen0 -- --docker
+      - name: Sources and tables
+        run: |
+          ${{ runner.temp }}/prep/seed/luna task prepare
+          ${{ runner.temp }}/prep/seed/luna task frontend
+      # gen 1: the C of luna compiled by gen 0's clang, no xmake and no luna in the way
+      - name: Gen 1 (scripts/gen0/frontend.sh)
+        run: sh scripts/gen0/frontend.sh
+      - name: Bootstrap with docker's own backend (gen 2 == gen 3)
+        run: LUNA_BOOTSTRAP_NOTESTS=1 ./luna task bootstrap
+      - name: Bootstrap with the seed path's backend
+        run: |
+          set -eu
           cp -r lib/luna/host build/docker_host
           rm -rf lib/luna/host
           tar -C lib/luna --zstd -xf seed-path/host.tar.zst

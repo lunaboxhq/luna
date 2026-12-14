@@ -19,7 +19,7 @@ No. Luna contiene Clang, LLVM e LLD. Non esegue mai uno strumento del tuo sistem
 
 ## Posso scaricare una release?
 
-Non ancora. Luna non ha release già compilate. Compilalo dai sorgenti con xmake e Docker, come descrive il README del repository.
+Sì. Ogni versione ha un archivio per sistema, e un installer; [Installare luna](../start/install.md) li elenca. Puoi anche compilare luna dal codice sorgente con `luna task all`, come descrive il README del repository.
 
 ## Per quali sistemi può compilare luna?
 

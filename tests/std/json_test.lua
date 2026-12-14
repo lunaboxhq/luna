@@ -253,7 +253,7 @@ end)
 local KNOWN = {}
 
 test("JSONTestSuite: y_ accepted, n_ rejected", function()
-  local files = assert(fs.list(SUITE), "JSONTestSuite missing: build with xmake, run from the root")
+  local files = assert(fs.list(SUITE), "JSONTestSuite missing: run `luna task prepare`, then from the root")
   local counts, wrong = { y = 0, n = 0 }, {}
   for _, name in ipairs(files) do
     local kind = name:match("^([yn])_.*%.json$")

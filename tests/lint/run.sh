@@ -2,7 +2,7 @@
 # Tests of luna's error codes and `luna lint` (internals/specs/luna-lint.md):
 # tests/lint/*_test.lua with `luna test`, an empty environment and a cache
 # of its own; 180 s a file, as each starts LuaLS several times.
-# Usage: xmake smoke lint   (or sh tests/lint/run.sh). LUNA=<path> tests another binary.
+# Usage: luna task smoke -- lint (or sh tests/lint/run.sh). LUNA=<path> tests another binary.
 set -u
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 luna="${LUNA:-$root/luna}"

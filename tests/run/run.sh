@@ -1,6 +1,6 @@
 #!/bin/sh
 # Tests of `luna run`, the std.x alias, @std.test and @std.cc, with an empty environment.
-# Usage: xmake smoke   (or sh tests/run/run.sh). LUNA=<path> tests another binary.
+# Usage: luna task smoke (or sh tests/run/run.sh). LUNA=<path> tests another binary.
 set -u
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 cache="${LUNA_TEST_CACHE:-$root/build/tests/cache}" # shared by the tests (tests/README.md)

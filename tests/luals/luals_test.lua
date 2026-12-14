@@ -110,7 +110,7 @@ test("no path of this machine reaches the binary", function()
   test.ok(not bytes:find(PREFIX, 1, true), PREFIX)
 end)
 
--- The other targets (`xmake luals <arch>`), under qemu: a script inside
+-- The other targets (`luna task luals -- <arch>`), under qemu: a script inside
 -- the binary drives every native part (code_format, bee.lua, lpeglabel);
 -- LuaLS's own Lua is the same on every target. Each binary runs in a copy
 -- of the install's layout. `--check` is not used: it spawns itself, which
@@ -129,7 +129,7 @@ for _, triple in ipairs({ "aarch64-unknown-linux-musl", "riscv64-unknown-linux-m
   local arch = triple:match("^[^-]+")
   -- tests/luals/run.sh passes where qemu is (the tests have no PATH).
   local found = os.getenv("QEMU_" .. arch:upper())
-  local reason = not fs.is_file(binary) and ("no " .. binary .. ": xmake luals " .. arch)
+  local reason = not fs.is_file(binary) and ("no " .. binary .. ": luna task luals -- " .. arch)
     or not (found and found ~= "") and ("no qemu-" .. arch)
   if reason then
     test.skip(("%s under qemu (%s)"):format(triple, reason), function() end)

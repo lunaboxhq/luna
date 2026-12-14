@@ -33,18 +33,18 @@ src/cmd/main.c            luna's CLI: dispatches to the compiler and to the subc
 src/std/              @std.* modules (today @std.cc)
 scripts/gen0/         gen 0 Alpine container (Dockerfile + build.sh)
 scripts/target.sh     target bundles from Alpine packages
-tests/compiler/       compiler tests (xmake smoke)
+tests/compiler/       compiler tests (luna task smoke)
 tests/run/            tests of luna run and @std.cc
 deps/                 Lua 5.1.5 and argparse (fetched: scripts/deps.lock), compiled by luna itself
 ```
 
-Usage (the host only needs `xmake` and `docker`):
+Usage (the host only needs a luna: a release, or the seed `sh scripts/seed.sh` unpacks):
 
 ```text
-xmake                  builds ./luna
-xmake bundle <arch>    installs the <arch>-linux-musl target (aarch64, riscv64, ...)
-xmake smoke            tests
-xmake bootstrap        self-hosting: gen 1 -> gen 2 -> gen 3, checks gen 2 == gen 3
+luna task all                    builds ./luna (prepare, gen0, build, the documentation site)
+luna task bundle -- <arch>       installs the <arch>-linux-musl target (aarch64, riscv64, ...)
+luna task smoke                  tests
+luna task bootstrap              self-hosting: gen 1 -> gen 2 -> gen 3, checks gen 2 == gen 3
 ```
 
 ## Backend: built once, reused forever
@@ -93,7 +93,7 @@ message instead of silently switching versions. The `.apk` files stay in
 
 When the lock changes, gen 0 detects it (hash in `build/`) and regenerates
 LLD, the host bundle, the headers and the bundles; those of other
-architectures are reinstalled with `xmake bundle <arch>`. Clang's and the LLVM
+architectures are reinstalled with `luna task bundle -- <arch>`. Clang's and the LLVM
 tools' sources come from gen 0's clone of the new `llvm-tag`: nothing to copy.
 
 **Future improvement (after V1):** a CI job (e.g. GitHub Actions) that builds LLVM +
@@ -150,8 +150,8 @@ dispatches them by subcommand or by program name (`src/backend/tools.cpp`).
   interface LLVM uses for its own multicall binary. `argv[0]` picks the
   mode, as in LLVM: `ranlib` in `llvm-ar`, `strip` in `llvm-objcopy`,
   `readelf` in `llvm-readobj`.
-- Their options are `.td` files: the `llvm.tablegen` rule in `xmake.lua`
-  turns them into `.inc` with the image's `llvm-tblgen`, in gen 0, into
+- Their options are `.td` files: `scripts/gen0/build.sh` (docker's gen 0) and
+  `scripts/lib/backend.lua` (the luna path) turn them into `.inc` with `llvm-tblgen`, into
   `build/gen0/tblgen/<tool>/`. Each tool compiles with its own
   directory (`nm` and `readobj` both generate an `Opts.inc`).
 - They go into `libluna_backend.a`, which already includes every
@@ -229,7 +229,7 @@ Clang would warn "argument unused" on every `-c`; from a config it does not.
 
 **Linux (musl):** from Alpine's packages for each architecture
 (`musl-dev`, `linux-headers`, `fortify-headers`, `libc++-dev/-static`,
-`llvm-libunwind-dev/-static`, `compiler-rt`), with `xmake bundle <arch>`
+`llvm-libunwind-dev/-static`, `compiler-rt`), with `luna task bundle -- <arch>`
 (`scripts/target.sh`). Files are only downloaded and extracted: nothing is
 installed or emulated, so it works the same for x86_64, aarch64, riscv64, etc.
 libc++abi is merged into `libc++.a`, as in standard static installs of
@@ -250,22 +250,25 @@ compile each target's crt/libc on demand, with a cache.
 
 ```text
 gen 0  the seed (scripts/seed.lock: a release, checked by sha256) is the compiler:
-       build/gen0/luna (clang, clang++ symlinks for xmake), with the seed's
+       build/gen0/luna (clang, clang++ symlinks), with the seed's
        target bundles and Clang files in lib/; `luna task backend` of that luna
        makes the host bundle (libluna_backend.a) from Alpine's packages and
        LLVM's sources. No docker.
        (From nothing, `--gen0=docker` / `luna task gen0 -- --docker`: Alpine
-       container, LLD built, the host bundle, gcc compiles
-       src/backend/gen0_main.c -> build/gen0/luna, compiler only, no Lua.)
+       container, LLD built, the backend compiled with the container's own
+       compiler, the host bundle, src/backend/gen0_main.c -> build/gen0/luna,
+       compiler only, no Lua: scripts/gen0/build.sh.)
 
-gen 1  xmake, with the `luna` toolchain = build/gen0/clang, compiles the
-       full luna (CLI + Lua + @std) and links it with the host bundle -> ./luna
+gen 1  `luna build` (run by gen 0's luna) compiles the full luna (CLI + Lua +
+       @std) with gen 0's Clang and links it with the host bundle -> ./luna.
+       From docker's gen 0, which has no luna to run `luna build`,
+       scripts/gen0/frontend.sh compiles the same files (`luna task frontend`
+       lists them) with build/gen0/clang.
 
 gen 2  ./luna compiles the same sources                -> luna gen 3
 ```
 
-On the host, xmake cannot fall back to the system compiler: the `on_check`
-of the `luna` toolchain builds gen 0 if it is missing, and fails otherwise.
+luna never falls back to the system compiler: a missing gen 0 is an error (`luna task gen0`).
 
 The seed solves the "who compiles the first luna" question once, in public: Alba's
 sources are in the repository at the commit `scripts/seed.lock` names, and docker's
@@ -284,8 +287,7 @@ needs to link a new Luna:
 - musl, libunwind and compiler-rt come from the host's regular target bundle.
 
 Gen 0 and gen 1 already link this way, so the host bundle is validated from
-the start. `xmake bootstrap` takes the sources and flags of the `luna`
-target in `xmake.lua` and uses neither docker nor anything from the system.
+the start. `luna task bootstrap` builds the next generations with `luna build` and uses neither docker nor anything from the system.
 
 Detail: `-l:libstdc++.a` has to be passed, not `-lstdc++`, because Clang's
 driver rewrites `-lstdc++` to the configured stdlib (libc++).
@@ -311,11 +313,11 @@ Met: the hash is the same between gen 2 and gen 3, and across runs too.
 2. ✅ **Target bundles + Clang driver:** `luna cc`/`luna c++` with regular
    flags, several files, `-c`, assembler; Linux-musl bundles for any
    Alpine arch (tested on x86_64, aarch64 and riscv64 with qemu).
-   Tests: `xmake smoke`.
+   Tests: `luna task smoke`.
 3. ✅ **C API + Lua binding:** the compiler lives in `luna-c`, which is compiled
    with luna itself; `luna run` + `@std.cc`; `luna build` uses it to
    compile the runtime and link the binaries (`internals/specs/luna-build.md`).
 4. ✅ **Self-hosting:** gen 1 → gen 2 → gen 3 with a fixed-point check
-   (`xmake bootstrap`).
+   (`luna task bootstrap`).
 5. **More targets:** Windows (COFF, brings libxml2 back), macOS, Wasm; LLVM with
    libc++ and reduced backends built in CI.

@@ -24,7 +24,7 @@ L'alternative habituelle consiste à laisser le pilote du compilateur appeler le
 
 ## Le coût
 
-L'exécutable est volumineux. Vous le compilez une fois, à partir des sources, avec xmake et Docker. Ensuite, il n'a besoin de rien d'autre pour fonctionner : gardez-le avec son dossier `lib/` et il marche. La première construction d'un programme pour une cible peut prendre plusieurs minutes, car luna compile pour cette cible chaque module standard que le programme utilise. Les constructions suivantes réutilisent le cache.
+L'exécutable est volumineux. Vous l'installez une fois, depuis une version publiée ou compilé à partir des sources avec `luna task all`. Ensuite, il n'a besoin de rien d'autre pour fonctionner : gardez-le avec son dossier `lib/` et il marche. La première construction d'un programme pour une cible peut prendre plusieurs minutes, car luna compile pour cette cible chaque module standard que le programme utilise. Les constructions suivantes réutilisent le cache.
 
 ## Les parties du binaire
 

@@ -65,8 +65,8 @@ return {
   ["Lua {versions}"] = "Lua {versions}",
   ["LuaLS did not finish in {seconds} s"] = "LuaLS não terminou em {seconds} s",
   ["LuaLS failed (exit code {code}): {output}"] = "LuaLS falhou (código {code}): {output}",
-  ["LuaLS is not installed in {path} (build luna with xmake)"] =
-  "LuaLS não está instalado em {path} (compile o luna com xmake)",
+  ["LuaLS is not installed in {path} (reinstall luna)"] =
+  "LuaLS não está instalado em {path} (reinstale o luna)",
   ["LuaLS's report cannot be read: {message}"] = "o relatório do LuaLS não se lê: {message}",
   ["Markdown, one file per module, in [doc] output"] = "Markdown, um arquivo por módulo, em [doc] output",
   ["Mentioned in:"] = "Mencionado em:",
@@ -218,8 +218,8 @@ return {
   "luna lint: {errors} erro(s), {warnings} aviso(s) em {files} arquivo(s)",
   ["luna lsp: LuaLS stopped; restart the language server"] = "luna lsp: o LuaLS parou; reinicie o servidor de linguagem",
   ["luna lsp: Luna.toml: {message} ({code})"] = "luna lsp: Luna.toml: {message} ({code})",
-  ["luna's documentation is not installed in {dir}; run xmake to build it"] =
-  "a documentação do luna não está instalada em {dir}; execute xmake para construí-la",
+  ["luna's documentation is not installed in {dir}; run `luna task tour` to build it"] =
+  "a documentação do luna não está instalada em {dir}; execute `luna task tour` para construí-la",
   ["luna's language: en, es, pt, fr, it, ro, ca (default: LANG)"] =
   "idioma do luna: en, es, pt, fr, it, ro, ca (padrão: LANG)",
   ["luna: apply the fix of {name} ({code})"] = "luna: aplicar a correção de {name} ({code})",

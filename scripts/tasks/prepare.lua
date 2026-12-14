@@ -1,7 +1,7 @@
 -- luna task prepare: fetches the pinned sources of scripts/deps.lock into the tree
 -- (deps/, src/std/*/deps/) and generates the tables made from them (Unicode,
 -- CLDR's plural rules, mime-db, the Public Suffix List, LPeg's re.lua, tzdata).
--- build.lua never writes the tree: this does, exactly where xmake puts them.
+-- build.lua never writes the tree: this does.
 -- Each generated file is rewritten only when its inputs changed (a stamp in
 -- build/deps/).
 package.path = "./?.lua;" .. package.path

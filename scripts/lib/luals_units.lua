@@ -1,7 +1,6 @@
 -- The compilation units of LuaLS (internals/specs/luals.md): the source list of
 -- its build tool (luamake: make.lua, make/code_format.lua and bee.lua's
--- compile/*.lua) written out once. The luna path's twin of `units` in
--- scripts/xmake/luals.lua (`luna task parity` compares the two).
+-- compile/*.lua) written out once.
 
 local luals_units = {}
 

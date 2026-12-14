@@ -1,27 +1,26 @@
-# Luna's everyday commands. `just` lists them. The work is done by xmake
-# (the build) and tests/run.lua (the tests): just is a convenience, never
-# required. The same, and more, is `luna task` (Luna.toml): `luna task smoke`,
-# `luna task bootstrap`, `luna task parity`; xmake stays the independent path.
+# Luna's everyday commands. `just` lists them. The work is done by luna (the build, `luna build`) and
+# tests/run.lua (the tests): just is a convenience, never required. The same, and more, is `luna task`
+# (Luna.toml): `luna task smoke`, `luna task bootstrap`. Needs a luna: a release, or the seed `luna task seed` unpacks.
 
 [private]
 default:
     @just --list
 
-# Build ./luna (gen 0 in docker the first time); quiet unless it fails
+# Build ./luna (gen 0 from the seed the first time); quiet unless it fails
 [group('build')]
 build:
     @printf '\033[0;33mⴵ \033[1;33mBuilding luna...\033[0m\n'
-    @out="$(xmake 2>&1)" || { printf '%s\n' "$out"; exit 1; }
+    @out="$(luna task prepare 2>&1 && luna task gen0 2>&1 && luna build -q 2>&1)" || { printf '%s\n' "$out"; exit 1; }
 
 # Rebuild luna with itself (gen 2 == gen 3), then the quick tests with gen 3
 [group('build')]
 bootstrap:
-    xmake bootstrap
+    ./luna task bootstrap
 
 # Install a target bundle: aarch64, riscv64…
 [group('build')]
 bundle arch:
-    xmake bundle {{arch}}
+    ./luna task bundle -- {{arch}}
 
 # The tests the working tree's changes reach; or suites, suites:items or a profile; `just test --list`
 [group('test')]
@@ -46,7 +45,7 @@ quick: build
 # luna's documentation site (lib/luna/docs), which `just build` leaves out
 [group('build')]
 tour:
-    xmake tour
+    ./luna task tour
 
 # Some @std modules, with luna test and as linux/amd64 binaries: just std yaml html
 [group('test')]
@@ -63,7 +62,7 @@ cross +modules: build
 file +paths: build
     env -i ./luna test {{paths}}
 
-# Every suite, cross included (what xmake smoke runs)
+# Every suite, cross included (what `luna task smoke -- all` runs)
 [group('test')]
 test-all: build
     @./luna run tests/run.lua all

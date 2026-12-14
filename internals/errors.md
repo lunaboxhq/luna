@@ -965,7 +965,7 @@ source installs the host's; others are installed on request.
 Install it (in a luna checkout), then build again:
 
 ```lua
--- xmake bundle riscv64
+-- luna task bundle -- riscv64
 ```
 
 ### E0403 unsupported-target
@@ -1086,10 +1086,10 @@ install.
 -- luna build app.lua   (lib/luna/std/json/ removed)
 ```
 
-Rebuild or reinstall luna (in a checkout: `xmake`):
+Rebuild or reinstall luna (in a checkout: `luna build`):
 
 ```lua
--- xmake
+-- luna build
 ```
 
 ### E0410 runtime-missing
@@ -1106,7 +1106,7 @@ built with; it is missing from this install.
 Rebuild or reinstall luna:
 
 ```lua
--- xmake
+-- luna build
 ```
 
 ### E0411 bad-build-conf
@@ -1819,11 +1819,11 @@ That directory is missing, so this luna was built or copied without it.
 -- luna --tour
 ```
 
-In luna's repository, build it (`xmake` generates the documentation after
-LuaLS), or install a luna that ships `lib/luna/docs/`:
+In luna's repository, build it (`luna task tour` generates the documentation after
+LuaLS is built), or install a luna that ships `lib/luna/docs/`:
 
 ```lua
--- xmake
+-- luna task tour
 -- luna --tour
 ```
 

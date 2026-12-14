@@ -50,14 +50,14 @@ target for the tools.
 ### Build
 
 - The source list and flags of luamake are written once, in
-  `scripts/xmake/luals.lua` (per OS, as luamake has them): the build
+  `scripts/lib/luals_units.lua` (per OS, as luamake has them): the build
   compiles them with **`luna cc`/`luna c++ --target <triple>`**, the
   same compiler and target bundles as `luna build`, never the host's
-  compiler and never xmake's toolchain for this target.
-- `xmake` builds it for the host, after `./luna`, and installs it;
-  `xmake luals <arch>` builds it for another target into
-  `build/luals/<triple>/` (as `xmake bundle <arch>` does for bundles).
-  Objects are cached: a no-op `xmake` compiles nothing.
+  compiler.
+- `luna build` builds it for the host, with `./luna`, and installs it;
+  `luna task luals -- <arch>` builds it for another target into
+  `build/luals/<triple>/` (as `luna task bundle -- <arch>` does for bundles).
+  Objects are cached: a no-op `luna build` compiles nothing.
 - Reproducible: `-ffile-prefix-map` and `-fdebug-compilation-dir=.` as
   `luna build`, stripped: the same sources give the same bytes from any
   path.
@@ -104,22 +104,22 @@ lib/luna/tools/luals/
   (`script/library.lua`); it fails silently on a read-only install, so it
   is left alone.
 - A missing install is the error `luna <command>: LuaLS is not installed
-  in <prefix>/lib/luna/tools/luals (build luna with xmake)`.
+  in <prefix>/lib/luna/tools/luals (reinstall luna)`.
 - The tests run it with an empty environment (`env -i`): it reads
   nothing from the host either.
 
 ## Commands
 
 ```
-xmake                      # luna, then LuaLS for the host, installed
-xmake luals aarch64        # LuaLS for another target, build/luals/<triple>/
+luna build                 # luna, then LuaLS for the host, installed
+luna task luals -- aarch64 # LuaLS for another target, build/luals/<triple>/
 sh tests/run.sh luals      # the new suite
 ```
 
 ## Project structure
 
 ```
-scripts/xmake/luals.lua      the source list and the build (luna cc/c++)
+scripts/lib/luals_units.lua   the source list (build.lua compiles it with luna cc/c++)
 src/cmd/lib/luals.lua        finding and spawning it
 src/luals/                   Luna's files installed into luna/ (plugin, the tools' scripts)
 tests/luals/run.sh           the suite: build, run, cross under qemu
@@ -132,8 +132,8 @@ tests/luals/fixtures/        small projects: @std requires, a type error
   `--version`; `--check` on a fixture that requires `@std.fs` reports no
   undefined module and does report a planted type error; a script run
   inside it gets `code_format`.
-- The same suite runs the aarch64 and riscv64 builds (`xmake luals
-  <arch>`) under qemu when they and qemu are there: a script inside each
+- The same suite runs the aarch64 and riscv64 builds (`luna task luals
+  -- <arch>`) under qemu when they and qemu are there: a script inside each
   drives every native part (code_format, bee.lua, lpeglabel), since
   `--check` spawns itself and qemu without binfmt cannot follow; LuaLS's
   Lua is the same on every target.
@@ -154,9 +154,9 @@ tests/luals/fixtures/        small projects: @std requires, a type error
 
 ## Success criteria
 
-1. `xmake` on a clean tree installs `lib/luna/tools/luals/` and a no-op
-   `xmake` compiles nothing.
-2. `xmake luals aarch64` and `xmake luals riscv64` produce binaries that
+1. `luna build` on a clean tree installs `lib/luna/tools/luals/` and a no-op
+   `luna build` compiles nothing.
+2. `luna task luals -- aarch64` and `luna task luals -- riscv64` produce binaries that
    pass the cross checks under qemu.
 3. `require("@std.fs")` in a fixture resolves: no `undefined` report,
    and `fs.read`'s parameters and returns are known.
@@ -177,7 +177,7 @@ tests/luals/fixtures/        small projects: @std requires, a type error
 1. LuaLS only, compiled by luna; StyLua out (Rust); no prebuilt
    binaries (the user, 2026-10-19).
 2. luamake is not used: its file lists are reproduced in
-   `scripts/xmake/luals.lua`, as the LLVM tools' lists are in
+   `scripts/lib/luals_units.lua`, as the LLVM tools' lists are in
    `scripts/gen0/build.sh`.
 3. EmmyLuaCodeStyle is compiled with RTTI (it uses `dynamic_cast`);
    the rest as luamake builds it (`rtti = "off"`).

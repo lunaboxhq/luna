@@ -116,7 +116,7 @@ Luna is a static program. It needs nothing else on your machine, and it does not
 
 ## Build from source
 
-You need one program: **xmake**, the build tool. Install it from [xmake.io](https://xmake.io). `xmake` builds luna on Linux; for macOS and Windows, use a release.
+You need one program: a luna. Any release will do (install it with one of the ways above). luna is built by luna, and nothing else is needed: no other build tool and no compiler from your system. Building from source works on Linux; for macOS and Windows, use a release.
 
 1. Clone the repository and enter it.
 
@@ -128,10 +128,12 @@ You need one program: **xmake**, the build tool. Install it from [xmake.io](http
 2. Build luna.
 
    ```sh
-   xmake
+   luna task all
    ```
 
-   The first build takes a long time. It downloads the seed, which is the release Alba (0.1.0), and checks it against the checksum pinned in `scripts/seed.lock`. The seed then builds luna's backend, which is LLVM, Clang and LLD, from Alpine's packages and LLVM's sources, and builds luna with it. Later builds reuse that work.
+   The first build takes a long time. `luna task prepare` fetches the pinned sources and generates the tables. `luna task gen0` downloads the seed, which is the release Alba (0.1.0), and checks it against the checksum pinned in `scripts/seed.lock`; the seed then builds luna's backend, which is LLVM, Clang and LLD, from Alpine's packages and LLVM's sources. `luna build` builds luna with it, and `luna task tour` builds luna's documentation site. Later builds reuse that work. If you do not need the site, run `luna task prepare gen0 compile`.
+
+   If you have no luna at all, `sh scripts/seed.sh` downloads and unpacks the seed into `build/seed/`; use `build/seed/luna` in place of `luna`.
 
 3. Check the version.
 
@@ -143,9 +145,9 @@ You need one program: **xmake**, the build tool. Install it from [xmake.io](http
    luna 0.2.1 creciente (<commit>)
    ```
 
-`xmake` writes the executable to `./luna`, in the repository root. The executable is about 257 MiB, because the compiler is inside it. A build from a commit that is not a release says `creciente` (waxing) in place of the release's name.
+`luna build` writes the executable to `./luna`, in the repository root. The executable is about 257 MiB, because the compiler is inside it. A build from a commit that is not a release says `creciente` (waxing) in place of the release's name.
 
-Docker is not needed. It is one more way to build luna, from nothing and with no earlier luna: `xmake f --gen0=docker`. It is how the project checks that the seed is honest.
+Docker is not needed. It is one more way to make generation 0, from nothing and with no earlier luna: `luna task gen0 -- --docker`. It is how the project checks that the seed is honest.
 
 ## Targets
 
@@ -163,6 +165,6 @@ The bundles with the C library, its headers and the runtime libraries of every t
 
 ## Run the tests (optional)
 
-`xmake smoke` runs every test. The tests run with an empty environment, so they show that luna needs nothing from your system. The run takes a while.
+`luna task smoke -- all` runs every test. The tests run with an empty environment, so they show that luna needs nothing from your system. The run takes a while.
 
 Next: [Your first program](hello.md).

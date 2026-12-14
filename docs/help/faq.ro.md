@@ -19,7 +19,7 @@ Nu. Luna conține Clang, LLVM și LLD. Nu rulează niciodată o unealtă din sis
 
 ## Pot descărca o versiune lansată?
 
-Nu încă. Luna nu are versiuni precompilate. Compilează-o din sursă cu xmake și Docker, după cum descrie README-ul depozitului.
+Da. Fiecare versiune are o arhivă pentru fiecare sistem și un instalator; [Instalează luna](../start/install.md) le are. Poți și să compilezi luna din codul sursă cu `luna task all`, după cum descrie README-ul depozitului.
 
 ## Pentru ce sisteme poate compila luna?
 

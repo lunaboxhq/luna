@@ -206,7 +206,7 @@ test.describe("encode", function()
   test("toml-test's valid documents decode, encode and decode to the same value", function()
     local root = "build/testdata/toml-test/tests/valid"
     local function files(dir, out)
-      for _, name in ipairs(assert(fs.list(dir), "toml-test missing: build with xmake, run from the root")) do
+      for _, name in ipairs(assert(fs.list(dir), "toml-test missing: run `luna task prepare`, then from the root")) do
         local path = dir .. "/" .. name
         if fs.is_dir(path) then files(path, out) elseif name:match("%.toml$") then out[#out + 1] = path end
       end

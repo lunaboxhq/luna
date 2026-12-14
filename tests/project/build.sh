@@ -1,7 +1,7 @@
 #!/bin/sh
 # Project mode of `luna build` and `luna run`, with an empty environment
 # (internals/specs/build-project.md).
-# Usage: xmake smoke   (or sh tests/project/build.sh). LUNA=<path> tests another binary.
+# Usage: luna task smoke (or sh tests/project/build.sh). LUNA=<path> tests another binary.
 set -u
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 cache="${LUNA_TEST_CACHE:-$root/build/tests/cache}" # shared by the tests (tests/README.md)

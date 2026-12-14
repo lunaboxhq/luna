@@ -57,7 +57,7 @@ These variables win over the options that the program passes to [`@std.log`]. A 
 
 | Variable | Used by | Meaning |
 |---|---|---|
-| `LUNA_JOBS` | `xmake` | The number of parallel jobs in the Docker container that builds luna. The default is `2`. |
+| `LUNA_JOBS` | `luna task gen0`, `luna task backend` | The number of parallel jobs of the backend's build (and of the Docker container that makes generation 0 from nothing). The default is `2`. |
 
 ## Set by luna
 

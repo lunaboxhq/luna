@@ -116,7 +116,7 @@ Luna est un programme statique. Il n'a besoin de rien d'autre sur votre machine 
 
 ## Compiler depuis les sources
 
-Il vous faut un seul programme : **xmake**, l'outil de compilation. Installez-le depuis [xmake.io](https://xmake.io). `xmake` compile luna sous Linux ; pour macOS et Windows, utilisez une version publiée.
+Il vous faut un seul programme : un luna. N'importe quelle version publiée convient (installez-la de l'une des façons vues plus haut). luna est compilé par luna, et rien d'autre n'est nécessaire : ni autre outil de compilation, ni compilateur de votre système. La compilation depuis les sources fonctionne sous Linux ; pour macOS et Windows, utilisez une version publiée.
 
 1. Clonez le dépôt et entrez dedans.
 
@@ -128,10 +128,12 @@ Il vous faut un seul programme : **xmake**, l'outil de compilation. Installez-le
 2. Compilez luna.
 
    ```sh
-   xmake
+   luna task all
    ```
 
-   La première compilation est très longue. Elle télécharge la graine (seed), qui est la version Alba (0.1.0), et la vérifie avec la somme figée dans `scripts/seed.lock`. La graine compile ensuite le backend de luna, c'est-à-dire LLVM, Clang et LLD, à partir des paquets d'Alpine et des sources de LLVM, puis compile luna avec lui. Les compilations suivantes réutilisent ce travail.
+   La première compilation est très longue. `luna task prepare` récupère les sources épinglées et génère les tables. `luna task gen0` télécharge la graine (seed), qui est la version Alba (0.1.0), et la vérifie avec la somme figée dans `scripts/seed.lock` ; la graine compile ensuite le backend de luna, c'est-à-dire LLVM, Clang et LLD, à partir des paquets d'Alpine et des sources de LLVM. `luna build` compile luna avec lui, et `luna task tour` compile le site de documentation de luna. Les compilations suivantes réutilisent ce travail. Si vous n'avez pas besoin du site, lancez `luna task prepare gen0 compile`.
+
+   Si vous n'avez aucun luna, `sh scripts/seed.sh` télécharge et décompresse la graine dans `build/seed/` ; utilisez `build/seed/luna` à la place de `luna`.
 
 3. Vérifiez la version.
 
@@ -143,9 +145,9 @@ Il vous faut un seul programme : **xmake**, l'outil de compilation. Installez-le
    luna 0.2.1 creciente (<commit>)
    ```
 
-`xmake` écrit l'exécutable dans `./luna`, à la racine du dépôt. L'exécutable pèse environ 257 MiB, parce que le compilateur est à l'intérieur. Une compilation depuis un commit qui n'est pas une version affiche `creciente` (croissante) à la place du nom de la version.
+`luna build` écrit l'exécutable dans `./luna`, à la racine du dépôt. L'exécutable pèse environ 257 MiB, parce que le compilateur est à l'intérieur. Une compilation depuis un commit qui n'est pas une version affiche `creciente` (croissante) à la place du nom de la version.
 
-Docker n'est pas nécessaire. C'est une autre façon de compiler luna, à partir de rien et sans luna antérieur : `xmake f --gen0=docker`. C'est ainsi que le projet vérifie que la graine est honnête.
+Docker n'est pas nécessaire. C'est une autre façon de produire la génération 0, à partir de rien et sans luna antérieur : `luna task gen0 -- --docker`. C'est ainsi que le projet vérifie que la graine est honnête.
 
 ## Targets
 
@@ -163,6 +165,6 @@ Les bundles avec la bibliothèque C, ses en-têtes et les bibliothèques d'exéc
 
 ## Lancer les tests (facultatif)
 
-`xmake smoke` lance tous les tests. Les tests s'exécutent avec un environnement vide : ils montrent donc que luna n'a besoin de rien de votre système. L'exécution prend un certain temps.
+`luna task smoke -- all` lance tous les tests. Les tests s'exécutent avec un environnement vide : ils montrent donc que luna n'a besoin de rien de votre système. L'exécution prend un certain temps.
 
 Suite : [Votre premier programme](hello.md).

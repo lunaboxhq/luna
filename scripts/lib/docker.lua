@@ -1,7 +1,6 @@
 -- Runs a command inside the gen 0 container (scripts/gen0/Dockerfile), with the
 -- repository mounted at the same absolute path and the user's UID, so that the
--- generated files are not owned by root. The luna path's twin of
--- scripts/xmake/gen0.lua: docker is the one host program a task needs here.
+-- generated files are not owned by root. Docker is the one host program a task needs here.
 local env = require("@std.env")
 local fs = require("@std.fs")
 local run = require("scripts.lib.run")

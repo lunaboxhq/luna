@@ -1,5 +1,5 @@
 -- The site of `luna --tour` (internals/specs/luna-doc.md, decision 46): luna's guides
--- (docs/) and the reference of @std, titled "luna". Run by xmake after luna
+-- (docs/) and the reference of @std, titled "luna". Run by `luna task tour` after luna
 -- and LuaLS are built (scripts/tour.lua), into `lib/luna/docs/`; it writes a
 -- temporary directory first and renames it, so a failed build leaves no
 -- half of a site.

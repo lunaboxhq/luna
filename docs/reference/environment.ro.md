@@ -57,7 +57,7 @@ Aceste variabile câștigă în fața opțiunilor pe care le transmite programul
 
 | Variabilă | Folosită de | Înseamnă |
 |---|---|---|
-| `LUNA_JOBS` | `xmake` | Numărul de joburi paralele din containerul Docker care compilează luna. Implicit `2`. |
+| `LUNA_JOBS` | `luna task gen0`, `luna task backend` | Numărul de joburi paralele ale compilării backend-ului (și al containerului Docker care face generația 0 de la zero). Implicit `2`. |
 
 ## Setate de luna
 

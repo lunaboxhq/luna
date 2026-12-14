@@ -2,7 +2,7 @@
 # Tests of luna run --watch and luna test --watch (tests/watch/*_test.lua),
 # with `luna test` (a missing restart fails by its own deadline, a hang by
 # the timeout) and an empty environment.
-# Usage: xmake smoke   (or sh tests/watch/run.sh). LUNA=<path> tests another binary.
+# Usage: luna task smoke (or sh tests/watch/run.sh). LUNA=<path> tests another binary.
 set -u
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 luna="${LUNA:-$root/luna}"

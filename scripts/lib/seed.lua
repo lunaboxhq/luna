@@ -1,7 +1,7 @@
 -- The seed (internals/specs/release-pipeline.md, phase 5): the release every later luna is built from, pinned in
 -- scripts/seed.lock by sha256. gen 0 is the seed plus `luna task backend`: the seed's luna is the compiler, and the
--- backend luna links is made from Alpine's packages and LLVM's sources by that compiler (no docker). scripts/xmake/seed.lua
--- is this file's twin for xmake, which has no luna before gen 0.
+-- backend luna links is made from Alpine's packages and LLVM's sources by that compiler (no docker). With no luna at all,
+-- scripts/seed.sh does the download in shell.
 local archive = require("@std.archive")
 local env = require("@std.env")
 local fs = require("@std.fs")

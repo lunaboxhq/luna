@@ -21,7 +21,7 @@
 
 #include <string.h>
 
-/* Generated from mime-db by scripts/xmake/mimedb.lua (gitignored). */
+/* Generated from mime-db by scripts/lib/gen/mimedb.lua (gitignored). */
 #include "mimedb.h"
 
 /* The core of @std.mime (internals/specs/std-mime.md, @std.mime.native): binary

@@ -16,13 +16,11 @@ compile_commands.json
 .ccache
 .svn
 .DS_Store
-.xmake
 *.deb
 *.zip
 !tests/std/archive_data/*.zip
 *.gch
 *.gch.d
-.xmake
 cscope.*
 gmon.out
 tags
@@ -37,7 +35,7 @@ node_modules
 package-lock.json
 .claude
 
-# Luna: binary, data next to it and gen 0 artifacts (xmake regenerates them).
+# Luna: binary, data next to it and gen 0 artifacts (`luna task all` regenerates them).
 /luna
 /lib/
 /vendor/
@@ -51,5 +49,5 @@ package-lock.json
 !/src/cmd/doc/
 !/tests/doc/
 !/tasks/archive/doc/
-# Generated from CLDR by scripts/xmake/cldr.lua.
+# Generated from CLDR by scripts/lib/gen/cldr.lua.
 /src/std/i18n/internal/plural.lua

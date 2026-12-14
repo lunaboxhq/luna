@@ -11,13 +11,13 @@ Luna is written in Lua and C, and it contains a C and C++ compiler. So luna can 
 
 The first luna needs a compiler, and luna cannot compile itself before it exists. So the chain starts from outside, and each generation builds the next one.
 
-1. **Generation 0** is built in a Docker container with Alpine Linux. The container builds the linker LLD and the parts of the backend that luna links. Then it builds a compiler-only `luna`, which has no Lua in it. This is the only step that uses a compiler that luna itself did not build.
-2. **Generation 1** is built by xmake. It compiles the whole of luna, the Lua code and the `@std` modules, with generation 0. The result is `./luna`, the executable you use.
+1. **Generation 0** is a compiler-only `luna`, which has no Lua in it, and the backend luna links. Normally it is a release of luna (the seed, pinned by checksum) plus a backend that the seed builds from Alpine's packages and LLVM's sources. From nothing, it is built in a Docker container with Alpine Linux, which builds the linker LLD and the parts of the backend that luna links with the container's own compiler. That is the only step that uses a compiler that luna itself did not build.
+2. **Generation 1** is `./luna`, built with generation 0: `luna build` compiles the whole of luna, the Lua code and the `@std` modules. (From Docker's generation 0 there is no luna to run `luna build`, so a small shell script, `scripts/gen0/frontend.sh`, compiles the same files.) This is the executable you use.
 3. **Generations 2 and 3** are built by luna. `./luna` builds generation 2 from the same sources, and generation 2 builds generation 3.
 
 ## The bootstrap check
 
-`xmake bootstrap` runs steps two and three without Docker and without any tool from your system. It builds generation 2 from `./luna`, then generation 3 from generation 2. It compares the two files with their SHA-256 hashes:
+`luna task bootstrap` runs steps two and three without Docker and without any tool from your system. It builds generation 2 from `./luna`, then generation 3 from generation 2. It compares the two files with their SHA-256 hashes:
 
 - If they differ, the build fails with `self-hosting NOT reproducible: gen 2 != gen 3`.
 - If they match, it prints `fixed point: gen 2 == gen 3 byte for byte`. Then it runs the quick tests with generation 3, so the tests check the compiler that the chain produced.

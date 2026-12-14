@@ -1,5 +1,5 @@
 -- scripts/lib/gen: the generators of `luna task prepare`, on tiny inputs and, when
--- the tree has been prepared, against the files xmake's twins wrote.
+-- the tree has been prepared, against the files `luna task prepare` wrote.
 package.path = "./?.lua;" .. package.path
 local fs = require("@std.fs")
 local test = require("@std.test")
@@ -42,7 +42,7 @@ test("mimedb: the best score wins an extension", function()
   assert(text:find('"UTF-8"', 1, true))
 end)
 
-test("the generators give what the xmake path wrote", function()
+test("the generators give what `luna task prepare` wrote", function()
   local toml = require("@std.toml")
   local lock = assert(toml.decode(assert(fs.read("scripts/deps.lock"))))
   local same = {

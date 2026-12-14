@@ -11,13 +11,13 @@ O luna é escrito em Lua e C, e contém um compilador de C e C++. Por isso o lun
 
 O primeiro luna precisa de um compilador, e o luna não consegue compilar a si mesmo antes de existir. Então a cadeia começa de fora, e cada geração constrói a seguinte.
 
-1. **A geração 0** é construída em um contêiner Docker com Alpine Linux. O contêiner constrói o linker LLD e as partes do backend que o luna liga. Depois constrói um `luna` apenas com o compilador, sem Lua dentro. Esta é a única etapa que usa um compilador que o próprio luna não construiu.
-2. **A geração 1** é construída pelo xmake. Ela compila o luna inteiro, o código Lua e os módulos de `@std`, com a geração 0. O resultado é `./luna`, o executável que você usa.
+1. **A geração 0** é um `luna` apenas com o compilador, sem Lua dentro, e o backend que o luna liga. Normalmente é uma versão publicada do luna (a semente, fixada por soma de verificação) mais um backend que a semente constrói a partir dos pacotes do Alpine e do código-fonte do LLVM. Do zero, ela é construída em um contêiner Docker com Alpine Linux, que constrói o linker LLD e as partes do backend que o luna liga com o próprio compilador do contêiner. Esta é a única etapa que usa um compilador que o próprio luna não construiu.
+2. **A geração 1** é `./luna`, construído com a geração 0: `luna build` compila o luna inteiro, o código Lua e os módulos de `@std`. (Da geração 0 do Docker não há luna para rodar `luna build`, então um pequeno script de shell, `scripts/gen0/frontend.sh`, compila os mesmos arquivos.) Este é o executável que você usa.
 3. **As gerações 2 e 3** são construídas pelo luna. O `./luna` constrói a geração 2 a partir das mesmas fontes, e a geração 2 constrói a geração 3.
 
 ## A verificação do bootstrap
 
-O `xmake bootstrap` executa as etapas dois e três sem Docker e sem nenhuma ferramenta do seu sistema. Ele constrói a geração 2 a partir do `./luna`, depois a geração 3 a partir da geração 2. Compara os dois arquivos pelos seus hashes SHA-256:
+O `luna task bootstrap` executa as etapas dois e três sem Docker e sem nenhuma ferramenta do seu sistema. Ele constrói a geração 2 a partir do `./luna`, depois a geração 3 a partir da geração 2. Compara os dois arquivos pelos seus hashes SHA-256:
 
 - Se forem diferentes, a compilação falha com `self-hosting NOT reproducible: gen 2 != gen 3`.
 - Se forem iguais, imprime `fixed point: gen 2 == gen 3 byte for byte`. Depois roda os testes rápidos com a geração 3, então os testes verificam o compilador que a cadeia produziu.

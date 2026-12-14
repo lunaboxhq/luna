@@ -1,5 +1,7 @@
 # Spec: builds on GitHub, a seed, and releases
 
+> **Note (0.2.2):** the xmake path this spec mentions was removed: see [luna-only-build.md](luna-only-build.md). Decisions below that name xmake describe what was true when they were taken.
+
 Status: **phases 1 to 5 implemented** (2026-12-07; phase 4: Alba, 0.1.0; phase 5: no docker, the seed). read.txt point 6 (6.1–6.4). Release names: the user chose "words of the sky"
 (Palabras del cielo): the seed is **Alba**, the first beta **Lucero**, then **Cénit**, and 1.0 **Eclipse**
 (choice recorded from the names page).

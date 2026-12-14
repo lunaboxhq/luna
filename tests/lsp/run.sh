@@ -3,7 +3,7 @@
 # `luna test`, an empty environment and a client of our own
 # (lib/client.lua); each server has a cache of its own. 300 s a file, as
 # each starts LuaLS several times.
-# Usage: xmake smoke lsp   (or sh tests/lsp/run.sh). LUNA=<path> tests another binary.
+# Usage: luna task smoke -- lsp (or sh tests/lsp/run.sh). LUNA=<path> tests another binary.
 set -u
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 luna="${LUNA:-$root/luna}"

@@ -1,5 +1,5 @@
 -- luna.cmd.lib.luals: finding LuaLS next to luna and running it with
--- luna's settings (internals/specs/luals.md). Needs `xmake` to have installed it.
+-- luna's settings (internals/specs/luals.md). Needs `luna build` to have installed it.
 local fs = require("@std.fs")
 local test = require("@std.test")
 local luals = require("luna.cmd.lib.luals")
@@ -32,7 +32,7 @@ test("missing: a message that says how to get it", function()
   local home, message = luals.home(dir)
   test.eq(home, nil)
   test.ok(message:find(dir .. "/lib/luna/tools/luals", 1, true), message)
-  test.ok(message:find("xmake", 1, true), message)
+  test.ok(message:find("reinstall luna", 1, true), message)
   fs.remove(dir, { recursive = true })
 end)
 

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Toolchain tools (ar, ranlib, objcopy, strip, nm, readelf) and compiler-rt
 # runtimes, with an empty environment: nothing from the host.
-# Usage: xmake smoke   (or sh tests/compiler/tools.sh). LUNA=<path> tests another binary.
+# Usage: luna task smoke (or sh tests/compiler/tools.sh). LUNA=<path> tests another binary.
 set -u
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 luna="${LUNA:-$root/luna}"

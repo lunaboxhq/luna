@@ -57,7 +57,7 @@ Estas variáveis têm prioridade sobre as opções que o programa passa para [`@
 
 | Variável | Usada por | Significado |
 |---|---|---|
-| `LUNA_JOBS` | `xmake` | O número de jobs paralelos no contêiner Docker que compila o luna. O padrão é `2`. |
+| `LUNA_JOBS` | `luna task gen0`, `luna task backend` | O número de jobs paralelos do build do backend (e do contêiner Docker que faz a geração 0 do zero). O padrão é `2`. |
 
 ## Definidas pelo luna
 

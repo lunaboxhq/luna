@@ -1,5 +1,5 @@
 -- luna task bootstrap: self-hosting, GCC's three-stage compare. gen 1 is the luna
--- that runs this task (built by xmake or by `luna build`); gen 2 is what gen 1
+-- that runs this task (built by `luna build`, or by scripts/gen0/frontend.sh from docker's gen 0); gen 2 is what gen 1
 -- builds, gen 3 what gen 2 builds, each with `luna build -o` and a cache of its
 -- own (an object is cached by the compiler, so a shared cache would compare
 -- nothing). Gen 2 and gen 3 must be byte for byte the same; then gen 3 runs
@@ -13,7 +13,7 @@ local stamp = require("scripts.lib.stamp")
 local root = run.root()
 local compiler = assert(fs.realpath(run.luna()))
 if not fs.is_file("build/gen0.stamp") and #fs.glob("build/backend/*.stamp") == 0 then
-  run.die("the backend is missing: run `luna task backend`, `luna task gen0` (or xmake)")
+  run.die("the backend is missing: run `luna task backend` or `luna task gen0`")
 end
 
 local hashes = {}

@@ -57,7 +57,7 @@ Aquestes variables guanyen a les opcions que el programa passa a [`@std.log`]. U
 
 | Variable | La usa | Significat |
 |---|---|---|
-| `LUNA_JOBS` | `xmake` | El nombre de tasques paral·leles al contenidor Docker que compila luna. El valor per defecte és `2`. |
+| `LUNA_JOBS` | `luna task gen0`, `luna task backend` | El nombre de tasques paral·leles de la compilació del backend (i del contenidor Docker que fa la generació 0 des de zero). El valor per defecte és `2`. |
 
 ## Definides per luna
 

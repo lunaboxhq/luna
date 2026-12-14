@@ -8,8 +8,8 @@ local fs = require("@std.fs")
 local run = require("scripts.lib.run")
 local tour = require("scripts.lib.tour")
 
-local now = tour.key("scripts/tasks/tour.lua")
-local dest, file = tour.DEST, tour.STAMPS["scripts/tasks/tour.lua"]
+local now = tour.key()
+local dest, file = tour.DEST, tour.STAMP
 local built = fs.is_file(dest .. "/index.html") or fs.is_file(dest .. "/index.html.br")
 if built and (fs.read(file) or ""):gsub("%s+$", "") == now then
   print("the documentation is current")

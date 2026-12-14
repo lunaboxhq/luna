@@ -19,7 +19,7 @@ No. Luna contains Clang, LLVM and LLD. It never runs a tool from your system. `l
 
 ## Can I download a release?
 
-Not yet. Luna has no prebuilt releases. Build it from source with xmake and Docker, as the README of the repository describes.
+Yes. Every release has an archive per system, and an installer; [Install luna](../start/install.md) has them. You can also build luna from source with `luna task all`, as the README of the repository describes.
 
 ## Which systems can luna build for?
 

@@ -46,13 +46,11 @@ test("the map from a changed path to the suites (as run.sh answered)", function(
     ["tests/build/unit/x_test.lua"] = "build",
     ["tests/project/init.sh"] = "project",
     ["tests/luals/run.sh"] = "luals",
-    ["scripts/xmake/luals.lua"] = "luals",
     ["src/luals/plugin.lua"] = "luals lint fmt lsp doc",
     ["tests/lint/run.sh"] = "lint",
     ["tests/fmt/run.sh"] = "fmt",
     ["tests/lsp/run.sh"] = "lsp",
     ["tests/doc/run.sh"] = "doc",
-    ["xmake.lua"] = "quick",
     ["Justfile"] = "quick",
     ["scripts/deps.lock"] = "quick",
   }) do

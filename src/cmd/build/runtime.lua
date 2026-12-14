@@ -247,8 +247,8 @@ end
 -- The per-system rule of a native module's own files (internals/specs/native-per-os.md): a file named
 -- `<part>_<system>.c` (system: linux, darwin, windows or posix = linux and darwin) is compiled only for targets of
 -- that system; every other file of the module compiles everywhere. Files under deps/ are third-party code and
--- never follow it. scripts/xmake/std_build.lua and scripts/lib/std_conf.lua apply the same rule (a test checks
--- that the three agree). os_name is a target's `os` (linux, macos, windows); nil selects everything.
+-- never follow it. scripts/lib/std_conf.lua applies the same rule (a test checks
+-- that the two agree). os_name is a target's `os` (linux, macos, windows); nil selects everything.
 local SYSTEM_FILES = {
   linux = { linux = true, posix = true },
   macos = { darwin = true, posix = true },
@@ -314,7 +314,7 @@ end
 
 -- The include paths a native module's C files get besides luna's own:
 -- each of its deps/<lib>/ directories (third-party code fetched from
--- scripts/deps.lock) and their included/ subdirectories, sorted. xmake compiles luna's copy the same way.
+-- scripts/deps.lock) and their included/ subdirectories, sorted. luna's own build compiles luna's copy the same way.
 -- root: the module's directory; files: its files, relative to root.
 function runtime.std_includes(root, files)
   local seen, includes = {}, {}
@@ -351,7 +351,7 @@ end
 
 -- Parses a module's build.conf (internals/specs/std-conventions.md, "Build
 -- manifest"): `define NAME[=VALUE]`, `include DIR`, `source FILE`, `#`
--- comments. scripts/xmake/std_build.lua reads it the same way for xmake.
+-- comments.
 -- -> {defines, includes, sources} | nil, "build.conf:<line>: <message>"
 function runtime.std_build_conf(text)
   local conf = { defines = {}, includes = {}, sources = {} }

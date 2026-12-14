@@ -1,9 +1,9 @@
 -- What a luna build knows about itself (internals/specs/build-info.md): the version
 -- from Luna.toml, the commit read from `.git` as plain files (luna runs no git), and
 -- the header `build/gen/luna_build.h` those make. Pure: it reads through an `fs` table
--- (`read(path) -> string?`), so build.lua (@std.fs), xmake's script (io.readfile) and
--- the unit tests (fixture directories) share it. Plain Lua 5.1 code that runs under
--- xmake's Lua too, with no requires. Nothing here may depend on the clock.
+-- (`read(path) -> string?`), so build.lua (@std.fs), `luna task frontend` and
+-- the unit tests (fixture directories) share it. Plain Lua 5.1 code with no requires. Nothing here may depend on
+-- the clock.
 
 local build_info = {}
 
@@ -277,14 +277,6 @@ function build_info.header(fields)
   lines[#lines + 1] = "#endif"
   lines[#lines + 1] = ""
   return table.concat(lines, "\n")
-end
-
--- xmake's `import` takes a module's globals, not its returned table: under xmake's Lua 5.4
--- the module's environment is `_ENV` (nil in luna's Lua 5.1, where `require` takes the table).
----@diagnostic disable-next-line: undefined-global
-local env = _ENV
-if env then
-  for name, value in pairs(build_info) do env[name] = value end
 end
 
 return build_info

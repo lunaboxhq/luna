@@ -24,7 +24,7 @@
 -- - [`locale`]
 
 -- (Developer notes: the plural rules are generated into internal/plural.lua by
--- scripts/xmake/cldr.lua, from CLDR's plurals.xml. internals/specs/std-i18n.md.)
+-- scripts/lib/gen/cldr.lua, from CLDR's plurals.xml. internals/specs/std-i18n.md.)
 
 local plural_data = require("@std.i18n.internal.plural")
 

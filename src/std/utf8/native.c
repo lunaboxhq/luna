@@ -25,7 +25,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Generated from the UCD by scripts/xmake/unicode.lua (gitignored). */
+/* Generated from the UCD by scripts/lib/gen/unicode.lua (gitignored). */
 #include "deps/unicode/tables.h"
 
 /* The core of @std.utf8 (internals/specs/std-utf8.md, @std.utf8.native). Lua

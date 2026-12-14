@@ -23,7 +23,7 @@
 
 /* @std.http.native.psl: the Public Suffix List (internals/specs/std-http.md),
  * for @std.http.jar: a cookie may not name a public suffix as its domain.
- * The table is generated at build time (scripts/xmake/psl.lua). */
+ * The table is generated at build time (scripts/lib/gen/psl.lua). */
 
 /* The kinds of `rule` (length bytes), or 0. */
 static int psl_find(const char *rule, size_t length) {

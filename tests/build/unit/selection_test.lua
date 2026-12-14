@@ -155,7 +155,7 @@ test("a path that nothing knows selects nothing and is reported, never `quick`",
 end)
 
 test("the narrow rules: the build's files, the backend, luna's C, the catalogs", function()
-  test.eq(ids(choose({ "xmake.lua" })),
+  test.eq(ids(choose({ "build.lua" })),
     "tests/build/build.sh tests/build/unit/i18n_test.lua tests/build/unit/resolve_test.lua")
   test.eq(ids(choose({ "src/backend/driver.cpp" })), "tests/compiler/smoke.sh tests/compiler/tools.sh")
   test.eq(ids(choose({ "src/i18n/es.lua" })), "tests/build/unit/i18n_test.lua")

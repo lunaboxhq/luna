@@ -240,7 +240,7 @@ local KNOWN = {
 }
 
 test("html5lib tree-construction (documents without scripting, templates or fragments)", function()
-  local files = assert(fs.list(HTML5LIB), "html5lib-tests missing: build with xmake, run from the root")
+  local files = assert(fs.list(HTML5LIB), "html5lib-tests missing: run `luna task prepare`, then from the root")
   local ran, failures = 0, {}
   for _, name in ipairs(files) do
     if name:match("%.dat$") then

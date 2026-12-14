@@ -19,7 +19,7 @@ No. Luna conté Clang, LLVM i LLD. Mai no executa una eina del teu sistema. `lun
 
 ## Puc descarregar una versió publicada?
 
-Encara no. Luna no té versions publicades ja compilades. Compila-la a partir del codi font amb xmake i Docker, tal com descriu el README del repositori.
+Sí. Cada versió té un arxiu per sistema, i un instal·lador. [Instal·la luna](../start/install.md) els té. També pots compilar luna a partir del codi font amb `luna task all`, tal com descriu el README del repositori.
 
 ## Per a quins sistemes pot compilar luna?
 

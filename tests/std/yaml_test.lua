@@ -450,7 +450,7 @@ local function suite_cases()
       }
     end
   end
-  for _, id in ipairs(assert(fs.list(SUITE), "yaml-test-suite missing: build with xmake, run from the root")) do
+  for _, id in ipairs(assert(fs.list(SUITE), "yaml-test-suite missing: run `luna task prepare`, then from the root")) do
     if id:match("^[%dA-Z][%dA-Z][%dA-Z][%dA-Z]$") then
       local dir = SUITE .. "/" .. id
       if fs.is_file(dir .. "/in.yaml") then

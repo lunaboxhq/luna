@@ -24,7 +24,7 @@ La alternativa es el diseño habitual, en el que un controlador de compilación 
 
 ## El costo
 
-El ejecutable es grande. Lo compilas una vez, desde el código fuente, con xmake y Docker. Después, no necesita nada más para funcionar: consérvalo junto con su directorio `lib/` y funcionará. La primera compilación de un programa para un target puede tardar minutos, porque luna compila para ese target cada módulo estándar que usa el programa. Las compilaciones posteriores reutilizan la caché.
+El ejecutable es grande. Lo instalas una vez, desde una versión publicada o compilado desde el código fuente con `luna task all`. Después, no necesita nada más para funcionar: consérvalo junto con su directorio `lib/` y funcionará. La primera compilación de un programa para un target puede tardar minutos, porque luna compila para ese target cada módulo estándar que usa el programa. Las compilaciones posteriores reutilizan la caché.
 
 ## Las partes del binario
 

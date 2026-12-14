@@ -2,7 +2,7 @@
 # Tests of dependencies (luna add, Luna.lock, tidy; internals/specs/dependencies.md),
 # with an empty environment: the unit tests of the pure parts, and the end to
 # end ones against local servers that play github.com.
-# Usage: xmake smoke deps   (or sh tests/deps/run.sh). LUNA=<path> tests another binary.
+# Usage: luna task smoke -- deps (or sh tests/deps/run.sh). LUNA=<path> tests another binary.
 set -u
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 luna="${LUNA:-$root/luna}"

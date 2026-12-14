@@ -4,7 +4,7 @@
 #
 # To update: change the branch and the versions together, and llvm-tag to
 # the llvm22 version. When this file changes, gen 0 and the bundles are
-# regenerated; bundles of other architectures are reinstalled with `xmake bundle <arch>`.
+# regenerated; bundles of other architectures are reinstalled with `luna task bundle -- <arch>`.
 # gen 0 compiles Clang's cc1_main/cc1as_main and the LLVM tools from that tag.
 
 branch    v3.24

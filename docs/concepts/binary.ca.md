@@ -24,7 +24,7 @@ L'alternativa és el disseny habitual, en què un driver de compilació crida el
 
 ## El cost
 
-L'executable és gran. El compiles una vegada, a partir del codi font, amb xmake i Docker. Després, no necessita res més per funcionar: guarda'l amb el seu directori `lib/` i funciona. La primera compilació d'un programa per a un objectiu pot trigar minuts, perquè luna compila cada mòdul estàndard que el programa fa servir per a aquell objectiu. Les compilacions posteriors reutilitzen la memòria cau.
+L'executable és gran. L'instal·les una vegada, des d'una versió publicada o compilant-lo des del codi font amb `luna task all`. Després, no necessita res més per funcionar: guarda'l amb el seu directori `lib/` i funciona. La primera compilació d'un programa per a un objectiu pot trigar minuts, perquè luna compila cada mòdul estàndard que el programa fa servir per a aquell objectiu. Les compilacions posteriors reutilitzen la memòria cau.
 
 ## Les parts del binari
 

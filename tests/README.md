@@ -2,7 +2,7 @@
 
 Every test runs luna with an **empty environment** (`env -i`, no `PATH`):
 it proves luna uses nothing from the host. `tests/run.lua` is the driver (Lua,
-with its pure part in `tests/lib/suites.lua`); `luna task smoke`, `xmake smoke`
+with its pure part in `tests/lib/suites.lua`); `luna task smoke`
 and `just` call it.
 
 ```
@@ -64,8 +64,8 @@ end of a feature that touched C or the build, and for checkpoints: they run for 
 | `just file tests/std/yaml_test.lua` | one file with `luna test`, nothing else | < 1 s |
 | `just test build project` | whole suites | 1–2 min each |
 | `just cross yaml` | those modules as arm64 and rv64 binaries (qemu) | seconds per module |
-| `just quick`, `just test-all` / `xmake smoke all` | `quick` (every suite but cross), every suite | 15+ min |
-| `just check` | the site, every suite, then `xmake bootstrap` | checkpoints |
+| `just quick`, `just test-all` / `luna task smoke -- all` | `quick` (every suite but cross), every suite | 15+ min |
+| `just check` | the site, every suite, then `luna task bootstrap` | checkpoints |
 
 Without `just`: `luna task smoke -- [selection]` (or `luna run tests/run.lua
 [selection]`; `--list` shows the suites, `-n` prints what would run, `-v`
@@ -92,7 +92,7 @@ For each changed path, in this order:
 3. a file under `tests/<dir>/` that no map holds (a fixture read through `@std.fs`, a runner)
    selects the tests of the directory that name it, else all of them;
 4. what no trace sees, by narrow rules (`narrow_suites` and its neighbours in tests/lib/suites.lua):
-   `xmake.lua`, `build.lua`, `scripts/**` select the build suite; `src/backend/`, the compiler suites;
+   `build.lua`, `scripts/**` select the build suite; `src/backend/`, the compiler suites;
    luna's own C (`src/runtime`, `src/core`, `src/cmd/*.c`, `src/luals`) and the `@std` registry, the suites
    that run it; an `@std` Lua file, LuaLS's items and, when a comment of it changed, the doc tests that
    name @std; `docs/**`, the doc tests that read guides; `src/i18n/`, `i18n_test`;
@@ -107,8 +107,7 @@ run after a fresh checkout (or a long time) is wider and the next ones are narro
 Cross binaries are never chosen by the changes: add `cross:<module>`
 for native code, and run `just check` at checkpoints.
 
-The tests that read `lib/luna/docs` (the documentation site) need `xmake tour` (or
-`luna task tour`): `xmake` leaves it out, and they are skipped, saying so, while it is not current.
+The tests that read `lib/luna/docs` (the documentation site) need `luna task tour`: `luna build` leaves it out, and they are skipped, saying so, while it is not current.
 
 ## The build cache
 

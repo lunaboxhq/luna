@@ -285,7 +285,8 @@ end)
 test("the CommonMark specification and md4c's extension examples", function()
   local ran, failures = 0, {}
   for _, file in ipairs(FILES) do
-    local source = assert(fs.read(EXAMPLES .. "/" .. file), "md4c examples missing: build with xmake, run from the root")
+    local source = assert(fs.read(EXAMPLES .. "/" .. file),
+      "md4c examples missing: run `luna task prepare`, then from the root")
     for _, e in ipairs(examples(source)) do
       local opts = { html = true, gfm = false }
       for _, flag in ipairs(e.flags) do

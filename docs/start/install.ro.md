@@ -116,7 +116,7 @@ Luna este un program static. Nu are nevoie de nimic altceva pe mașina ta și nu
 
 ## Compilează din codul sursă
 
-Ai nevoie de un singur program: **xmake**, instrumentul de compilare. Instalează-l de pe [xmake.io](https://xmake.io). `xmake` compilează luna pe Linux; pentru macOS și Windows, folosește o versiune publicată.
+Ai nevoie de un singur program: un executabil `luna`. Orice versiune publicată este bună (instaleaz-o în unul dintre modurile de mai sus). Luna se compilează cu luna, iar nimic altceva nu este necesar: niciun alt instrument de compilare și niciun compilator din sistemul tău. Compilarea din codul sursă funcționează pe Linux; pentru macOS și Windows, folosește o versiune publicată.
 
 1. Clonează depozitul și intră în el.
 
@@ -128,10 +128,12 @@ Ai nevoie de un singur program: **xmake**, instrumentul de compilare. Instaleaz�
 2. Compilează luna.
 
    ```sh
-   xmake
+   luna task all
    ```
 
-   Prima compilare durează mult. Descarcă sămânța, adică versiunea Alba (0.1.0), și o verifică cu suma fixată în `scripts/seed.lock`. Apoi sămânța compilează backend-ul lunei, adică LLVM, Clang și LLD, din pachetele Alpine și din codul sursă LLVM, și compilează luna cu el. Compilările următoare refolosesc această muncă.
+   Prima compilare durează mult. `luna task prepare` aduce sursele fixate și generează tabelele. `luna task gen0` descarcă sămânța, adică versiunea Alba (0.1.0), și o verifică cu suma fixată în `scripts/seed.lock`; apoi sămânța compilează backend-ul lunei, adică LLVM, Clang și LLD, din pachetele Alpine și din codul sursă LLVM. `luna build` compilează luna cu el, iar `luna task tour` construiește site-ul documentației lunii. Compilările următoare refolosesc această muncă. Dacă nu ai nevoie de site, rulează `luna task prepare gen0 compile`.
+
+   Dacă nu ai deloc luna, `sh scripts/seed.sh` descarcă și dezarhivează sămânța în `build/seed/`; folosește `build/seed/luna` în locul lui `luna`.
 
 3. Verifică versiunea.
 
@@ -143,9 +145,9 @@ Ai nevoie de un singur program: **xmake**, instrumentul de compilare. Instaleaz�
    luna 0.2.1 creciente (<commit>)
    ```
 
-`xmake` scrie executabilul în `./luna`, în rădăcina depozitului. Executabilul are circa 257 MiB, pentru că are compilatorul în interior. O compilare dintr-un commit care nu este o versiune publicată spune `creciente` (în creștere) în locul numelui versiunii.
+`luna build` scrie executabilul în `./luna`, în rădăcina depozitului. Executabilul are circa 257 MiB, pentru că are compilatorul în interior. O compilare dintr-un commit care nu este o versiune publicată spune `creciente` (în creștere) în locul numelui versiunii.
 
-Docker nu este necesar. Este încă un mod de a compila luna, de la zero și fără o luna anterioară: `xmake f --gen0=docker`. Așa verifică proiectul că sămânța este cinstită.
+Docker nu este necesar. Este încă un mod de a face generația 0, de la zero și fără nicio luna anterioară: `luna task gen0 -- --docker`. Așa verifică proiectul că sămânța este cinstită.
 
 ## Targets
 
@@ -163,6 +165,6 @@ Bundle-urile cu biblioteca C, antetele ei și bibliotecile de runtime ale fiecă
 
 ## Rulează testele (opțional)
 
-`xmake smoke` rulează toate testele. Testele rulează cu un mediu gol, deci arată că luna nu are nevoie de nimic din sistemul tău. Rularea durează ceva timp.
+`luna task smoke -- all` rulează toate testele. Testele rulează cu un mediu gol, deci arată că luna nu are nevoie de nimic din sistemul tău. Rularea durează ceva timp.
 
 Următorul: [Primul tău program](hello.md).

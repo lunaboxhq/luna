@@ -167,12 +167,12 @@ local function tour_dir()
   return nil
 end
 
--- The site is not part of `xmake`'s default build: without a current one the test is skipped, and says so.
+-- The site is not part of `luna build`: without a current one the test is skipped, and says so.
 local site_current, site_why = tour.current()
 local site_test = site_current and test or function(name, fn) test.skip(name .. " (" .. site_why .. ")", fn) end
 
 site_test("luna's documentation (lib/luna/docs): the guides and a page per @std module, links resolved", function()
-  local dir = assert(tour_dir(), "lib/luna/docs: run `xmake tour`")
+  local dir = assert(tour_dir(), "lib/luna/docs: run `luna task tour`")
   local files = stored_tree(dir)
   test.ok(files["std.fs.html"] and files["std.fs.html"]:find('id="@std.fs.read"', 1, true))
   test.ok(files["std.fs.file.html"])

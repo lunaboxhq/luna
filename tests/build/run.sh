@@ -3,7 +3,7 @@
 # @std.test), run with `luna test`, with an empty environment and a
 # temporary cache.
 # build.lua's tests (tests/build/script/) share the tests' build cache.
-# Usage: xmake smoke   (or sh tests/build/run.sh). LUNA=<path> tests another binary.
+# Usage: luna task smoke (or sh tests/build/run.sh). LUNA=<path> tests another binary.
 set -u
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 luna="${LUNA:-$root/luna}"

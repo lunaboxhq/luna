@@ -36,7 +36,7 @@ source installs the host's; others are installed on request.
 Install it (in a luna checkout), then build again:
 
 ```lua
--- xmake bundle riscv64
+-- luna task bundle -- riscv64
 ```
 ]===],
   },
@@ -171,10 +171,10 @@ install.
 -- luna build app.lua   (lib/luna/std/json/ removed)
 ```
 
-Rebuild or reinstall luna (in a checkout: `xmake`):
+Rebuild or reinstall luna (in a checkout: `luna build`):
 
 ```lua
--- xmake
+-- luna build
 ```
 ]===],
   },
@@ -193,7 +193,7 @@ built with; it is missing from this install.
 Rebuild or reinstall luna:
 
 ```lua
--- xmake
+-- luna build
 ```
 ]===],
   },

@@ -1,7 +1,7 @@
 #!/bin/sh
-# Builds gen 0's image the way scripts/xmake/gen0.lua does (same tag, same
+# Builds gen 0's image the way scripts/lib/docker.lua does (same tag, same
 # build arguments) but with docker's output visible, so a failure of `apk` shows
-# in the CI log. xmake's own build of the image is then a cache hit.
+# in the CI log. `luna task gen0 -- --docker` then finds the image built.
 set -eu
 cd "$(dirname "$0")/../.."
 lock=scripts/alpine.lock

@@ -1,8 +1,7 @@
-# luna built and tested on GitHub (internals/specs/release-pipeline.md). Phase 5: no
-# docker. gen 0 is the seed (scripts/seed.lock, the release Alba) plus `luna task backend`
-# (phase 2: the backend from Alpine's packages, compiled by the seed's luna), and xmake
-# drives gen 0's Clang. Docker's gen 0, from nothing, is checked weekly by gen0-docker.yml
-# (gen 2 of both paths, byte for byte). Phase 3: luna cross-compiles luna
+# luna built and tested on GitHub (internals/specs/release-pipeline.md, luna-only-build.md). No docker and no
+# xmake: luna is built by luna. gen 0 is the seed (scripts/seed.lock, the release Alba) plus `luna task backend`
+# (the backend from Alpine's packages, compiled by the seed's luna), and `luna build` compiles luna with it.
+# Docker's gen 0, from nothing, is checked weekly by gen0-docker.yml (gen 2 of both paths, byte for byte). Phase 3: luna cross-compiles luna
 # (`dist`) and the arm64 and rv64 lunas run the tests (`quick-arm64`, `quick-rv64`,
 # `std-arm64`). qemu only runs what has no machine of its own.
 #
@@ -38,7 +37,6 @@ permissions:
 env:
   # Private repositories get 2 cores and 7 GB of RAM.
   LUNA_JOBS: 2
-  XMAKE_VERSION: 3.0.9
 
 jobs:
   build:
@@ -52,13 +50,8 @@ jobs:
           (sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL &)
           df -h /
 
-      - name: Install xmake
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: ${{ env.XMAKE_VERSION }}
-
       # Everything a build leaves outside git: gen 0, downloads, fetched and
-      # generated sources, xmake's objects and build cache, LuaLS, lib/. The key
+      # generated sources, luna's object cache (build/cache), LuaLS, lib/. The key
       # holds what gen 0 and the downloads are made from; the commit makes each
       # run save its own, and a run of another commit restores the latest.
       - name: Restore the build tree
@@ -67,20 +60,28 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/tree.tar
-          key: tree-${{ hashFiles('scripts/seed.lock', 'scripts/backend.lock', 'scripts/alpine.lock', 'scripts/deps.lock', 'scripts/lib/backend*.lua', 'src/backend/**', 'xmake.lua', 'scripts/xmake/gen0.lua', 'scripts/xmake/seed.lua') }}-${{ github.sha }}
+          key: tree-${{ hashFiles('scripts/seed.lock', 'scripts/backend.lock', 'scripts/alpine.lock', 'scripts/deps.lock', 'scripts/lib/backend*.lua', 'scripts/lib/seed.lua', 'src/backend/**') }}-${{ github.sha }}
           restore-keys: |
-            tree-${{ hashFiles('scripts/seed.lock', 'scripts/backend.lock', 'scripts/alpine.lock', 'scripts/deps.lock', 'scripts/lib/backend*.lua', 'src/backend/**', 'xmake.lua', 'scripts/xmake/gen0.lua', 'scripts/xmake/seed.lua') }}-
+            tree-${{ hashFiles('scripts/seed.lock', 'scripts/backend.lock', 'scripts/alpine.lock', 'scripts/deps.lock', 'scripts/lib/backend*.lua', 'scripts/lib/seed.lua', 'src/backend/**') }}-
             tree-
 
       - name: Unpack the build tree
         if: ${{ !inputs.fresh && steps.tree.outputs.cache-matched-key != '' }}
         run: tar -xf "${{ runner.temp }}/tree.tar" && rm "${{ runner.temp }}/tree.tar"
 
-      # gen 0 is the seed and the backend `luna task backend` makes from Alpine's packages
-      # and LLVM's sources (xmake skips both when build/gen0/xmake.stamp matches its
-      # inputs). No docker.
-      - name: Build luna (xmake)
-        run: xmake -y
+      # The seed (a release, checked by sha256), then luna's own tasks: the sources and tables, gen 0 (the seed and
+      # the backend `luna task backend` makes from Alpine's packages and LLVM's sources: no docker) and `luna build`,
+      # which compiles luna, the mirrors of what `luna build` needs and LuaLS. Each skips what is current.
+      - name: The seed
+        run: sh scripts/seed.sh
+      - name: Sources and tables
+        run: build/seed/luna task prepare
+      - name: Gen 0
+        run: build/seed/luna task gen0
+      - name: Build luna
+        run: build/gen0/luna build -q
+        env:
+          LUNA_CACHE_DIR: ${{ github.workspace }}/build/cache
 
       # The runtime cache of luna build is keyed by luna's mtime: a relink that
       # changed nothing keeps the old one.
@@ -165,7 +166,7 @@ jobs:
       - name: Run the suites
         run: ./luna run tests/run.lua ${{ matrix.suites }}
 
-  # gen 1 (xmake's luna) builds gen 2, gen 2 builds gen 3, and they must be the
+  # gen 1 (the luna `build` made) builds gen 2, gen 2 builds gen 3, and they must be the
   # same bytes. The tests of gen 3 are the quick job's (LUNA_BOOTSTRAP_NOTESTS).
   bootstrap:
     needs: build
@@ -177,10 +178,6 @@ jobs:
         with:
           pattern: "{luna-linux-amd64,workspace}"
           merge-multiple: true
-      - name: Install xmake
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: ${{ env.XMAKE_VERSION }}
       - name: Unpack
         run: |
           sudo apt-get update -qq
@@ -188,7 +185,7 @@ jobs:
           tar --zstd -xf luna-linux-amd64.tar.zst
           tar --zstd -xf workspace.tar.zst
       - name: Bootstrap (gen 2 == gen 3)
-        run: LUNA_BOOTSTRAP_NOTESTS=1 xmake bootstrap
+        run: LUNA_BOOTSTRAP_NOTESTS=1 ./luna task bootstrap
 
   # The @std tests as binaries, one target per job (cross compiled here, run by
   # std-binaries on the target's own machine). The runtime and native modules

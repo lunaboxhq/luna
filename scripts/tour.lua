@@ -1,6 +1,6 @@
 -- Builds luna's documentation for `luna --tour` into the directory given
--- (lib/luna/docs): `./luna run scripts/tour.lua lib/luna/docs`. xmake runs it
--- after luna and LuaLS are built (xmake.lua, target `tour`).
+-- (lib/luna/docs): `./luna run scripts/tour.lua lib/luna/docs`. `luna task tour` runs it
+-- after luna and LuaLS are built.
 -- With --plain the site is written as it is, uncompressed, ready to upload to
 -- any static host (GitHub Pages, file://).
 -- With --deploy the site is a profile for a static host that bills by size (Netlify): the reference

@@ -24,7 +24,7 @@ Alternativa este designul obișnuit, în care un driver de compilare apelează `
 
 ## Costul
 
-Executabilul este mare. Îl compilezi o singură dată, din surse, cu xmake și Docker. După aceea nu are nevoie de nimic altceva ca să ruleze: păstrează-l împreună cu directorul `lib/` și funcționează. Prima compilare a unui program pentru o țintă poate dura minute, pentru că luna compilează fiecare modul standard pe care îl folosește programul, pentru acea țintă. Compilarile ulterioare reutilizează cache-ul.
+Executabilul este mare. Îl instalezi o singură dată, dintr-o versiune publicată sau compilat din codul sursă cu `luna task all`. După aceea nu are nevoie de nimic altceva ca să ruleze: păstrează-l împreună cu directorul `lib/` și funcționează. Prima compilare a unui program pentru o țintă poate dura minute, pentru că luna compilează fiecare modul standard pe care îl folosește programul, pentru acea țintă. Compilarile ulterioare reutilizează cache-ul.
 
 ## Părțile binarului
 

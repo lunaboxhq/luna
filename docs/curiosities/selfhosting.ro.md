@@ -11,13 +11,13 @@ Luna este scrisă în Lua și C, iar în interior conține un compilator C și C
 
 Prima lună are nevoie de un compilator, iar luna nu se poate compila pe sine înainte să existe. Deci lanțul pornește din afară, iar fiecare generație construiește următoarea.
 
-1. **Generația 0** este construită într-un container Docker cu Alpine Linux. Containerul construiește linkerul LLD și părțile backend-ului pe care le leagă luna. Apoi construiește un `luna` care conține doar compilatorul, fără Lua. Acesta este singurul pas care folosește un compilator pe care luna însăși nu l-a construit.
-2. **Generația 1** este construită de xmake. Compilează întreaga lună, codul Lua și modulele `@std`, cu generația 0. Rezultatul este `./luna`, executabilul pe care îl folosești.
+1. **Generația 0** este un `luna` care conține doar compilatorul, fără Lua, și backend-ul pe care îl leagă luna. În mod obișnuit este o versiune a lunii (sămânța, fixată prin sumă de control), plus un backend pe care sămânța îl construiește din pachetele Alpine și din codul sursă LLVM. De la zero, se construiește într-un container Docker cu Alpine Linux, care construiește linkerul LLD și părțile backend-ului pe care le leagă luna cu compilatorul containerului. Acesta este singurul pas care folosește un compilator pe care luna însăși nu l-a construit.
+2. **Generația 1** este `./luna`, construit cu generația 0: `luna build` compilează întreaga lună, codul Lua și modulele `@std`. (Din generația 0 a Docker-ului nu există o lună cu care să rulezi `luna build`, deci un mic script de shell, `scripts/gen0/frontend.sh`, compilează aceleași fișiere.) Acesta este executabilul pe care îl folosești.
 3. **Generațiile 2 și 3** sunt construite de luna. `./luna` construiește generația 2 din aceleași surse, iar generația 2 construiește generația 3.
 
 ## Verificarea de bootstrap
 
-`xmake bootstrap` rulează pașii doi și trei fără Docker și fără nicio unealtă din sistemul tău. Construiește generația 2 din `./luna`, apoi generația 3 din generația 2. Compară cele două fișiere după hash-urile lor SHA-256:
+`luna task bootstrap` rulează pașii doi și trei fără Docker și fără nicio unealtă din sistemul tău. Construiește generația 2 din `./luna`, apoi generația 3 din generația 2. Compară cele două fișiere după hash-urile lor SHA-256:
 
 - Dacă diferă, construirea eșuează cu `self-hosting NOT reproducible: gen 2 != gen 3`.
 - Dacă se potrivesc, afișează `fixed point: gen 2 == gen 3 byte for byte`. Apoi rulează testele rapide cu generația 3, deci testele verifică compilatorul pe care l-a produs lanțul.

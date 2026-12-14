@@ -217,7 +217,7 @@ test.describe("brotli", function()
         count = count + 1
       end
     end
-    assert(count >= 2, "brotli's test files are missing (xmake fetches them)")
+    assert(count >= 2, "brotli's test files are missing (`luna task prepare` fetches them)")
   end)
 
   test("its errors read as brotli names them, without the leading underscore", function()

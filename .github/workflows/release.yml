@@ -4,7 +4,7 @@
 # website's installers), and only then publishes the GitHub release. A dry run (a tag such as `v0.2.0-dryrun`, or a
 # manual run with `tag`) does everything but publish.
 #
-#   plan ── build (linux amd64, xmake) ──┬── dist (linux arm64, rv64: luna task dist) ──┐
+#   plan ── build (linux amd64, luna build) ──┬── dist (linux arm64, rv64: luna task dist) ──┐
 #                                        ├── dist-macos (arm64, amd64) ─────────────────┤
 #                                        └── dist-windows (amd64) ──────────────────────┴── sums ──┬── verify (linux)
 #                                                                                                   ├── verify-macos ──── publish
@@ -37,7 +37,6 @@ permissions:
 
 env:
   LUNA_JOBS: 2
-  XMAKE_VERSION: 3.0.9
 
 jobs:
   plan:
@@ -77,7 +76,7 @@ jobs:
           { echo "tag=$tag"; echo "base=$base"; echo "name=$name"; echo "ci_run=$run"; echo "publish=$publish"; } >> "$GITHUB_OUTPUT"
           echo "release $base ${name:-(no name)} from $GITHUB_SHA, tested by run $run, publish=$publish"
 
-  # luna for amd64 by the xmake path, from the tag. A tag push cannot read the caches of a branch, so the tree
+  # luna for amd64 by `luna build` (the seed, gen 0 and luna's own build.lua), from the tag. A tag push cannot read the caches of a branch, so the tree
   # comes from the green run's artifacts (a dispatch on a branch also tries the cache, which has the objects).
   build:
     needs: plan
@@ -97,19 +96,14 @@ jobs:
           (sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL &)
           df -h /
 
-      - name: Install xmake
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: ${{ env.XMAKE_VERSION }}
-
       - name: Restore the build tree
         id: tree
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/tree.tar
-          key: tree-${{ hashFiles('scripts/seed.lock', 'scripts/backend.lock', 'scripts/alpine.lock', 'scripts/deps.lock', 'scripts/lib/backend*.lua', 'src/backend/**', 'xmake.lua', 'scripts/xmake/gen0.lua', 'scripts/xmake/seed.lua') }}-${{ github.sha }}
+          key: tree-${{ hashFiles('scripts/seed.lock', 'scripts/backend.lock', 'scripts/alpine.lock', 'scripts/deps.lock', 'scripts/lib/backend*.lua', 'scripts/lib/seed.lua', 'src/backend/**') }}-${{ github.sha }}
           restore-keys: |
-            tree-${{ hashFiles('scripts/seed.lock', 'scripts/backend.lock', 'scripts/alpine.lock', 'scripts/deps.lock', 'scripts/lib/backend*.lua', 'src/backend/**', 'xmake.lua', 'scripts/xmake/gen0.lua', 'scripts/xmake/seed.lua') }}-
+            tree-${{ hashFiles('scripts/seed.lock', 'scripts/backend.lock', 'scripts/alpine.lock', 'scripts/deps.lock', 'scripts/lib/backend*.lua', 'scripts/lib/seed.lua', 'src/backend/**') }}-
             tree-
 
       - name: Unpack the build tree
@@ -133,10 +127,17 @@ jobs:
           tar --zstd -xf workspace.tar.zst
           rm luna-linux-amd64.tar.zst workspace.tar.zst
 
-      # gen 0 is the seed and its backend (phase 5): no docker. xmake skips both when the tree
-      # of the green run is current.
-      - name: Build luna (xmake)
-        run: xmake -y
+      # gen 0 is the seed and its backend: no docker. Each step skips what the green run's tree already has.
+      - name: The seed
+        run: sh scripts/seed.sh
+      - name: Sources and tables
+        run: build/seed/luna task prepare
+      - name: Gen 0
+        run: build/seed/luna task gen0
+      - name: Build luna
+        run: build/gen0/luna build -q
+        env:
+          LUNA_CACHE_DIR: ${{ github.workspace }}/build/cache
 
       # What a release says it is: not a build of a commit, and nothing else.
       - name: luna says what the release is

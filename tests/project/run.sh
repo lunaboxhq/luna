@@ -1,7 +1,7 @@
 #!/bin/sh
 # Tests of projects (Luna.toml, luna init, project builds), with an empty
 # environment.
-# Usage: xmake smoke   (or sh tests/project/run.sh). LUNA=<path> tests another binary.
+# Usage: luna task smoke (or sh tests/project/run.sh). LUNA=<path> tests another binary.
 set -u
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 luna="${LUNA:-$root/luna}"

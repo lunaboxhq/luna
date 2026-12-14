@@ -171,9 +171,8 @@ source deps/pcre2/src/pcre2_compile.c
 - Paths are relative to the module's directory and may not leave it
   (no absolute paths, no `..`). Anything else is an error.
 
-The same file drives the three builds of a module, so they cannot
-diverge: xmake (luna's own copy), `xmake bootstrap` (from the luna
-target's file configuration) and `luna build` (`runtime.std_object`,
+The same file drives the builds of a module, so they cannot
+diverge: luna's own build (`scripts/lib/std_conf.lua`) and `luna build` (`runtime.std_object`,
 which also puts the manifest in the object's cache key). It is installed
 with the module in `lib/luna/std/<name>/`.
 
@@ -183,7 +182,7 @@ Code that differs per system lives in `<part>_<system>.c` (`linux`, `darwin`, `w
 Linux and macOS share), beside `native.c`, which stays the portable binding of C to Lua. A file with a system suffix is
 compiled only for targets of that system; every other file of the module compiles everywhere. The module's files talk
 through a small internal header (`poll.h`, `core.h`...) whose functions are named `luna_<module>_<what>`. One rule,
-implemented in xmake, in the luna path and in `luna build` and tested to agree: see
+implemented in luna's own build and in `luna build`, and tested to agree: see
 [`native-per-os.md`](native-per-os.md).
 
 ## Testing strategy
@@ -235,7 +234,7 @@ implemented in xmake, in the luna path and in `luna build` and tested to agree: 
 8. There is no `conventions_test.lua`: every module's own tests check the
    code of each failure (`fs_test.lua` covers the errno table), which
    keeps each check next to the function it is about.
-9. **`build.conf`** (round 3, for PCRE2): one manifest read by xmake,
-   the bootstrap and `luna build`, instead of special cases per library
+9. **`build.conf`** (round 3, for PCRE2): one manifest read by luna's own build
+   and `luna build`, instead of special cases per library
    in each. Its sources are plain paths, not globs: a library's source
    list is short and fixed, and a missing file is reported by name.

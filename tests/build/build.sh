@@ -1,7 +1,7 @@
 #!/bin/sh
 # Integration tests of `luna build`, with an empty environment and a
 # temporary cache: binaries have to behave just like `luna run`.
-# Usage: xmake smoke   (or sh tests/build/build.sh). LUNA=<path> tests another binary.
+# Usage: luna task smoke (or sh tests/build/build.sh). LUNA=<path> tests another binary.
 set -u
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 luna="${LUNA:-$root/luna}"

@@ -32,7 +32,7 @@ int main(void) {
 ]]
 
 test("offsets, DST flags and abbreviations agree with musl's localtime", function()
-  assert(fs.is_dir(ZONEINFO), "build/tzdata/zoneinfo missing: build with xmake, run from the root")
+  assert(fs.is_dir(ZONEINFO), "build/tzdata/zoneinfo missing: run `luna task prepare`, then from the root")
   local dir = assert(fs.temp_dir())
   assert(fs.write(dir .. "/helper.c", HELPER))
   assert(process.run({ LUNA, "cc", "-O2", "-o", dir .. "/helper", dir .. "/helper.c" }))

@@ -1,6 +1,6 @@
 # Pinned third-party C sources: the single source of truth for every
 # line of C that luna compiles and did not write. Nothing here is
-# committed: `xmake` downloads each archive into .downloads/deps/, checks
+# committed: `luna task prepare` downloads each archive into .downloads/deps/, checks
 # its sha256 and extracts the listed files to `dest` (gitignored).
 #
 #   root     the archive's top directory
@@ -15,7 +15,7 @@
 # at any depth, except under included/: sources that another source
 # #includes by name, which do not compile alone (an include path).
 #
-# To update: change version, url and sha256 together; the next `xmake`
+# To update: change version, url and sha256 together; the next `luna task prepare`
 # fetches it again.
 
 [lua]
@@ -63,7 +63,7 @@ root    = "xxHash-0.8.4"
 dest    = "src/std/hash/deps/xxhash"
 files   = ["LICENSE", "xxhash.h"]
 
-# Not C: the Unicode Character Database, from which scripts/xmake/unicode.lua
+# Not C: the Unicode Character Database, from which scripts/lib/gen/unicode.lua
 # generates @std.utf8's tables (src/std/utf8/deps/unicode/tables.h).
 # NormalizationTest.txt is the oracle of tests/std/utf8_test.lua.
 [ucd]
@@ -77,7 +77,7 @@ files   = ["UnicodeData.txt", "SpecialCasing.txt", "CaseFolding.txt", "EastAsian
 
 # CLDR's plural rules (Unicode CLDR 48.2, core data): @std.i18n's rules
 # for every language are generated from plurals.xml into
-# src/std/i18n/internal/plural.lua (scripts/xmake/cldr.lua); its tests
+# src/std/i18n/internal/plural.lua (scripts/lib/gen/cldr.lua); its tests
 # check every locale against the file's own samples.
 [cldr]
 version = "48.2"
@@ -91,7 +91,7 @@ files   = ["LICENSE", "common/supplemental/plurals.xml => plurals.xml"]
 # LuaLS (lua-language-server), luna's companion for lint, fmt, lsp and doc
 # (internals/specs/luals.md): the release's archive with every submodule. Its
 # C/C++ (Lua 5.5, bee.lua, lpeglabel, EmmyLuaCodeStyle) is compiled by luna
-# (scripts/xmake/luals.lua); its Lua (script/, meta/ without 3rd/, every
+# (scripts/lib/luals_units.lua); its Lua (script/, meta/ without 3rd/, every
 # locale/) is installed beside the binary in lib/luna/tools/luals/.
 [luals]
 version = "3.19.2"
@@ -145,7 +145,7 @@ files   = ["LICENSE", "certifi/cacert.pem => cacert.pem"]
 
 # zlib: gzip, zlib and raw deflate for @std.compress, without the file API
 # (gz*.c; CVE-2026-85091, which Alpine patches, is in gzwrite.c). luna's
-# LLVM uses this copy too: luna links no other zlib (xmake.lua). The
+# LLVM uses this copy too: luna links no other zlib (src/std/compress/). The
 # sha256 is checked against Alpine's APKBUILD (sha512) and the release's
 # signature.
 [zlib]
@@ -204,7 +204,7 @@ root    = "nghttp2-1.70.0"
 dest    = "src/std/http/deps/nghttp2"
 files   = ["COPYING", "lib/*.c => .", "lib/*.h => .", "lib/includes/nghttp2/*.h => nghttp2"]
 
-# Not C: Mozilla's Public Suffix List, from which scripts/xmake/psl.lua
+# Not C: Mozilla's Public Suffix List, from which scripts/lib/gen/psl.lua
 # generates @std.http.jar's table (src/std/http/deps/psl/psl.h): a cookie
 # may not be set for a public suffix. Pinned by commit.
 [psl]
@@ -263,7 +263,7 @@ root    = "crypt_blowfish-1.3"
 dest    = "src/std/crypto/deps/crypt_blowfish"
 files   = ["README", "crypt_blowfish.c", "crypt_blowfish.h"]
 
-# Not C: mime-db's db.json, from which scripts/xmake/mimedb.lua generates
+# Not C: mime-db's db.json, from which scripts/lib/gen/mimedb.lua generates
 # @std.mime's table (src/std/mime/deps/mimedb/mimedb.h).
 [mimedb]
 version = "1.54.0"
@@ -421,7 +421,7 @@ files   = ["LICENSE", "tests/valid/**"]
 
 # @std.datetime: IANA's time zone database. tzcode gives zic (compiled by
 # gen 0, never the host's); tzdata the zones it compiles
-# (scripts/xmake/tzdata.lua turns them into one C header). Public domain.
+# (scripts/lib/gen/tzdata.lua turns them into one C header). Public domain.
 [tzcode]
 version = "2026e"
 url     = "https://data.iana.org/time-zones/releases/tzcode2026e.tar.gz"
@@ -501,7 +501,7 @@ files   = ["sqlite3.c", "sqlite3.h"]
 
 # luna doc's fonts (internals/specs/luna-doc.md): IBM Plex Sans and JetBrains
 # Mono, fontsource's woff2 subsets for Latin and Latin Extended (luna's
-# languages), shipped inside every site with their licence; xmake copies
+# languages), shipped inside every site with their licence; `luna build` copies
 # them to lib/luna/doc/fonts/.
 [font_plex_sans]
 version = "5.3.0"

@@ -1,8 +1,6 @@
 -- Third-party sources (scripts/deps.lock) fetched into the tree: downloaded into
 -- .downloads/deps/, checked against their sha256, extracted and installed at
--- their destination (gitignored). The luna path's twin of
--- scripts/xmake/deps.lua; both leave the same files and the same stamps
--- (build/deps/<name>.stamp), so whichever ran last leaves the other nothing to do.
+-- their destination (gitignored), with a stamp per dependency (build/deps/<name>.stamp) that says what is current.
 local archive = require("@std.archive")
 local crypto = require("@std.crypto")
 local fs = require("@std.fs")
@@ -51,7 +49,7 @@ end
 ---Copies the dependency's files from the extracted tree to its destination.
 ---"from => to" renames one file; with a glob, `to` is a directory (relative to
 ---the destination, "." for itself) that receives every match flat; with a single
----file, "." is the destination itself: the file keeps its name (as xmake's os.cp).
+---file, "." is the destination itself: the file keeps its name.
 ---@param dep table
 ---@param tree string
 function deps.install(dep, tree)
@@ -83,8 +81,7 @@ function deps.install(dep, tree)
     elseif from then
       local source = tree .. "/" .. from
       assert(fs.is_file(source), ("%s: %s is not in the archive"):format(dep.name, from))
-      -- "." is the destination itself: the file keeps its name (xmake's os.cp
-      -- into a directory does the same; fs.copy needs the final file's name).
+      -- "." is the destination itself: the file keeps its name (fs.copy needs the final file's name).
       local target = to == "." and dep.dest .. "/" .. from:match("[^/]*$") or dep.dest .. "/" .. to
       copy(source, target)
     else

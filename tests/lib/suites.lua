@@ -78,7 +78,7 @@ local RULES = {
   { { "tests/watch/*" }, { "watch" } },
   { { "tests/build/*", "build.lua", "scripts/lib/*", "scripts/tasks/*" }, { "build" } },
   { { "tests/project/*", "Luna.toml" }, { "project" } },
-  { { "tests/luals/*", "scripts/xmake/luals.lua" }, { "luals" } },
+  { { "tests/luals/*" }, { "luals" } },
   { { "src/luals/*" }, { "luals", "lint", "fmt", "lsp", "doc" } },
   { { "tests/lint/*" }, { "lint" } },
   { { "tests/fmt/*" }, { "fmt" } },
@@ -296,11 +296,10 @@ end
 
 -- Whole suites the narrow rules name for what no trace sees (a build file, C, a mirror).
 local function narrow_suites(path)
-  if path == "scripts/xmake/luals.lua" then return { "luals" } end
   if matches("scripts/gen0/*", path) or path == "scripts/alpine.lock" or path == "scripts/target.sh" then
     return { "compiler", "tools" }
   end
-  if matches("scripts/*", path) or path == "xmake.lua" or path == "build.lua" then return { "build" } end
+  if matches("scripts/*", path) or path == "build.lua" then return { "build" } end
   if path == "Luna.toml" then return { "project" } end
   if matches("src/backend/*", path) then return { "compiler", "tools" } end
   if matches("src/runtime/*", path) or matches("src/core/*", path) or matches("src/cmd/*.c", path)

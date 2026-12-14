@@ -259,7 +259,7 @@ end
 test("James Clark's XML tests (W3C suite): valid documents and their canonical form", function()
   local dir = XMLTEST .. "/valid/sa"
   local ran, failures = 0, {}
-  for _, name in ipairs(assert(fs.list(dir), "xmltest missing: build with xmake, run from the root")) do
+  for _, name in ipairs(assert(fs.list(dir), "xmltest missing: run `luna task prepare`, then from the root")) do
     if name:match("%.xml$") then
       ran = ran + 1
       local got, err = canonical(assert(fs.read(dir .. "/" .. name)))

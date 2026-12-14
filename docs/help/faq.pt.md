@@ -19,7 +19,7 @@ Não. O luna contém Clang, LLVM e LLD. Ele nunca executa uma ferramenta do seu 
 
 ## Posso baixar uma versão publicada?
 
-Ainda não. O luna não tem versões pré-compiladas. Compile-o a partir do código-fonte com o xmake e o Docker, como descreve o README do repositório.
+Sim. Cada versão tem um arquivo por sistema, e um instalador; [Instale o luna](../start/install.md) os tem. Você também pode compilar o luna a partir do código-fonte com `luna task all`, como descreve o README do repositório.
 
 ## Para quais sistemas o luna pode gerar binários?
 

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Tests of `luna graph` (internals/specs/luna-graph.md): tests/graph/**/*_test.lua
 # with `luna test`, an empty environment and a cache of their own.
-# Usage: xmake smoke graph   (or sh tests/graph/run.sh). LUNA=<path> tests another binary.
+# Usage: luna task smoke -- graph (or sh tests/graph/run.sh). LUNA=<path> tests another binary.
 set -u
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 luna="${LUNA:-$root/luna}"

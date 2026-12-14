@@ -1,14 +1,13 @@
 -- luna's own build, as a luna project (internals/specs/repo-build.md): the C of
 -- luna and of every native @std module compiled with luna's own compiler, linked
--- against the host bundle gen 0 made, and installed where xmake installs it: ./luna,
+-- against the host bundle gen 0 made, and installed: ./luna,
 -- the mirrors of what `luna build` compiles per program (lib/luna/runtime, std, doc)
 -- and LuaLS. It never writes the tree and fetches nothing: `luna task prepare` and
 -- `luna task gen0` (the seed and the backend) did that.
 local build = require("@std.build")
 local fs = require("@std.fs")
 local build_info = require("scripts.lib.build_info")
-local embed_lua = require("scripts.lib.embed_lua")
-local std_conf = require("scripts.lib.std_conf")
+local frontend = require("scripts.lib.frontend")
 
 -- `luna run` and `luna test` build in debug mode: they have no use for a luna.
 if build.mode == "debug" then return end
@@ -23,11 +22,6 @@ local windows = triple:find("%-windows%-gnu$") ~= nil
 -- the system of the target, as `luna build` names it: it selects the per-system files of @std's modules
 -- (internals/specs/native-per-os.md)
 local system = windows and "windows" or macos and "macos" or "linux"
--- (Windows has no POSIX layer for Lua's libraries: the programs luna builds for it are compiled the same way)
-local lua_defines = windows and {} or { "LUA_USE_POSIX" }
-
--- What the shared description needs of the tree.
-local api = { read = fs.read, is_file = fs.is_file, is_dir = fs.is_dir, glob = fs.glob }
 
 local function sorted(list)
   table.sort(list)
@@ -44,23 +38,6 @@ end
 
 local function basename(file) return file:match("[^/]*$") end
 
--- One line per translation unit for `luna task parity`: file | defines | includes | flags.
-local units = {}
-local function unit(file, spec)
-  local defines, includes, flags = {}, {}, {}
-  for _, define in ipairs(spec.defines or {}) do defines[#defines + 1] = define end
-  -- (build.out is xmake's build/gen)
-  for _, include in ipairs(spec.includes or {}) do
-    includes[#includes + 1] = include == build.out and "build/gen" or
-      include
-  end
-  for _, flag in ipairs(spec.flags or {}) do
-    if flag ~= "-fvisibility=hidden" then flags[#flags + 1] = flag end
-  end
-  units[#units + 1] = ("%s|%s|%s|%s"):format(file, table.concat(sorted(defines), " "),
-    table.concat(sorted(includes), " "), table.concat(sorted(flags), " "))
-end
-
 ---------------------------------------------------------------------------------------------------
 -- luna itself, for the target whose backend exists (internals/specs/release-pipeline.md): the host's
 -- (gen 0, or `luna task backend`) and, to cross-compile luna, any other's (`luna task backend -- arch`).
@@ -75,72 +52,35 @@ if cross and not have_backend then
 end
 if not cross and not have_backend then
   build.fail(
-    "gen 0 is missing: run `luna task gen0` (the seed; `-- --docker` builds it in docker), `luna task backend`, or `xmake`")
+    "gen 0 is missing: run `luna task gen0` (the seed; `-- --docker` builds it in docker) or `luna task backend`")
 end
 if have_backend then
   build.input(fs.is_file(backend_stamp) and backend_stamp or "build/gen0.stamp")
 
   local objects = {}
-  local function cc(files, spec)
-    spec.sources = sorted(files)
-    spec.std = spec.std or "gnu11"
-    spec.defines = spec.defines or {}
-    spec.defines[#spec.defines + 1] = "NDEBUG"
-    spec.flags = spec.flags or {}
-    spec.flags[#spec.flags + 1] = "-fvisibility=hidden"
-    for _, file in ipairs(files) do unit(file:sub(1, 1) == "/" and "<generated>" or file, spec) end
-    for _, object in ipairs(build.cc(spec)) do objects[#objects + 1] = object end
-  end
-
-  local base_includes = { "src", "src/backend", "deps/argparse-1.1.0", "deps/lua-5.1.5/src" }
-  local function with_base(extra)
-    local list = { unpack(base_includes) }
-    for _, include in ipairs(extra or {}) do list[#list + 1] = include end
-    return list
-  end
-
-  -- the frontend: the command line, the runtime, @std's registry, the core
-  local frontend = { "src/cmd/main.c", "src/cmd/run/run.c", "src/core/compiler.c", "src/core/sha256.c",
-    "deps/argparse-1.1.0/argparse.c" }
-  for _, file in ipairs(fs.glob("src/std/*.c")) do frontend[#frontend + 1] = file end
-  for _, file in ipairs(fs.glob("src/runtime/*.c")) do frontend[#frontend + 1] = file end
-  cc(filter(frontend, function(file) return file ~= "src/cmd/main.c" end),
-    { includes = with_base(), defines = lua_defines })
-
-  -- what this build knows about itself: only main.c includes it (internals/specs/build-info.md)
-  -- (a worktree's git directory is outside the project: reading it asks for the permission, and a refusal
-  -- is a build of an `unknown` channel with a warning, never a release)
-  local info = assert(build_info.collect(".", { read = fs.read, exists = fs.exists }, triple))
-  if info.warning then
-    build.warn("the commit of this build cannot be found (" .. info.warning .. "): its channel is "
+  -- (scripts/lib/frontend.lua describes the files and flags: `luna task units` writes the same for a shell)
+  -- a worktree's git directory is outside the project: reading it asks for the permission, and a refusal
+  -- is a build of an `unknown` channel with a warning, never a release
+  local warning = frontend.generate(build.out, fs, triple, build.root)
+  if warning then
+    build.warn("the commit of this build cannot be found (" .. warning .. "): its channel is "
       .. build_info.UNKNOWN .. "; pass --allow-read=<the git directory> for a worktree")
   end
-  local header = build_info.header(info)
-  if fs.read(build.out .. "/luna_build.h") ~= header then assert(fs.write(build.out .. "/luna_build.h", header)) end
-  cc({ "src/cmd/main.c" }, { includes = with_base({ build.out }), defines = lua_defines })
-
-  -- Lua 5.1.5 without its programs
-  cc(filter(fs.glob("deps/lua-5.1.5/src/*.c"), function(file)
-    local name = basename(file)
-    return name ~= "lua.c" and name ~= "luac.c" and name ~= "print.c"
-  end), { includes = with_base(), defines = lua_defines, flags = { "-Wno-parentheses-equality" } })
-
-  -- every @std module's C: its own files and the third-party code of deps/<lib>/ (with -w)
-  for _, dir in ipairs(sorted(fs.glob("src/std/*"))) do
-    if fs.is_dir(dir) then
-      for _, group in ipairs(std_conf.groups(dir, api, system)) do
-        cc(group.files, {
-          includes = with_base(group.includes),
-          defines = { unpack(lua_defines), unpack(group.defines) },
-          flags = { unpack(group.flags) },
-        })
-      end
+  for _, group in ipairs(frontend.groups(fs, system, build.out)) do
+    local defines = { unpack(group.defines) }
+    defines[#defines + 1] = "NDEBUG"
+    local flags = { unpack(group.flags) }
+    flags[#flags + 1] = "-fvisibility=hidden"
+    for _, object in ipairs(build.cc({
+      sources = group.files,
+      includes = group.includes,
+      defines = defines,
+      flags = flags,
+      std = "gnu11",
+    })) do
+      objects[#objects + 1] = object
     end
   end
-
-  -- the embedded Lua table: luna.cmd.*, luna.i18n.*, the Lua @std modules
-  assert(fs.write(build.out .. "/embedded_lua.c", embed_lua.generate(embed_lua.modules(build.root, api))))
-  cc({ build.out .. "/embedded_lua.c" }, { includes = with_base(), defines = lua_defines })
 
   local exe = build.executable({
     name = "luna",
@@ -198,9 +138,6 @@ if have_backend then
   if cross then
     -- the target's backend travels with its luna (it is what `luna build` of luna links with there)
     for _, file in ipairs(sorted(fs.glob(bundle .. "/*"))) do build.install(file, file) end
-  else
-    assert(fs.write(build.out .. "/units.txt", table.concat(sorted(units), "\n") .. "\n"))
-    build.install(build.out .. "/units.txt", "build/luna-units.txt")
   end
 end
 

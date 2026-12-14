@@ -65,8 +65,8 @@ return {
   ["Lua {versions}"] = "Lua {versions}",
   ["LuaLS did not finish in {seconds} s"] = "LuaLS n-a terminat în {seconds} s",
   ["LuaLS failed (exit code {code}): {output}"] = "LuaLS a eșuat (codul {code}): {output}",
-  ["LuaLS is not installed in {path} (build luna with xmake)"] =
-  "LuaLS nu e instalat în {path} (compilați luna cu xmake)",
+  ["LuaLS is not installed in {path} (reinstall luna)"] =
+  "LuaLS nu e instalat în {path} (reinstalați luna)",
   ["LuaLS's report cannot be read: {message}"] = "raportul LuaLS e ilizibil: {message}",
   ["Markdown, one file per module, in [doc] output"] = "Markdown, un fișier pe modul, în [doc] output",
   ["Mentioned in:"] = "Menționat în:",
@@ -219,8 +219,8 @@ return {
   "luna lint: {errors} erori, {warnings} avertismente în {files} fișiere",
   ["luna lsp: LuaLS stopped; restart the language server"] = "luna lsp: LuaLS s-a oprit; repornește serverul de limbaj",
   ["luna lsp: Luna.toml: {message} ({code})"] = "luna lsp: Luna.toml: {message} ({code})",
-  ["luna's documentation is not installed in {dir}; run xmake to build it"] =
-  "documentația luna nu este instalată în {dir}; rulează xmake pentru a o construi",
+  ["luna's documentation is not installed in {dir}; run `luna task tour` to build it"] =
+  "documentația luna nu este instalată în {dir}; rulează `luna task tour` pentru a o construi",
   ["luna's language: en, es, pt, fr, it, ro, ca (default: LANG)"] =
   "limba lui luna: en, es, pt, fr, it, ro, ca (implicit: LANG)",
   ["luna: apply the fix of {name} ({code})"] = "luna: aplică fixul pentru {name} ({code})",

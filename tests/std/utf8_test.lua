@@ -242,7 +242,7 @@ test.describe("Unicode", function()
   test("NormalizationTest.txt: every line", function()
     local fs = require("@std.fs")
     local text = fs.read(NORMALIZATION_TEST)
-    test.ok(text, NORMALIZATION_TEST .. " is missing: build with xmake and run from the repository root")
+    test.ok(text, NORMALIZATION_TEST .. " is missing: run `luna task prepare` and run from the repository root")
     local failures, lines, part1 = {}, 0, {}
     local part
     for line in text:gmatch("[^\n]+") do

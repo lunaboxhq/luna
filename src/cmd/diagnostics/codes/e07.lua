@@ -370,11 +370,11 @@ That directory is missing, so this luna was built or copied without it.
 -- luna --tour
 ```
 
-In luna's repository, build it (`xmake` generates the documentation after
-LuaLS), or install a luna that ships `lib/luna/docs/`:
+In luna's repository, build it (`luna task tour` generates the documentation after
+LuaLS is built), or install a luna that ships `lib/luna/docs/`:
 
 ```lua
--- xmake
+-- luna task tour
 -- luna --tour
 ```
 ]===],

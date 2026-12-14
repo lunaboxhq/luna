@@ -11,7 +11,6 @@ local test = require("@std.test")
 local function needs_net(name, fn)
   test(name, fn)
 end
-local time = require("@std.time")
 
 local LUNA = os.getenv("LUNA") or assert(env.executable())
 local PROJECT = "tests/doc/fixtures/project"
@@ -19,6 +18,14 @@ local PROJECT = "tests/doc/fixtures/project"
 local function luna(cwd, ...)
   return assert(process.run({ LUNA, "doc", ... }, {
     cwd = cwd, clear_env = true, env = { LUNA_CACHE_DIR = os.getenv("LUNA_CACHE_DIR") }, timeout = 300,
+  }))
+end
+
+-- Like `luna`, with a cache of its own: what `luna doc` leaves there says whether it started LuaLS (its logs and
+-- meta go to the cache), which does not depend on how fast the machine is.
+local function luna_with_cache(cwd, cache, ...)
+  return assert(process.run({ LUNA, "doc", ... }, {
+    cwd = cwd, clear_env = true, env = { LUNA_CACHE_DIR = cache }, timeout = 300,
   }))
 end
 
@@ -68,14 +75,18 @@ end
 
 test("a name, or the project's docs, outside a project: E0715 at once, before LuaLS", function()
   with_dir({}, function(dir)
+    local n = 0
     for _, argv in ipairs({ { "greet.hello" }, {}, { "--serve" }, { "--format", "md" }, { "--coverage" },
       { "--annotate" }, { "fs.read" } }) do
-      local started = time.monotonic()
-      local r = luna(dir, unpack(argv))
+      n = n + 1
+      local cache = dir .. "/cache" .. n
+      assert(fs.mkdir(cache))
+      local r = luna_with_cache(dir, cache, unpack(argv))
       local label = table.concat(argv, " ")
       test.eq(r.code, 1, label)
       test.ok(r.stderr:find("E0715", 1, true), label .. ": " .. r.stderr)
-      test.ok(time.monotonic() - started < 2, label .. " answers at once")
+      -- (LuaLS was never started: it would have written its logs and meta to the cache)
+      test.eq(#assert(fs.list(cache)), 0, label .. " did not start LuaLS")
     end
     -- --check and --fix keep their own code.
     test.ok(luna(dir, "--check").stderr:find("E0712", 1, true))

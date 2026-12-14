@@ -24,7 +24,7 @@ A alternativa é o desenho usual, em que um driver de compilação chama o `cc`,
 
 ## O custo
 
-O executável é grande. Você o compila uma vez, a partir do código-fonte, com o xmake e o Docker. Depois disso, ele não precisa de mais nada para rodar: mantenha-o junto com o diretório `lib/` e ele funciona. A primeira compilação de um programa para um alvo pode levar minutos, porque o luna compila cada módulo padrão que o programa usa para esse alvo. As compilações seguintes reaproveitam o cache.
+O executável é grande. Você o instala uma vez, de uma versão publicada ou compilado a partir do código-fonte com `luna task all`. Depois disso, ele não precisa de mais nada para rodar: mantenha-o junto com o diretório `lib/` e ele funciona. A primeira compilação de um programa para um alvo pode levar minutos, porque o luna compila cada módulo padrão que o programa usa para esse alvo. As compilações seguintes reaproveitam o cache.
 
 ## As partes do binário
 

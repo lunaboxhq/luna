@@ -24,7 +24,7 @@ L'alternativa è il disegno usuale, in cui un driver del compilatore chiama `cc`
 
 ## Il costo
 
-L'eseguibile è grande. Lo compili una volta sola, dai sorgenti, con xmake e Docker. Dopo, per girare non ha bisogno di nient'altro: tienilo insieme alla sua directory `lib/` e funziona. La prima compilazione di un programma per un target può richiedere minuti, perché luna compila per quel target ogni modulo standard che il programma usa. Le compilazioni successive riusano la cache.
+L'eseguibile è grande. Lo installi una volta sola, da una versione pubblicata o compilato dal codice sorgente con `luna task all`. Dopo, per girare non ha bisogno di nient'altro: tienilo insieme alla sua directory `lib/` e funziona. La prima compilazione di un programma per un target può richiedere minuti, perché luna compila per quel target ogni modulo standard che il programma usa. Le compilazioni successive riusano la cache.
 
 ## Le parti del binario
 

@@ -1,8 +1,8 @@
 -- luna task gen0 [-- --docker]: gen 0, the compiler and the backend luna is built with
 -- (internals/specs/release-pipeline.md, phase 5). By default it is the seed (scripts/seed.lock: the release Alba)
 -- and `luna task backend`, with no docker; `--docker` builds it from nothing in the container instead (Alpine's static
--- LLVM, LLD built from source, the backend, the host bundle and the gen 0 compiler: scripts/gen0/, which still uses
--- xmake for its half of xmake.lua), then writes the stamp build.lua checks.
+-- LLVM, LLD built from source, the backend, the host bundle and the gen 0 compiler: scripts/gen0/build.sh), then
+-- writes the stamp build.lua checks. The first luna of that gen 0 is scripts/gen0/frontend.sh's.
 package.path = "./?.lua;" .. package.path
 local run = require("scripts.lib.run")
 

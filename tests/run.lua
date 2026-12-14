@@ -1,7 +1,7 @@
 -- The test driver (tests/README.md): runs suites by name, each with its time,
 -- and a summary. Every suite runs luna with an empty environment (`env -i`, in
--- its own script): what luna needs, it carries. Run it as `luna task smoke`,
--- `xmake smoke` or `luna run tests/run.lua [options] [selection...]`.
+-- its own script): what luna needs, it carries. Run it as `luna task smoke -- [selection]`
+-- or `luna run tests/run.lua [options] [selection...]`.
 --
 -- Usage: luna task smoke -- [options] [selection...]
 --   (no arguments)   the tests the working tree's changes reach: what each item used when it last
