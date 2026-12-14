@@ -22,7 +22,7 @@ app="$out/app"
 if got="$(in_dir "$app" build 2>&1)" && [ "$("$app/dist/app")" = "Hello, world!" ]; then
     pass "build: no arguments at the root → dist/app"
 else fail "build: no arguments at the root → dist/app" "$got"; fi
-host_os_arch="$(echo "$got" | sed -n 's|^☾ luna build  app 0.1.0 · speed · \([a-z0-9/]*\)$|\1|p')"
+host_os_arch="$(echo "$got" | sed -n 's|^❯ luna build  app 0.1.0 · speed · \([a-z0-9/]*\)$|\1|p')"
 [ -n "$host_os_arch" ] && echo "$got" | grep -q "^  ✓ resolve     lua: src/main.lua + 1 module" \
     && echo "$got" | grep -q "^  ✓ compile     [0-9]* objects\?$" && echo "$got" | grep -q "^  ✓ link        [0-9]* KB$" \
     && echo "$got" | grep -q "^● built app 0.1.0 in [0-9.]* s$" && echo "$got" | grep -q "^  dist/app   [0-9]* KB$" \
@@ -40,12 +40,12 @@ got="$(in_dir "$app" build -q 2>&1)"
 [ -z "$got" ] && pass "build -q: no report" || fail "build -q: no report" "$got"
 
 got="$(in_dir "$app" build -O size 2>&1)"
-echo "$got" | grep -q "^☾ luna build  app 0.1.0 · size · $host_os_arch$" && pass "build: flags override Luna.toml" \
+echo "$got" | grep -q "^❯ luna build  app 0.1.0 · size · $host_os_arch$" && pass "build: flags override Luna.toml" \
     || fail "build: flags override Luna.toml" "$got"
 
 printf '\n[build]\noptimize = "debug"\noutput = "out/bin"\n' >> "$app/Luna.toml"
 got="$(in_dir "$app" build 2>&1)"
-[ -x "$app/out/bin/app" ] && echo "$got" | grep -q "^☾ luna build  app 0.1.0 · debug · $host_os_arch$" && echo "$got" | grep -q "^  out/bin/app " \
+[ -x "$app/out/bin/app" ] && echo "$got" | grep -q "^❯ luna build  app 0.1.0 · debug · $host_os_arch$" && echo "$got" | grep -q "^  out/bin/app " \
     && pass "build: [build] output and optimize" || fail "build: [build] output and optimize" "$got"
 sed -i '/^\[build\]$/,$d' "$app/Luna.toml"
 
@@ -53,7 +53,7 @@ if [ -d "$root/lib/luna/targets/aarch64-unknown-linux-musl" ] && [ -d "$root/lib
     printf '[build]\ntargets = ["linux/amd64", "linux/arm64"]\n' >> "$app/Luna.toml"
     got="$(in_dir "$app" build 2>&1)"
     if [ -x "$app/dist/app-linux-amd64" ] && [ -x "$app/dist/app-linux-arm64" ] &&
-       echo "$got" | grep -q "^☾ luna build  app 0.1.0 · speed · 2 targets$" &&
+       echo "$got" | grep -q "^❯ luna build  app 0.1.0 · speed · 2 targets$" &&
        echo "$got" | grep -q "^  ✓ link linux/arm64  " && echo "$got" | grep -q "^  dist/app-linux-arm64 " &&
        [ "$(echo "$got" | grep -c '^  ✓ link ')" = 2 ]; then
         pass "build: [build] targets → dist/app-<os>-<arch>, one link per target"

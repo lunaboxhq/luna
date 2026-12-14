@@ -34,7 +34,7 @@ error[L1002]: Undefined field `raed`.
    |
    = note: `undefined-field` (correctness): `luna --explain L1002`
 
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 L'opció `--format short` escriu una línia per a cada troballa. És útil als editors i als scripts:
@@ -45,7 +45,7 @@ luna lint --format short src/typo.lua
 
 ```text
 src/typo.lua:2:10: error[L1002]: Undefined field `raed`.
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 Fes servir `luna --explain` amb el codi o el nom per llegir què vol dir el lint i com corregir-lo. Per exemple, `luna --explain L1002` i `luna --explain undefined-field` expliquen el mateix lint.
@@ -67,13 +67,13 @@ print("hi")
 
 ```text
 src/unused.lua:1:7: error[L3001]: Unused local `unused`.
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 El mateix fitxer amb `-A unused-local` no dona cap sortida:
 
 ```text
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
+● 0 error(s), 0 warning(s) in 0 file(s)
 ```
 
 El codi de sortida de `luna lint` és `1` quan hi ha un error, i `0` en cas contrari. Els avisos no canvien el codi de sortida, tret que `-D` els converteixi en errors. La sortida per defecte del mateix fitxer mostra l'avís:
@@ -87,7 +87,7 @@ warning[L3001]: Unused local `unused`.
    |
    = note: `unused-local` (style): `luna --explain L3001`
 
-luna lint: 0 error(s), 1 warning(s) in 1 file(s)
+● 0 error(s), 1 warning(s) in 1 file(s)
 ```
 
 ## Defineix els nivells a Luna.toml
@@ -115,7 +115,7 @@ print(require("@std.fs").raed("x"))
 Amb el comentari, `luna lint` no informa de res per a aquest fitxer:
 
 ```text
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
+● 0 error(s), 0 warning(s) in 0 file(s)
 ```
 
 ## Corregeix el que luna pot corregir
@@ -130,8 +130,8 @@ print(not (x == 2))
 ```
 
 ```text
-luna lint: fixed 2 problem(s) in 1 file(s)
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
+  ✓ fixed 2 problem(s) in 1 file(s)
+● 0 error(s), 0 warning(s) in 0 file(s)
 ```
 
 Després de la correcció, el fitxer diu:

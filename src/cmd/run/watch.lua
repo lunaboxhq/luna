@@ -6,6 +6,7 @@ local fs = require("@std.fs")
 local process = require("@std.process")
 local config = require("luna.cmd.lib.config")
 local t = require("luna.cmd.lib.i18n")
+local report = require("luna.cmd.lib.report")
 local from_cwd = require("luna.cmd.lib.paths").from_cwd
 local internal = require("luna.internal")
 
@@ -53,16 +54,15 @@ return function(options)
     cmd[#cmd + 1] = arg
   end
 
-  -- Separators go to stderr, dimmed on a terminal.
-  local tty = fs.stderr:is_terminal()
-  local function separator(text)
+  -- The header and the lines about the watch go to stderr (luna.cmd.lib.report); the program talks on its own.
+  local out = report.open({ out = io.stderr })
+  local function separator(text, kind)
     io.stdout:flush()
-    local dim, reset = "", ""
-    if tty then
-      dim, reset = "\27[2m", "\27[0m"
+    if kind == "restart" then
+      out:line("  " .. report.paint(report.glyphs().restart, "moon", out.depth) .. " " .. text)
+    else
+      out:step(text, nil, kind or "ok")
     end
-    io.stderr:write(dim, "── ", text, " ──", reset, "\n")
-    io.stderr:flush()
   end
 
   local watcher = assert(fs.watch())
@@ -172,6 +172,7 @@ return function(options)
     process.kill(-child.pid, "KILL")
   end
 
+  out:header("run --watch", from_cwd(entry) .. " · " .. t.plural("{n} file watched", "{n} files watched", watched_count))
   start()
   local reported = false
   while true do
@@ -186,7 +187,8 @@ return function(options)
       late = late or read_trace()
       local how = result.code and t("exited with code {code}", { code = result.code })
         or t("killed by signal {signal}", { signal = result.signal })
-      separator(how .. " · " .. t.plural("watching {n} file", "watching {n} files", watched_count))
+      separator(how .. " · " .. t.plural("watching {n} file", "watching {n} files", watched_count),
+        result.code == 0 and "ok" or "err")
       reported = true
     end
     if late and #events == 0 then
@@ -195,9 +197,11 @@ return function(options)
     if #events > 0 then
       local what = #events == 1 and t("{path} changed", { path = from_cwd(events[1].path) })
         or t.plural("{n} file changed", "{n} files changed", #events)
-      separator(t("restarting: {what}", { what = what }))
+      local began = require("@std.time").monotonic()
       stop()
       start()
+      separator(t("{what} · restarted in {seconds}",
+        { what = what, seconds = report.seconds(require("@std.time").monotonic() - began) }), "restart")
       reported = false
     end
   end

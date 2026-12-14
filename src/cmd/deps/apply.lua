@@ -183,4 +183,38 @@ function apply.describe(change)
   return ("~ %s %s → %s"):format(change.name, change.from, change.to)
 end
 
+---A change as the parts of a step of the output (luna.cmd.lib.report): `{label, name, detail, kind}`.
+---@param change luna.deps.change
+---@return {label: string, name: string, detail: string, kind: string}
+function apply.parts(change)
+  local t = require("luna.cmd.lib.i18n")
+  local shown = { unpack(change.modules, 1, 6) }
+  if #change.modules > 6 then shown[#shown + 1] = ("… +%d"):format(#change.modules - 6) end
+  local modules = #shown > 0 and table.concat(shown, ", ") or nil
+  if change.kind == "added" then
+    return {
+      label = t("added"),
+      name = change.name,
+      detail = change.to .. (modules and (" · " .. modules) or ""),
+      kind = "ok",
+    }
+  elseif change.kind == "removed" then
+    return { label = t("removed"), name = change.name, detail = change.from, kind = "ok" }
+  end
+  return { label = t("updated"), name = change.name, detail = change.from .. " → " .. change.to, kind = "ok" }
+end
+
+---Writes a step for each part to the reporter: `✓ added  github.com/rxi/json.lua  v0.1.2 · json`.
+---@param out table a luna.cmd.lib.report reporter
+---@param parts {label: string, name: string, detail?: string, kind?: string}[]
+function apply.show(out, parts)
+  local report = require("luna.cmd.lib.report")
+  local label_width = 0
+  for _, part in ipairs(parts) do label_width = math.max(label_width, #part.label) end
+  for _, part in ipairs(parts) do
+    out:step(part.label .. (" "):rep(label_width - #part.label) .. "  " .. report.paint(part.name, "dep", out.depth),
+      part.detail, part.kind)
+  end
+end
+
 return apply

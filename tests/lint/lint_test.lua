@@ -32,7 +32,7 @@ test("codes, levels and exit code; ---@diagnostic silences one line", function()
     "main.lua:2:7: warning[L3001]: Unused local `unused`.",
     "main.lua:3:10: error[L1002]: Undefined field `raed`.",
     "main.lua:4:1: error[L1001]: Undefined global `prnt`.",
-    "luna lint: 2 error(s), 1 warning(s) in 1 file(s)",
+    "● 2 error(s), 1 warning(s) in 1 file(s)",
     "",
   }, "\n"))
 end)
@@ -53,10 +53,10 @@ end)
 test("flags: -A by code, -D warnings", function()
   local r = lint("basic", { "--format", "short", "-A", "L3001", "-A", "undefined-field" })
   test.eq(r.stdout,
-    "main.lua:4:1: error[L1001]: Undefined global `prnt`.\nluna lint: 1 error(s), 0 warning(s) in 1 file(s)\n")
+    "main.lua:4:1: error[L1001]: Undefined global `prnt`.\n● 1 error(s), 0 warning(s) in 1 file(s)\n")
   r = lint("basic", { "--format", "short", "-D", "warnings", "-A", "correctness" })
   test.eq({ r.code, r.stdout }, { 1, "main.lua:2:7: error[L3001]: Unused local `unused`.\n"
-  .. "luna lint: 1 error(s), 0 warning(s) in 1 file(s)\n" })
+  .. "● 1 error(s), 0 warning(s) in 1 file(s)\n" })
   r = lint("basic", { "-W", "unused-locals" })
   test.eq(r.code, 1)
   test.ok(r.stderr:find("unused-local", 1, true), r.stderr)
@@ -65,7 +65,7 @@ end)
 test("a project: [lint] levels, globals, exclude, modules from the entry's directory", function()
   local r = lint("project", { "--format", "short" })
   test.eq({ r.code, r.stdout }, { 0, "src/main.lua:4:1: warning[L1001]: Undefined global `missing`.\n"
-  .. "luna lint: 0 error(s), 1 warning(s) in 1 file(s)\n" })
+  .. "● 0 error(s), 1 warning(s) in 1 file(s)\n" })
 end)
 
 test("outside a project: without paths it fails at once (E0612); with paths it works", function()
@@ -87,7 +87,8 @@ test("outside a project: without paths it fails at once (E0612); with paths it w
   r = run({ "--list" })
   test.eq(r.code, 0)
   r = run({ "a.lua" })
-  test.eq({ r.code, r.stdout }, { 0, "luna lint: 0 error(s), 0 warning(s) in 0 file(s)\n" })
+  test.eq(r.code, 0)
+  test.ok(r.stdout:find("^❯ luna lint  a.lua\n\n● 0 error%(s%), 0 warning%(s%) in 0 file%(s%)  [%d.]+ s\n$"), r.stdout)
   r = run({ "." })
   test.eq(r.code, 0, r.stderr)
   fs.remove(dir, { recursive = true })
@@ -95,7 +96,8 @@ end)
 
 test("a clean program", function()
   local r = lint("clean")
-  test.eq({ r.code, r.stdout }, { 0, "luna lint: 0 error(s), 0 warning(s) in 0 file(s)\n" })
+  test.eq(r.code, 0)
+  test.ok(r.stdout:find("^❯ luna lint  %.\n\n● 0 error%(s%), 0 warning%(s%) in 0 file%(s%)  [%d.]+ s\n$"), r.stdout)
 end)
 
 test("--list: every lint with its group and level", function()
@@ -190,7 +192,7 @@ test("--fix: each fixable lint's fixture becomes its .fixed.lua", function()
   test.eq(#names, 6)
   local r = assert(process.run({ LUNA, "lint", "--fix", "--format", "short", "." },
     { cwd = dir, env = { LUNA_LANG = "en" }, timeout = 120 }))
-  test.ok(r.stdout:find("^luna lint: fixed 10 problem%(s%) in 5 file%(s%)\n"), r.stdout)
+  test.ok(r.stdout:find("^  ✓ fixed 10 problem%(s%) in 5 file%(s%)\n"), r.stdout)
   for _, name in ipairs(names) do
     test.eq(fs.read(dir .. "/" .. name), fs.read(src .. "/" .. name:gsub("%.lua$", ".fixed.lua")), name)
   end

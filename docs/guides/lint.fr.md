@@ -34,7 +34,7 @@ error[L1002]: Undefined field `raed`.
    |
    = note: `undefined-field` (correctness): `luna --explain L1002`
 
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 L'option `--format short` affiche une ligne par constat. Elle est utile dans les éditeurs et dans les scripts :
@@ -45,7 +45,7 @@ luna lint --format short src/typo.lua
 
 ```text
 src/typo.lua:2:10: error[L1002]: Undefined field `raed`.
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 Utilisez `luna --explain` avec le code ou le nom pour lire ce que signifie le lint et comment le corriger. Par exemple, `luna --explain L1002` et `luna --explain undefined-field` expliquent le même lint.
@@ -67,13 +67,13 @@ print("hi")
 
 ```text
 src/unused.lua:1:7: error[L3001]: Unused local `unused`.
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 Le même fichier avec `-A unused-local` ne donne aucune sortie :
 
 ```text
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
+● 0 error(s), 0 warning(s) in 0 file(s)
 ```
 
 Le code de sortie de `luna lint` vaut `1` quand il y a une erreur, et `0` sinon. Les avis ne changent pas le code de sortie, sauf si `-D` les transforme en erreurs. La sortie par défaut du même fichier montre l'avis :
@@ -87,7 +87,7 @@ warning[L3001]: Unused local `unused`.
    |
    = note: `unused-local` (style): `luna --explain L3001`
 
-luna lint: 0 error(s), 1 warning(s) in 1 file(s)
+● 0 error(s), 1 warning(s) in 1 file(s)
 ```
 
 ## Régler les niveaux dans Luna.toml
@@ -115,7 +115,7 @@ print(require("@std.fs").raed("x"))
 Avec le commentaire, `luna lint` ne signale rien pour ce fichier :
 
 ```text
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
+● 0 error(s), 0 warning(s) in 0 file(s)
 ```
 
 ## Corriger ce que luna peut corriger
@@ -130,8 +130,8 @@ print(not (x == 2))
 ```
 
 ```text
-luna lint: fixed 2 problem(s) in 1 file(s)
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
+  ✓ fixed 2 problem(s) in 1 file(s)
+● 0 error(s), 0 warning(s) in 0 file(s)
 ```
 
 Après la correction, le fichier devient :

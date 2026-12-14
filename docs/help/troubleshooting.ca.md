@@ -173,7 +173,7 @@ Solució: corregeix el codi, o el valor esperat si l'expectativa és incorrecta.
 
 ```text
 unformatted.lua
-luna fmt: 1 of 1 file(s) would change
+● 1 of 1 file(s) would change
 ```
 
 Causa: `luna fmt --check` compara cada fitxer amb el seu text formatat. Esmenta els fitxers que difereixen i surt amb `1`.

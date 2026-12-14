@@ -34,7 +34,7 @@ error[L1002]: Undefined field `raed`.
    |
    = note: `undefined-field` (correctness): `luna --explain L1002`
 
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 Opțiunea `--format short` afișează câte o linie pentru fiecare constatare. Este utilă în editoare și în scripturi:
@@ -45,7 +45,7 @@ luna lint --format short src/typo.lua
 
 ```text
 src/typo.lua:2:10: error[L1002]: Undefined field `raed`.
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 Folosește `luna --explain` cu codul sau cu numele ca să citești ce înseamnă constatarea și cum se repară. De exemplu, `luna --explain L1002` și `luna --explain undefined-field` explică aceeași constatare.
@@ -67,13 +67,13 @@ print("hi")
 
 ```text
 src/unused.lua:1:7: error[L3001]: Unused local `unused`.
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 Același fișier cu `-A unused-local` nu dă niciun rezultat:
 
 ```text
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
+● 0 error(s), 0 warning(s) in 0 file(s)
 ```
 
 Codul de ieșire al lui `luna lint` este `1` când există o eroare și `0` în caz contrar. Avertismentele nu schimbă codul de ieșire, decât dacă `-D` le face erori. Afișarea implicită a aceluiași fișier arată avertismentul:
@@ -87,7 +87,7 @@ warning[L3001]: Unused local `unused`.
    |
    = note: `unused-local` (style): `luna --explain L3001`
 
-luna lint: 0 error(s), 1 warning(s) in 1 file(s)
+● 0 error(s), 1 warning(s) in 1 file(s)
 ```
 
 ## Setează nivelurile în Luna.toml
@@ -115,7 +115,7 @@ print(require("@std.fs").raed("x"))
 Cu comentariul, `luna lint` nu raportează nimic pentru acest fișier:
 
 ```text
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
+● 0 error(s), 0 warning(s) in 0 file(s)
 ```
 
 ## Repară ce poate repara luna
@@ -130,8 +130,8 @@ print(not (x == 2))
 ```
 
 ```text
-luna lint: fixed 2 problem(s) in 1 file(s)
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
+  ✓ fixed 2 problem(s) in 1 file(s)
+● 0 error(s), 0 warning(s) in 0 file(s)
 ```
 
 După reparare, fișierul arată așa:

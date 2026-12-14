@@ -18,7 +18,7 @@ luna fmt
 ```
 
 ```text
-luna fmt: 1 of 6 file(s) formatted
+● 1 of 6 file(s) formatted
 ```
 
 Um arquivo com espaços extras e sem quebras de linha, como este:
@@ -47,7 +47,7 @@ luna fmt --check
 
 ```text
 src/messy.lua
-luna fmt: 1 of 6 file(s) would change
+● 1 of 6 file(s) would change
 ```
 
 ## Formate texto da entrada padrão
@@ -99,8 +99,8 @@ Com estas configurações, `luna fmt --check` lista o arquivo que tem espaços, 
 
 ```text
 src/tabs.lua
-luna fmt: 1 of 1 file(s) would change
-luna fmt: 1 of 1 file(s) formatted
+● 1 of 1 file(s) would change
+● 1 of 1 file(s) formatted
 ```
 
 O arquivo agora tem tabulações:
@@ -140,7 +140,7 @@ Mude o estilo em `[fmt]`, e não neste arquivo. O próximo `luna fmt` grava o ar
 ```text
 error[E0901]: src/broken.lua: does not parse: left as it is
    = note: `luna --explain E0901`
-luna fmt: 0 of 1 file(s) formatted
+● 0 of 1 file(s) formatted
 ```
 
 Corrija primeiro o erro de sintaxe. Veja [Solução de problemas](../help/troubleshooting.md).

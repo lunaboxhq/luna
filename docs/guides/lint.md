@@ -34,7 +34,7 @@ error[L1002]: Undefined field `raed`.
    |
    = note: `undefined-field` (correctness): `luna --explain L1002`
 
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 The `--format short` option prints one line for each finding. It is useful in editors and in scripts:
@@ -45,7 +45,7 @@ luna lint --format short src/typo.lua
 
 ```text
 src/typo.lua:2:10: error[L1002]: Undefined field `raed`.
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 Use `luna --explain` with the code or the name to read what the lint means and how to fix it. For example, `luna --explain L1002` and `luna --explain undefined-field` explain the same lint.
@@ -67,13 +67,13 @@ print("hi")
 
 ```text
 src/unused.lua:1:7: error[L3001]: Unused local `unused`.
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 The same file with `-A unused-local` gives no output:
 
 ```text
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
+● 0 error(s), 0 warning(s) in 0 file(s)
 ```
 
 The exit code of `luna lint` is `1` when there is an error, and `0` otherwise. Warnings do not change the exit code, unless `-D` makes them errors. The default output of the same file shows the warning:
@@ -87,7 +87,7 @@ warning[L3001]: Unused local `unused`.
    |
    = note: `unused-local` (style): `luna --explain L3001`
 
-luna lint: 0 error(s), 1 warning(s) in 1 file(s)
+● 0 error(s), 1 warning(s) in 1 file(s)
 ```
 
 ## Set the levels in Luna.toml
@@ -115,7 +115,7 @@ print(require("@std.fs").raed("x"))
 With the comment, `luna lint` reports nothing for this file:
 
 ```text
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
+● 0 error(s), 0 warning(s) in 0 file(s)
 ```
 
 ## Fix what luna can fix
@@ -130,8 +130,8 @@ print(not (x == 2))
 ```
 
 ```text
-luna lint: fixed 2 problem(s) in 1 file(s)
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
+  ✓ fixed 2 problem(s) in 1 file(s)
+● 0 error(s), 0 warning(s) in 0 file(s)
 ```
 
 After the fix, the file reads:

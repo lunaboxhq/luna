@@ -189,7 +189,7 @@ luna build
 ```
 
 ```text
-☾ luna build  shortener 0.1.0 · speed · linux/amd64
+❯ luna build  shortener 0.1.0 · speed · linux/amd64
   ✓ resolve
   ✓ compile     3 objects
   ✓ link        4.4 MB
@@ -238,7 +238,7 @@ luna build -t linux/arm64 -o dist/shortener-arm64
 ```
 
 ```text
-☾ luna build  shortener 0.1.0 · speed · linux/arm64
+❯ luna build  shortener 0.1.0 · speed · linux/arm64
   ✓ resolve
   ✓ compile     3 objects
   ✓ link        4.3 MB

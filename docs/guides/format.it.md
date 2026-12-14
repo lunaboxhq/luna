@@ -18,7 +18,7 @@ luna fmt
 ```
 
 ```text
-luna fmt: 1 of 6 file(s) formatted
+● 1 of 6 file(s) formatted
 ```
 
 Un file con spazi in più e senza a capo, come questo:
@@ -47,7 +47,7 @@ luna fmt --check
 
 ```text
 src/messy.lua
-luna fmt: 1 of 6 file(s) would change
+● 1 of 6 file(s) would change
 ```
 
 ## Formatta il testo dallo standard input
@@ -99,8 +99,8 @@ Con queste impostazioni, `luna fmt --check` elenca il file che ha spazi, e `luna
 
 ```text
 src/tabs.lua
-luna fmt: 1 of 1 file(s) would change
-luna fmt: 1 of 1 file(s) formatted
+● 1 of 1 file(s) would change
+● 1 of 1 file(s) formatted
 ```
 
 Il file ora ha tabulazioni:
@@ -140,7 +140,7 @@ Cambia lo stile in `[fmt]`, non in questo file. Il prossimo `luna fmt` scrive di
 ```text
 error[E0901]: src/broken.lua: does not parse: left as it is
    = note: `luna --explain E0901`
-luna fmt: 0 of 1 file(s) formatted
+● 0 of 1 file(s) formatted
 ```
 
 Correggi prima l'errore di sintassi. Vedi [Risoluzione dei problemi](../help/troubleshooting.md).

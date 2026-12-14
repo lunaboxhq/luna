@@ -6,7 +6,9 @@
 -- build works again. Nothing is written to the disk.
 local async = require("@std.async")
 local fs = require("@std.fs")
+local time = require("@std.time")
 local t = require("luna.cmd.lib.i18n")
+local report = require("luna.cmd.lib.report")
 
 local serve = {}
 
@@ -76,6 +78,49 @@ function serve.localhost_only(c, nxt)
     return c:status(421):text(t("luna doc serves localhost only"))
   end
   return nxt()
+end
+
+---The line of one request, for `-v`: `13:02:11  200  /std.json.html   3 ms`.
+---@param status integer
+---@param path string
+---@param ms number
+---@param depth integer
+---@return string
+function serve.request_line(status, path, ms, depth)
+  local role = status < 400 and "ok" or (status < 500 and "warn" or "err")
+  return ("  %s  %s  %s   %s"):format(report.paint(os.date("%H:%M:%S"), "dim", depth),
+    report.paint(tostring(status), role, depth), path, report.paint(("%.0f ms"):format(ms), "dim", depth))
+end
+
+---The middleware that writes each request to `out` (only with `-v`: without it the server says nothing).
+---@param out file*
+---@return function
+function serve.request_log(out)
+  local depth = report.depth(out)
+  return function(c, nxt)
+    local began = time.monotonic()
+    local res = nxt()
+    out:write(serve.request_line(res and res.status or 0, c:path(), (time.monotonic() - began) * 1000, depth), "\n")
+    out:flush()
+    return res
+  end
+end
+
+---What the server says when it listens: the header, a warning when the port moved and `● serving <url>`. Only that
+---by default; the requests come with `-v`.
+---@param opts {out: file*, port: integer}
+---@param command string `--tour` or `doc --serve`
+---@param context string
+---@param bound? integer the port that was bound
+function serve.say(opts, command, context, bound)
+  local out = report.open({ out = opts.out })
+  out:header(command, context)
+  if bound and bound ~= opts.port then
+    out:step(t("port {asked} is taken, using {port}", { asked = opts.port, port = bound }), nil, "warn")
+  end
+  local url = ("http://localhost:%s/"):format(bound)
+  out:line(report.closing(t("serving") .. " " .. report.paint(url, "name", out.depth), out.depth, "ok",
+    t("Ctrl-C stops it")))
 end
 
 ---Listens on 127.0.0.1, from `port` up to 20 more when it is taken;
@@ -174,7 +219,7 @@ end
 ---`<path>.br` or `<path>.gz` is sent as it is, with `Content-Encoding`, to
 ---a client whose `Accept-Encoding` takes it, and decompressed for the others.
 ---`opts`: `dir`, `port` (the first one tried), `out` (where it says its address).
----@param opts {dir: string, port: integer, out: file*}
+---@param opts {dir: string, port: integer, out: file*, verbose?: boolean, context?: string}
 ---@return true? ok
 ---@return string? err
 ---@return string? code
@@ -183,6 +228,7 @@ function serve.static(opts)
   local dir = fs.realpath(opts.dir) or opts.dir
   local app = server.app({ name = "luna" })
   app:use(serve.localhost_only)
+  if opts.verbose then app:use(serve.request_log(opts.out)) end
   app:get("/*", function(c)
     local path = c:param("*") or ""
     local file, encoding = serve.resolve_stored(dir, path)
@@ -203,9 +249,7 @@ function serve.static(opts)
     return c:send(text)
   end)
   return serve.listen(app, opts.port, function(port)
-    opts.out:write(t("luna: the tour of luna's documentation is at http://localhost:{port}/ (Ctrl-C stops it)",
-      { port = port }), "\n")
-    opts.out:flush()
+    serve.say(opts, "--tour", opts.context or t("luna's documentation"), port)
   end)
 end
 
@@ -213,7 +257,7 @@ end
 ---(a function: `{files, copies}`, or nil and an error with its code),
 ---`watch` (`{path, recursive}`, what makes it rebuild), `port` (the first
 ---one tried: up to 20 more after it), `out` (where it says its address).
----@param opts {build: fun(): (table?, string?, string?), watch: {path: string, recursive?: boolean}[], port: integer, out: file*}
+---@param opts {build: fun(): (table?, string?, string?), watch: {path: string, recursive?: boolean}[], port: integer, out: file*, verbose?: boolean, context?: string}
 ---@return true? ok
 ---@return string? err
 ---@return string? code
@@ -274,6 +318,7 @@ function serve.run(opts)
   build()
   local app = server.app({ name = "luna doc" })
   app:use(serve.localhost_only)
+  if opts.verbose then app:use(serve.request_log(opts.out)) end
   app:get("/_luna/events", function(c)
     return c:sse(function(send)
       local seen = state.version
@@ -320,8 +365,7 @@ function serve.run(opts)
   end)
 
   return serve.listen(app, opts.port, function(port)
-    opts.out:write(t("luna doc: serving the site at http://localhost:{port}/ (Ctrl-C stops it)", { port = port }), "\n")
-    opts.out:flush()
+    serve.say(opts, "doc --serve", opts.context or "", port)
   end)
 end
 

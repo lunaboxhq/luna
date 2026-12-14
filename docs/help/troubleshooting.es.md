@@ -173,7 +173,7 @@ Solución: corrige el código, o el valor esperado si la expectativa es incorrec
 
 ```text
 unformatted.lua
-luna fmt: 1 of 1 file(s) would change
+● 1 of 1 file(s) would change
 ```
 
 Causa: `luna fmt --check` compara cada archivo con su texto formateado. Indica los archivos que difieren y sale con `1`.

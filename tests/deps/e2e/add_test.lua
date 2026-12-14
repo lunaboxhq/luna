@@ -32,7 +32,7 @@ end
 test("a git library: the highest tag, written as its caret, locked, mirrored", function()
   local r = add("github.com/rxi/json.lua")
   test.eq(r.code, 0, r.stderr)
-  test.eq(r.stdout, "+ github.com/rxi/json.lua v0.1.2 (json)\n")
+  test.eq(harness.changes(r.stdout), { "+ github.com/rxi/json.lua v0.1.2 (json)" })
   local toml = assert(fs.read(dir .. "/Luna.toml"))
   test.ok(toml:find('\n[dependencies]\n"github.com/rxi/json.lua" = "v0.1.2"\n', 1, true), toml)
   local lock = assert(fs.read(dir .. "/Luna.lock"))
@@ -50,7 +50,7 @@ end)
 test("a second library: written as its caret, locked and mirrored under its own directory", function()
   local r = add("github.com/kikito/inspect.lua")
   test.eq(r.code, 0, r.stderr)
-  test.eq(r.stdout, "+ github.com/kikito/inspect.lua v3.1.3 (inspect)\n")
+  test.eq(harness.changes(r.stdout), { "+ github.com/kikito/inspect.lua v3.1.3 (inspect)" })
   local toml = assert(fs.read(dir .. "/Luna.toml"))
   test.ok(toml:find('"github.com/kikito/inspect.lua" = "v3.1.3"', 1, true), toml)
   local lock = assert(fs.read(dir .. "/Luna.lock"))
@@ -61,7 +61,7 @@ end)
 test("both together, then the same again: nothing changes, nothing is rewritten", function()
   local r = add("github.com/rxi/json.lua", "github.com/kikito/inspect.lua")
   test.eq(r.code, 0, r.stderr)
-  test.eq(r.stdout, "+ github.com/kikito/inspect.lua v3.1.3 (inspect)\n+ github.com/rxi/json.lua v0.1.2 (json)\n")
+  test.eq(harness.changes(r.stdout), { "+ github.com/kikito/inspect.lua v3.1.3 (inspect)", "+ github.com/rxi/json.lua v0.1.2 (json)" })
   local before_toml, before_lock = fs.read(dir .. "/Luna.toml"), fs.read(dir .. "/Luna.lock")
   local again = add("github.com/rxi/json.lua", "github.com/kikito/inspect.lua")
   test.eq(again.code, 0, again.stderr)
@@ -72,7 +72,7 @@ end)
 test("@version sets it, @latest upgrades, @commit pins; the change list says so", function()
   local r = add("github.com/rxi/json.lua@v0.1.0")
   test.eq(r.code, 0, r.stderr)
-  test.eq(r.stdout, "+ github.com/rxi/json.lua v0.1.2 (json)\n", "a caret: the highest compatible tag")
+  test.eq(harness.changes(r.stdout), { "+ github.com/rxi/json.lua v0.1.2 (json)" }, "a caret: the highest compatible tag")
   local toml = assert(fs.read(dir .. "/Luna.toml"))
   test.ok(toml:find('"github.com/rxi/json.lua" = "v0.1.0"', 1, true), toml)
   -- the host gains a tag; luna add @latest upgrades, a plain build keeps the lock
@@ -80,12 +80,12 @@ test("@version sets it, @latest upgrades, @commit pins; the change list says so"
   { tag = "v0.1.3", files = { ["json.lua"] = "return { version = 3 }" } }
   r = add("github.com/rxi/json.lua@latest")
   test.eq(r.code, 0, r.stderr)
-  test.eq(r.stdout, "~ github.com/rxi/json.lua v0.1.2 → v0.1.3\n")
+  test.eq(harness.changes(r.stdout), { "~ github.com/rxi/json.lua v0.1.2 → v0.1.3" })
   test.ok(assert(fs.read(dir .. "/Luna.toml")):find('"github.com/rxi/json.lua" = "v0.1.3"', 1, true))
   local commit = hosts.commit("rxi/json.lua", "v0.1.0"):sub(1, 10)
   r = add("github.com/rxi/json.lua@" .. commit)
   test.eq(r.code, 0, r.stderr)
-  test.eq(r.stdout, "~ github.com/rxi/json.lua v0.1.3 → v0.1.0\n")
+  test.eq(harness.changes(r.stdout), { "~ github.com/rxi/json.lua v0.1.3 → v0.1.0" })
   test.ok(assert(fs.read(dir .. "/Luna.toml")):find('{ commit = "' .. commit .. '" }', 1, true))
 end)
 
@@ -94,7 +94,7 @@ test("a repository with no semver tags is pinned to the default branch's commit,
   test.eq(r.code, 0, r.stderr)
   test.ok(r.stdout:find("no semver tags", 1, true), r.stdout)
   test.ok(
-    r.stdout:find("+ github.com/ana/notags " .. hosts.commit("ana/notags", "HEAD"):sub(1, 12) .. " (notags)", 1, true),
+    table.concat(harness.changes(r.stdout), "\n"):find("+ github.com/ana/notags " .. hosts.commit("ana/notags", "HEAD"):sub(1, 12) .. " (notags)", 1, true),
     r.stdout)
   test.ok(assert(fs.read(dir .. "/Luna.toml")):find('{ commit = "' .. hosts.commit("ana/notags", "HEAD") .. '" }', 1,
     true))
@@ -322,10 +322,9 @@ test("several names are fetched side by side, and the result is the same as one 
     "github.com/rxi/json.lua")
   test.eq(r.code, 0, r.stderr)
   test.ok(h.peak() >= 3, "requests overlapped: " .. h.peak())
-  test.eq(r.stdout, table.concat({ "+ github.com/ana/a v1.0.0 (a)", "+ github.com/ana/b v1.0.0 (b)",
-      "+ github.com/ana/c v1.0.0 (c)", "+ github.com/kikito/inspect.lua v3.1.3 (inspect)",
-      "+ github.com/rxi/json.lua v0.1.2 (json)", "" },
-    "\n"))
+  test.eq(harness.changes(r.stdout), { "+ github.com/ana/a v1.0.0 (a)", "+ github.com/ana/b v1.0.0 (b)",
+    "+ github.com/ana/c v1.0.0 (c)", "+ github.com/kikito/inspect.lua v3.1.3 (inspect)",
+    "+ github.com/rxi/json.lua v0.1.2 (json)" })
   -- a failure in one of them is the resolver's error, the others stay out of the lock
   fs.remove(dir .. "/Luna.lock")
   r = add("github.com/ana/a", "github.com/nobody/nothing")

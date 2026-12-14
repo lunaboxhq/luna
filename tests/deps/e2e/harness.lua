@@ -78,6 +78,35 @@ function harness.project(h, name)
   return parent .. "/" .. (name or "app"), parent
 end
 
+---The changes luna add and luna tidy report, as the canonical lines `+ name version (modules)`, `~ name from → to` and
+---`- name version` (or `- name (reason)`): what the steps `✓ added  name  version · modules` say.
+---@param stdout string
+---@return string[]
+function harness.changes(stdout)
+  local lines = {}
+  for line in stdout:gmatch("[^\n]+") do
+    local label, name, detail = line:match("^  ✓ (%a+)%s+(%S+)%s*(.*)$")
+    if not label then label, name, detail = line:match("^  ⚠ (%a+)%s+(%S+)%s*(.*)$") end
+    if label == "added" then
+      local version, modules = detail:match("^(%S+) · (.*)$")
+      lines[#lines + 1] = modules and ("+ %s %s (%s)"):format(name, version, modules) or ("+ %s %s"):format(name, detail)
+    elseif label == "updated" then
+      lines[#lines + 1] = ("~ %s %s"):format(name, detail)
+    elseif label == "removed" then
+      lines[#lines + 1] = detail:find("^v%d") and ("- %s %s"):format(name, detail) or ("- %s (%s)"):format(name, detail)
+    end
+  end
+  return lines
+end
+
+---The text of the closing line (`● nothing to change`), without the glyph and the dim detail after two spaces.
+---@param stdout string
+---@return string?
+function harness.closing(stdout)
+  local line = stdout:match("\n● ([^\n]*)\n?$") or stdout:match("^● ([^\n]*)\n?$")
+  return line and (line:match("^(.-)  ") or line) or nil
+end
+
 function harness.read(path)
   return fs.read(path)
 end

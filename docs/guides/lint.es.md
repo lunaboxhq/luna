@@ -34,7 +34,7 @@ error[L1002]: Undefined field `raed`.
    |
    = note: `undefined-field` (correctness): `luna --explain L1002`
 
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 La opción `--format short` imprime una línea por cada hallazgo. Es útil en editores y en scripts:
@@ -45,7 +45,7 @@ luna lint --format short src/typo.lua
 
 ```text
 src/typo.lua:2:10: error[L1002]: Undefined field `raed`.
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 Usa `luna --explain` con el código o el nombre para leer qué significa el lint y cómo corregirlo. Por ejemplo, `luna --explain L1002` y `luna --explain undefined-field` explican el mismo lint.
@@ -67,13 +67,13 @@ print("hi")
 
 ```text
 src/unused.lua:1:7: error[L3001]: Unused local `unused`.
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 El mismo archivo con `-A unused-local` no da ninguna salida:
 
 ```text
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
+● 0 error(s), 0 warning(s) in 0 file(s)
 ```
 
 El código de salida de `luna lint` es `1` cuando hay un error, y `0` en otro caso. Los avisos no cambian el código de salida, salvo que `-D` los convierta en errores. La salida por defecto del mismo archivo muestra el aviso:
@@ -87,7 +87,7 @@ warning[L3001]: Unused local `unused`.
    |
    = note: `unused-local` (style): `luna --explain L3001`
 
-luna lint: 0 error(s), 1 warning(s) in 1 file(s)
+● 0 error(s), 1 warning(s) in 1 file(s)
 ```
 
 ## Definir los niveles en Luna.toml
@@ -115,7 +115,7 @@ print(require("@std.fs").raed("x"))
 Con el comentario, `luna lint` no informa nada de este archivo:
 
 ```text
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
+● 0 error(s), 0 warning(s) in 0 file(s)
 ```
 
 ## Corregir lo que luna puede corregir
@@ -130,8 +130,8 @@ print(not (x == 2))
 ```
 
 ```text
-luna lint: fixed 2 problem(s) in 1 file(s)
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
+  ✓ fixed 2 problem(s) in 1 file(s)
+● 0 error(s), 0 warning(s) in 0 file(s)
 ```
 
 Después de la corrección, el archivo queda así:

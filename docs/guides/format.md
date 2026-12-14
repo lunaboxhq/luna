@@ -18,7 +18,7 @@ luna fmt
 ```
 
 ```text
-luna fmt: 1 of 6 file(s) formatted
+● 1 of 6 file(s) formatted
 ```
 
 A file with extra spaces and no line breaks, such as this one:
@@ -47,7 +47,7 @@ luna fmt --check
 
 ```text
 src/messy.lua
-luna fmt: 1 of 6 file(s) would change
+● 1 of 6 file(s) would change
 ```
 
 ## Format text from standard input
@@ -99,8 +99,8 @@ With these settings, `luna fmt --check` lists the file that has spaces, and `lun
 
 ```text
 src/tabs.lua
-luna fmt: 1 of 1 file(s) would change
-luna fmt: 1 of 1 file(s) formatted
+● 1 of 1 file(s) would change
+● 1 of 1 file(s) formatted
 ```
 
 The file now has tabs:
@@ -140,7 +140,7 @@ Change the style in `[fmt]`, not in this file. The next `luna fmt` writes the fi
 ```text
 error[E0901]: src/broken.lua: does not parse: left as it is
    = note: `luna --explain E0901`
-luna fmt: 0 of 1 file(s) formatted
+● 0 of 1 file(s) formatted
 ```
 
 Fix the syntax error first. See [Troubleshooting](../help/troubleshooting.md).

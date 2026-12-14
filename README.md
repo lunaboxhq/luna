@@ -128,7 +128,7 @@ src/greet.lua (0.05 s)
 2 test(s) in 2 file(s): 2 passed, 0 failed (0.1 s)
 
 $ luna build
-☾ luna build  hello 0.1.0 · speed · linux/amd64
+❯ luna build  hello 0.1.0 · speed · linux/amd64
   ✓ resolve     lua: src/main.lua + 1 module
   ✓ compile     1 object
   ✓ link        276 KB
@@ -171,24 +171,20 @@ error[L1002]: Undefined field `raed`.
    |
    = note: `undefined-field` (correctness): `luna --explain L1002`
 
-luna lint: 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)
 ```
 
 `luna task check` is the one command to run before a commit:
 
 ```console
 $ luna task check
-luna fmt: 0 of 3 file(s) would change
-▸ lint
-luna lint: 0 error(s), 0 warning(s) in 0 file(s)
-▸ test
-tests/greet_test.lua (0.05 s)
-  ✓ greets by name
+❯ luna task check  hello · fmt → lint → test → check
+  ✓ fmt    luna fmt --check · 0.1 s
+  ✓ lint   luna lint · 1.9 s
+  ✓ test   luna test · 0.1 s
+  ✓ check  fmt → lint → test · 0.0 s
 
-src/greet.lua (0.05 s)
-  ✓ doc: greet.hello (block 1)
-
-2 test(s) in 2 file(s): 2 passed, 0 failed (0.1 s)
+● 4 tasks done  2.1 s
 ```
 
 ### Projects
@@ -338,7 +334,7 @@ of them, with no setup:
 
 ```console
 $ luna build -t linux/arm64 -t windows/amd64 -t macos/arm64
-☾ luna build  hello 0.1.0 · speed · 3 targets
+❯ luna build  hello 0.1.0 · speed · 3 targets
   ✓ resolve linux/arm64    lua: src/main.lua + 1 module
   ✓ compile linux/arm64    1 object
   ✓ link linux/arm64       276 KB

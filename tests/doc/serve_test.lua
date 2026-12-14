@@ -8,6 +8,13 @@ local client = require("@std.http.client")
 local process = require("@std.process")
 local test = require("@std.test")
 
+-- The line that says where the server listens (a header and perhaps a warning come before it).
+local function served_line(child, timeout)
+  for line in child:lines(timeout) do
+    if line:find("localhost:%d+/") then return line end
+  end
+end
+
 local function needs_net(name, fn)
   test(name, fn)
 end
@@ -40,7 +47,7 @@ needs_net("pages from memory, reloads that name what changed, errors in the page
       group = true,
     }))
     local ok, err = pcall(function()
-      local line = child:lines(120)()
+      local line = served_line(child, 120)
       local served = line and tonumber(line:match("localhost:(%d+)/"))
       test.ok(served and served >= port, tostring(line))
       local base = "http://127.0.0.1:" .. served
@@ -98,7 +105,7 @@ needs_net("a busy port: the next one, and its own URL; a first build that fails:
       group = true,
     }))
     local ok, err = pcall(function()
-      local line = child:lines(120)()
+      local line = served_line(child, 120)
       test.ok(line and line:find("localhost:" .. (port + 1) .. "/", 1, true), tostring(line))
       local res = assert(client.fetch("http://127.0.0.1:" .. (port + 1) .. "/greet.html", { timeout = 30 }))
       test.eq(res.status, 503)
@@ -127,7 +134,7 @@ needs_net("only localhost is served: another Host gets 421", function()
       group = true,
     }))
     local ok, err = pcall(function()
-      local line = child:lines(120)()
+      local line = served_line(child, 120)
       local served = assert(tonumber(line and line:match("localhost:(%d+)/")), tostring(line))
       local res = assert(client.fetch("http://127.0.0.1:" .. served .. "/greet.html",
         { timeout = 30, headers = { Host = "evil.example.com" } }))

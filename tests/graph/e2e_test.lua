@@ -25,10 +25,17 @@ local function luna(args, cwd)
   }))
 end
 
+-- The terminal views carry luna's header and closing line (internals/specs/output-design.md): the tests of the
+-- tree compare what is between them.
+local function body(stdout)
+  local inner = stdout:match("^❯ luna graph[^\n]*\n(.*)\n\n● [^\n]*\n$")
+  return inner and inner .. "\n" or stdout
+end
+
 local function ok(args, cwd)
   local result = luna(args, cwd)
   test.eq({ result.code, result.stderr }, { 0, "" })
-  return result.stdout
+  return body(result.stdout)
 end
 
 test("the tree of the project's entry is the default", function()
@@ -144,7 +151,7 @@ test("a deep chain fits the width of the terminal (COLUMNS) and folds its indent
     cwd = TMP, env = { LUNA_CACHE_DIR = CACHE, COLUMNS = "50" }, clear_env = true }))
   test.eq(result.code, 0)
   local lines = 0
-  for line in result.stdout:gmatch("[^\n]+") do
+  for line in body(result.stdout):gmatch("[^\n]+") do
     lines = lines + 1
     test.ok(require("@std.tty").width(line) <= 50, line)
   end
@@ -260,7 +267,7 @@ test("--deps: the packages of Luna.lock, each with its version and modules", fun
   fs.write(project .. "/Luna.lock", text)
   local result = luna({ "graph", "--deps" }, project)
   if result.code ~= 0 then error(result.stderr) end
-  test.eq(result.stdout, table.concat({
+  test.eq(body(result.stdout), table.concat({
     "deps",
     "└── github.com/a/x v1.0.0  modules: x",
     "    └── github.com/b/y v0.2.0  modules: y",

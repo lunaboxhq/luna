@@ -9,7 +9,6 @@ return {
   ["run Lua code from the command line (`luna -` reads it from stdin): luna -e 'print(1 + 1)' [args]"] =
   "executa codi Lua de la línia d'ordres (`luna -` el llegeix de stdin): luna -e 'print(1 + 1)' [args]",
   [" (did you mean {name}?)"] = " (potser {name}?)",
-  ["(an empty git repository)"] = "(un repositori git buit)",
   [", {n} skipped"] = ", {n} omesos",
   [", {n} todo"] = ", {n} pend.",
   ["--check and --fix need a project (a Luna.toml here or above)"] =
@@ -148,8 +147,6 @@ return {
   ["compiling {what} failed: {file} (see the error above)"] = "ha fallat la compilació de {what}: {file} (vegeu l'error)",
   ["copy as Markdown"] = "copia com a Markdown",
   ["copy the link"] = "copia l'enllaç",
-  ["created project {name} in the current directory"] = "projecte {name} creat al directori actual",
-  ["created project {name} in {path}"] = "projecte {name} creat a {path}",
   ["dependency cycle: {path}"] = "cicle a depends: {path}",
   ["do not ask the linter about the failures"] = "no consultar el linter sobre les fallades",
   ["do not create a git repository"] = "no creïs cap repositori git",
@@ -202,19 +199,7 @@ return {
   ["luna doc serves localhost only"] = "luna doc només serveix localhost",
   ["luna doc takes Lua files, or one name; not both, nor several names"] =
   "luna doc accepta fitxers Lua, o un nom; no tots dos, ni diversos noms",
-  ["luna doc: serving the site at http://localhost:{port}/ (Ctrl-C stops it)"] =
-  "luna doc: servint el lloc a http://localhost:{port}/ (Ctrl-C l'atura)",
-  ["luna doc: {count} annotation(s) written in {files} file(s); {left} left (no type LuaLS infers)"] =
-  "luna doc: {count} anotació(ns) escrita(es) a {files} fitxer(s); en queden {left} (sense tipus inferit)",
-  ["luna doc: {count} example value(s) rewritten"] = "luna doc: {count} valor(s) d'exemple reescrits",
-  ["luna doc: {count} file(s) in {dir}"] = "luna doc: {count} fitxer(s) a {dir}",
-  ["luna doc: {count} page(s) in {dir}"] = "luna doc: {count} pàgina(es) a {dir}",
   ["luna fmt would change this file from this line on"] = "luna fmt canviaria aquest fitxer des d'aquesta línia",
-  ["luna fmt: {changed} of {total} file(s) formatted"] = "luna fmt: {changed} de {total} fitxer(s) formatat(s)",
-  ["luna fmt: {changed} of {total} file(s) would change"] = "luna fmt: {changed} de {total} fitxer(s) canviaria(n)",
-  ["luna lint: fixed {count} problem(s) in {files} file(s)"] = "luna lint: {count} arranjament(s) en {files} fitxer(s)",
-  ["luna lint: {errors} error(s), {warnings} warning(s) in {files} file(s)"] =
-  "luna lint: {errors} error(s), {warnings} avís(os) en {files} fitxer(s)",
   ["luna lsp: LuaLS stopped; restart the language server"] =
   "luna lsp: LuaLS s'ha aturat; reinicia el servidor de llenguatge",
   ["luna lsp: Luna.toml: {message} ({code})"] = "luna lsp: Luna.toml: {message} ({code})",
@@ -223,8 +208,6 @@ return {
   ["luna's language: en, es, pt, fr, it, ro, ca (default: LANG)"] =
   "idioma de luna: en, es, pt, fr, it, ro, ca (defecte: LANG)",
   ["luna: apply the fix of {name} ({code})"] = "luna: aplicar la correcció de {name} ({code})",
-  ["luna: the tour of luna's documentation is at http://localhost:{port}/ (Ctrl-C stops it)"] =
-  "luna: el recorregut per la documentació de luna és a http://localhost:{port}/ (Ctrl-C l'atura)",
   ["make a lint, a code or a group an error (-D warnings: every warning)"] =
   "fa error d'un lint, codi o grup (-D warnings: tot avís)",
   ["md (one file per module and type) or json (the model)"] = "md (un fitxer per mòdul i tipus) o json (el model)",
@@ -249,7 +232,6 @@ return {
   "ha de complir [a-z0-9][a-z0-9_:-]* (fins a 64 caràcters)",
   ["must match [a-z][a-z0-9_-]* (at most 64 characters)"] = "ha de seguir [a-z][a-z0-9_-]* (màxim 64 caràcters)",
   ["native module not installed: @std.{name} (missing {path})"] = "mòdul natiu no instal·lat: @std.{name} (falta {path})",
-  ["next steps:"] = "i després:",
   ["no Luna.toml here or above: without paths, luna fmt works on a project\nname what to format (luna fmt src/ file.lua) or use - for stdin"] =
   "no hi ha Luna.toml aquí ni a dalt: sense camins, luna fmt treballa sobre un projecte\nindica què formatar (luna fmt src/ fitxer.lua) o usa - per a stdin",
   ["no Luna.toml here or above: without paths, luna lint works on a project\nname what to check (luna lint src/ file.lua)"] =
@@ -302,7 +284,6 @@ return {
   ["program"] = "programa",
   ["required table"] = "taula obligatòria",
   ["restart it when a file it loaded (or Luna.toml) changes"] = "el reinicia si canvia un fitxer carregat (o Luna.toml)",
-  ["restarting: {what}"] = "reiniciant: {what}",
   ["rewrite nothing: list the files that would change, exit 1 if any"] =
   "no reescriu res: llista el que canviaria, surt amb 1 si cal",
   ["rewrite the snapshots (test.snapshot) that differ"] = "reescriu les snapshots (test.snapshot) diferents",
@@ -631,7 +612,6 @@ return {
   ["never use the network (an error for what must be fetched)"] = "no usa la xarxa (error si cal baixar alguna cosa)",
   ["no Luna.toml in this directory or above: run `luna add` inside a project (luna init creates one)"] =
   "cap Luna.toml aquí ni a sobre: executa `luna add` dins d'un projecte (luna init en crea un)",
-  ["note:"] = "nota:",
   ["nothing to change"] = "res a canviar",
   ["the latest tag of a git repository"] = "l'última etiqueta d'un repositori git",
   ["{name} has no semver tags: pinned to the default branch at {commit}"] =
@@ -645,7 +625,6 @@ return {
   ["{package} already gives the module {module}"] = "{package} ja dona el mòdul {module}",
   ["{spec} is neither a version tag nor a commit"] = "{spec} no és ni una etiqueta de versió ni un commit",
   ["not empty or 0: no network, only the cache"] = "no buit ni 0: sense xarxa, només la caché",
-  ["Luna.lock is not in luna's form"] = "Luna.lock no té la forma de luna",
   ["Luna.lock lacks a dependency of Luna.toml: run luna tidy"] =
   "a Luna.lock li falta una dependència de Luna.toml: executa luna tidy",
   ["Make Luna.toml and Luna.lock true to the code"] = "Ajusta Luna.toml i Luna.lock al codi",
@@ -790,14 +769,8 @@ return {
   "un host ja serveix aquest projecte",
   ["Add luna-side libraries to the bridge's project (luna add)"] =
   "Afegeix biblioteques del costat de luna al projecte del pont (luna add)",
-  ["added [bridge] to {path}"] =
-  "[bridge] afegit a {path}",
   ["Build a luna binary that holds only what the bridge uses"] =
   "Compila un binari de luna només amb el que usa el pont",
-  ["built {path} ({count} @std modules)"] =
-  "compilat {path} ({count} mòduls @std)",
-  ["kept {path} as is"] =
-  "{path} intacte",
   ["no Luna.toml in this directory or above: run `luna bridge init` first"] =
   "no hi ha Luna.toml aquí ni a dalt: executa primer `luna bridge init`",
   ["reload the luna-side modules when they change, and log every call"] =
@@ -822,8 +795,6 @@ return {
   "el destí, repetible (linux/amd64, linux/arm64, linux/rv64)",
   ["Write the SDK into an engine's project"] =
   "Escriu l'SDK al projecte d'un motor",
-  ["wrote {path}"] =
-  "escrit {path}",
   ["tree (default), grouped, dot, json, svg or treemap (what each module adds)"] =
   "tree (per defecte), grouped, dot, json, svg o treemap (el que aporta cada mòdul)",
   ["for svg: down (default), right or radial"] = "per a svg: down (per defecte), right o radial",
@@ -907,4 +878,57 @@ return {
   ["Luna.toml has [dependencies] but there is no Luna.lock: run luna tidy to resolve and pin them"] =
   "Luna.toml té [dependencies] però no hi ha Luna.lock: executa luna tidy per resoldre-les i fixar-les",
   ["a module name may only hold letters, digits, _, . and -"] = "un nom de mòdul només admet lletres, dígits, _, . i -",
+  ["--verbose needs --serve"] = "--verbose necessita --serve",
+  ["Ctrl-C stops it"] = "Ctrl-C l'atura",
+  ["Luna.toml and Luna.lock are as they were"] = "Luna.toml i Luna.lock estan com estaven",
+  ["[bridge] added"] = "[bridge] afegit",
+  ["add a bridge package"] = "afegeix un paquet bridge",
+  ["added"] = "afegit",
+  ["an empty git repository"] = "un repositori git buit",
+  ["fixed {count} problem(s) in {files} file(s)"] = "{count} problemes corregits en {files} fitxers",
+  ["formatted"] = "formatat",
+  ["guides and @std's reference"] = "guies i la referència de @std",
+  ["kept as is"] = "mantingut",
+  ["lacks a dependency of Luna.toml"] = "falta una dependència de Luna.toml",
+  ["luna graph --format svg -o graph.svg"] = "luna graph --format svg -o graph.svg",
+  ["luna's documentation"] = "la documentació de luna",
+  ["make a binary"] = "fes un binari",
+  ["not in luna's form"] = "fora del format de luna",
+  ["nothing changed"] = "no ha canviat res",
+  ["port {asked} is taken, using {port}"] = "el port {asked} està ocupat, s'usa {port}",
+  ["removed"] = "eliminat",
+  ["rewrite"] = "reescriu",
+  ["run it"] = "executa",
+  ["run luna fmt"] = "usa luna fmt",
+  ["run luna tidy"] = "executa luna tidy",
+  ["serving"] = "servint",
+  ["start the host"] = "inicia l'amfitrió",
+  ["test it"] = "prova'l",
+  ["the bridge is ready"] = "el bridge està a punt",
+  ["the build failed"] = "el build ha fallat",
+  ["updated"] = "alterat",
+  ["with --serve, print each request"] = "amb --serve, mostra cada sol·licitud",
+  ["would change"] = "canviaria",
+  ["written"] = "escrit",
+  ["{changed} of {total} file(s) formatted"] = "{changed} de {total} fitxer(s) formatat(s)",
+  ["{changed} of {total} file(s) would change"] = "{changed} de {total} fitxer(s) canviarien",
+  ["{count} @std modules"] = "{count} mòduls de @std",
+  ["{count} annotation(s) written in {files} file(s); {left} left (no type LuaLS infers)"] =
+  "{count} anotació(ns) escrita(es) en {files} fitxer(s); {left} restant(s) sense tipus de LuaLS",
+  ["{count} example value(s) rewritten"] = "{count} valor(s) d'exemple reescrit(s)",
+  ["{count} file(s) in {dir}"] = "{count} fitxer(s) a {dir}",
+  ["{count} page(s) in {dir}"] = "{count} pàgina(es) a {dir}",
+  ["{errors} error(s), {warnings} warning(s) in {files} file(s)"] =
+  "{errors} error(s), {warnings} avís(os) en {files} fitxer(s)",
+  ["{name} is ready"] = "{name} està a punt",
+  ["{n} of @std"] = "{n} de @std",
+  ["{what} · restarted in {seconds}"] = "{what} · reiniciat en {seconds}",
+  ["added {n} dependency"] = { one = "afegida {n} dependència", other = "afegides {n} dependències" },
+  ["built {n} bundle"] = { one = "compilat {n} paquet", other = "compilats {n} paquets" },
+  ["{n} change made"] = { one = "{n} canvi fet", other = "{n} canvis fets" },
+  ["{n} cycle"] = { one = "{n} cicle", other = "{n} cicles" },
+  ["{n} dependency"] = { one = "{n} dependència", other = "{n} dependències" },
+  ["{n} file watched"] = { one = "{n} fitxer vigilat", other = "{n} fitxers vigilats" },
+  ["{n} package"] = { one = "{n} paquet", other = "{n} paquets" },
+  ["{n} task done"] = { one = "{n} tasca feta", other = "{n} tasques fetes" },
 }

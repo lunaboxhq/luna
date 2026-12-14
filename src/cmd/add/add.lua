@@ -10,6 +10,7 @@ local gitver = require("luna.cmd.deps.semver")
 local sources = require("luna.cmd.deps.sources")
 local config = require("luna.cmd.lib.config")
 local t = require("luna.cmd.lib.i18n")
+local report = require("luna.cmd.lib.report")
 local ui = require("luna.cmd.lib.ui")
 
 local function load_project()
@@ -128,11 +129,28 @@ return cli.command("add <names>...", t("Add dependencies: git repositories"), fl
     if not done then ui.fail("add", message, code) end
     local apply = require("luna.cmd.deps.apply")
     local show = require("luna.cmd.build.permissions").line
-    for _, note in ipairs(done.notes) do io.stdout:write(t("note:"), " ", show(note), "\n") end
-    for _, change in ipairs(done.result.changes) do
-      io.stdout:write(show(apply.describe(change)), "\n")
+    local out = report.open()
+    out:header(os.getenv("LUNA_ADD_AS") == "bridge add" and "bridge add" or "add",
+      table.concat({ project.package.name, t.plural("{n} package", "{n} packages", #ctx.args.names) },
+        " · "))
+    for _, note in ipairs(done.notes) do out:step(show(note), nil, "warn") end
+    local parts = {}
+    for _, change in ipairs(done.result.changes) do parts[#parts + 1] = apply.parts(change) end
+    apply.show(out, parts)
+    if #done.result.changes == 0 and #done.notes == 0 then
+      out:close_with(t("nothing to change"), "ok", t("Luna.toml and Luna.lock are as they were"))
+    elseif #done.result.changes == 0 then
+      out:close_with(t("nothing changed"), "warn", t("Luna.toml and Luna.lock are as they were"))
+    else
+      out:step("Luna.lock", nil, "ok")
+      local rows = {}
+      for _, change in ipairs(done.result.changes) do
+        if change.kind == "added" then
+          rows[#rows + 1] = { text = report.paint(change.name, "dep", out.depth), detail = change.to }
+        end
+      end
+      out:close_with(t.plural("added {n} dependency", "added {n} dependencies", #rows), "ok", nil, rows)
     end
-    if #done.result.changes == 0 and #done.notes == 0 then io.stdout:write(t("nothing to change"), "\n") end
     return 0
   end):arg("names", t("the dependencies: <host>/<path>, with @version, @commit or @latest"))
   :example("luna add github.com/rxi/json.lua", t("the latest tag of a git repository"))

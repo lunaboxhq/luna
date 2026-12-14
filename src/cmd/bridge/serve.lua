@@ -4,6 +4,7 @@ local fs = require("@std.fs")
 local process = require("@std.process")
 local config = require("luna.cmd.lib.config")
 local t = require("luna.cmd.lib.i18n")
+local report = require("luna.cmd.lib.report")
 local ui = require("luna.cmd.lib.ui")
 
 local serve = {}
@@ -47,6 +48,9 @@ function serve.run(flags)
   -- the clients' boxes find the luna-side modules, and the project's dependencies, as `luna run` does
   require("luna.internal").use_root(project.root, serve.modules(project))
   fs.mkdir(serve.modules(project), { parents = true })
+  if not child and not flags.detach then
+    report.open():header("bridge serve", project.package.name .. (flags.dev and " · dev" or ""))
+  end
   local result = host.serve({
     root = project.root,
     dev = flags.dev,
@@ -54,7 +58,11 @@ function serve.run(flags)
     grace = (flags.detach or child) and 10 or nil,
     stderr = not child,
   })
-  if result == "running" then io.stdout:write(t("a host serves this project already"), "\n") end
+  if result == "running" then
+    local out = report.open()
+    out:header("bridge serve", project.package.name)
+    out:close_with(t("a host serves this project already"), "ok")
+  end
   return 0
 end
 
@@ -64,7 +72,14 @@ function serve.add(names, offline)
   local argv = { env.executable(), "add" }
   if offline then argv[#argv + 1] = "--offline" end
   for _, name in ipairs(names) do argv[#argv + 1] = name end
-  local result = process.run(argv, { cwd = project.root, stdin = "inherit", stdout = "inherit", stderr = "inherit" })
+  -- (luna add draws its own header: it says it is `luna bridge add`)
+  local result = process.run(argv, {
+    cwd = project.root,
+    stdin = "inherit",
+    stdout = "inherit",
+    stderr = "inherit",
+    env = { LUNA_ADD_AS = "bridge add" },
+  })
   return result and result.code or 1
 end
 

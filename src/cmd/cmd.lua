@@ -47,8 +47,8 @@ local run = app.run
 function app:run(argv)
   argv = argv or {}
   -- `luna --tour`: also handled before a command is asked for.
-  if argv[1] == "--tour" and #argv == 1 then
-    require("luna.cmd.tour").run()
+  if argv[1] == "--tour" and (#argv == 1 or (#argv == 2 and (argv[2] == "-v" or argv[2] == "--verbose"))) then
+    require("luna.cmd.tour").run(nil, #argv == 2)
     return 0
   end
   -- `luna -e <code> [args]` and `luna - [args]`: code without a file (main.c runs them itself, except

@@ -9,6 +9,7 @@ local process = require("@std.process")
 local time = require("@std.time")
 local config = require("luna.cmd.lib.config")
 local t = require("luna.cmd.lib.i18n")
+local report = require("luna.cmd.lib.report")
 local from_cwd = require("luna.cmd.lib.paths").from_cwd
 local child = require("luna.cmd.test.child")
 local discover = require("luna.cmd.test.discover")
@@ -197,7 +198,9 @@ local function test(options)
     jobs, timeout = 1, options.timeout or 0
   end
   if #files == 0 and not options.watch then
-    io.stdout:write(options.bench and t("no benchmarks found") or t("no tests found"), "\n")
+    local out = report.open()
+    out:header("test", project and project.package.name or nil)
+    out:close_with(options.bench and t("no benchmarks found") or t("no tests found"), "warn")
     return
   end
 
@@ -239,6 +242,10 @@ local function test(options)
     -- file before it are done, so the output does not depend on -j.
     local results = {}
     local started = time.monotonic()
+    local out = report.open({ name_width = 0 })
+    out:guard()
+    out:header(options.bench and "test --bench" or "test",
+      report.context(project and project.package.name, t.plural("{n} file", "{n} files", #list)))
     local self = internal.self_exe()
     local running = {} -- indexes of the files whose child runs
     local next_file, next_print = 1, 1
@@ -357,6 +364,10 @@ local function test(options)
         start(next_file)
         next_file = next_file + 1
       end
+      if #running > 0 then
+        out:progress(("%d/%d  %s"):format(next_print - 1, #list, list[running[1]]),
+          (next_print - 1) / #list)
+      end
       -- Each running file gets a short wait in turn, which also drains its
       -- output; a file past its deadline is killed with its whole group.
       for i = #running, 1, -1 do
@@ -377,8 +388,7 @@ local function test(options)
       -- Blocks and the summary follow discovery order, not completion order.
       while next_print <= #list and results[next_print] and results[next_print].done do
         local slot = results[next_print]
-        io.stdout:write(slot.text)
-        io.stdout:flush()
+        out:raw(slot.text)
         for _, failure in ipairs(slot.failures) do
           summary[#summary + 1] = { file = list[next_print], name = failure.name, message = failure.message }
         end
@@ -387,7 +397,7 @@ local function test(options)
     end
 
     if #summary > 0 then
-      local lines = { "", t("failures:") }
+      local lines = { "", report.paint(t("failures:"), "err", out.depth) }
       for _, failure in ipairs(summary) do
         -- A file-level failure (syntax error, timeout, crash) is named after the file.
         lines[#lines + 1] = failure.name == failure.file and ("  " .. failure.file)
@@ -396,25 +406,28 @@ local function test(options)
         for _, help in ipairs(lint_helps(failure)) do lines[#lines + 1] = "      = help: " .. help end
       end
       lines[#lines + 1] = "  = note: `luna --explain E0801`"
-      io.stdout:write(table.concat(lines, "\n"), "\n")
+      out:line(table.concat(lines, "\n"))
     end
     local others = (total_skipped > 0 and t(", {n} skipped", { n = total_skipped }) or "")
       .. (total_todo > 0 and t(", {n} todo", { n = total_todo }) or "")
     local seconds = ("%.1f"):format(time.monotonic() - started)
+    local text
     if options.bench then
-      io.stdout:write("\n", t("{n} benchmark(s) in {files} file(s), {failed} failed ({seconds} s)",
-        { n = total_passed, files = #list, failed = total_failed, seconds = seconds }), "\n")
+      text = t("{n} benchmark(s) in {files} file(s), {failed} failed ({seconds} s)",
+        { n = total_passed, files = #list, failed = total_failed, seconds = seconds })
     else
-      io.stdout:write("\n", t("{n} test(s) in {files} file(s): {passed} passed, {failed} failed{others} ({seconds} s)",
-        {
-          n = total_passed + total_failed,
-          files = #list,
-          passed = total_passed,
-          failed = total_failed,
-          others = others,
-          seconds = seconds,
-        }), "\n")
+      text = t("{n} test(s) in {files} file(s): {passed} passed, {failed} failed{others} ({seconds} s)", {
+        n = total_passed + total_failed,
+        files = #list,
+        passed = total_passed,
+        failed = total_failed,
+        others = others,
+        seconds = seconds,
+      })
     end
+    out:line("")
+    out:line(report.closing(text, out.depth, total_failed > 0 and "err" or "ok"))
+    out:close()
     io.stdout:flush()
     return total_failed == 0, traces
   end

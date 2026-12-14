@@ -28,11 +28,11 @@ local function painter(depth)
   local theme = themes[depth]
   if not theme then
     theme = require("@std.color").theme({
-      error = { fg = "red", bold = true },
-      warning = { fg = "yellow", bold = true },
-      note = { fg = "cyan", bold = true },
-      help = { fg = "cyan", bold = true },
-      gutter = { fg = "blue", bold = true },
+      error = { fg = "#f07a7a", bold = true },
+      warning = { fg = "#e8c062", bold = true },
+      note = { fg = "#7fc8d8", bold = true },
+      help = { fg = "#7fc8d8", bold = true },
+      gutter = { fg = "#7d8089" },
       header = { bold = true },
     })
     themes[depth] = theme

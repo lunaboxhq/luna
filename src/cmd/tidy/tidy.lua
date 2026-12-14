@@ -11,6 +11,7 @@ local lock = require("luna.cmd.deps.lock")
 local scan = require("luna.cmd.deps.scan")
 local config = require("luna.cmd.lib.config")
 local t = require("luna.cmd.lib.i18n")
+local report = require("luna.cmd.lib.report")
 local ui = require("luna.cmd.lib.ui")
 
 local function load_project()
@@ -65,7 +66,10 @@ local function tidy(ctx, project)
   local plan, message, code = apply.plan(project, { offline = offline, source = source })
   if not plan then
     if check and code == "E1207" then
-      io.stdout:write(t("Luna.lock lacks a dependency of Luna.toml: run luna tidy"), "\n")
+      local out = report.open()
+      out:header("tidy --check", project.package.name)
+      out:step("Luna.lock", t("lacks a dependency of Luna.toml"), "warn")
+      out:close_with(t("Luna.lock lacks a dependency of Luna.toml: run luna tidy"), "warn")
       return 1
     end
     return nil, message, code
@@ -113,18 +117,28 @@ local function tidy(ctx, project)
 
   local differences = {}
   for _, name in ipairs(unused) do
-    differences[#differences + 1] = ("- %s (%s)"):format(name, t("nothing requires it"))
+    differences[#differences + 1] = {
+      label = t("removed"),
+      name = name,
+      detail = t("nothing requires it"),
+      kind = "warn",
+    }
   end
   local dropped = {}
   for _, name in ipairs(unused) do dropped[name] = true end
   for _, change in ipairs(plan.changes) do
     if not (change.kind == "removed" and dropped[change.name]) then
-      differences[#differences + 1] = apply.describe(change)
+      differences[#differences + 1] = apply.parts(change)
     end
   end
   local lock_text = fs.read(project.root .. "/" .. lock.FILE)
   if #differences == 0 and lock_text ~= lock.encode(plan.lock) and (lock_text or next(plan.lock.packages)) then
-    differences[#differences + 1] = t("Luna.lock is not in luna's form")
+    differences[#differences + 1] = {
+      label = t("rewrite"),
+      name = lock.FILE,
+      detail = t("not in luna's form"),
+      kind = "warn",
+    }
   end
 
   -- 4. every pinned tree in the cache matches its hash (one hash of each per run: D35)
@@ -137,12 +151,16 @@ local function tidy(ctx, project)
     end
   end
 
+  local out = report.open()
+  out:header(check and "tidy --check" or "tidy", project.package.name)
   if check then
-    for _, line in ipairs(differences) do io.stdout:write(line, "\n") end
+    for _, part in ipairs(differences) do part.kind = "warn" end
+    apply.show(out, differences)
     if #differences > 0 then
-      io.stdout:write(t("luna tidy would change {n} thing(s)", { n = #differences }), "\n")
+      out:close_with(t("luna tidy would change {n} thing(s)", { n = #differences }), "warn", t("run luna tidy"))
       return 1
     end
+    out:close_with(t("nothing to change"), "ok")
     return 0
   end
   local done, commit_message, commit_code = apply.commit(plan)
@@ -152,8 +170,12 @@ local function tidy(ctx, project)
     local ok, verify_message, verify_code = fetch.verify(plan.lock.packages[name].tree, checked)
     if not ok then return nil, ("%s: %s"):format(name, verify_message), verify_code or "E1203" end
   end
-  for _, line in ipairs(differences) do io.stdout:write(line, "\n") end
-  if #differences == 0 then io.stdout:write(t("nothing to change"), "\n") end
+  apply.show(out, differences)
+  if #differences == 0 then
+    out:close_with(t("nothing to change"), "ok")
+  else
+    out:close_with(t.plural("{n} change made", "{n} changes made", #differences), "ok")
+  end
   return 0
 end
 

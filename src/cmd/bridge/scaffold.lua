@@ -3,20 +3,22 @@ local fs = require("@std.fs")
 local toml = require("@std.toml")
 local config = require("luna.cmd.lib.config")
 local t = require("luna.cmd.lib.i18n")
+local report = require("luna.cmd.lib.report")
 local ui = require("luna.cmd.lib.ui")
 local internal = require("luna.internal")
 
 local scaffold = {}
 
 -- Writes `text` to `path` unless something is there; says which.
-local function put(path, shown, text)
+local function put(out, path, shown, text)
+  local name = report.paint(shown, "path", out.depth)
   if fs.lstat(path) then
-    io.stdout:write(t("kept {path} as is", { path = shown }), "\n")
+    out:step(name, t("kept as is"), "ok")
     return
   end
   local ok, err = fs.write(path, text, { parents = true })
   if not ok then ui.fail("bridge", err, "E1403") end
-  io.stdout:write(t("wrote {path}", { path = shown }), "\n")
+  out:step(name, t("written"), "ok")
 end
 
 local function source(name)
@@ -55,19 +57,25 @@ function scaffold.run(ctx)
     if not loaded then ui.fail("bridge", load_err, load_code) end
     parsed = toml.decode(text)
   end
-  put(root .. "/luna/init.lua", shown("luna/init.lua"), scaffold.sdk(root))
+  local out = report.open()
+  out:header("bridge init", shown("."):gsub("^%./", ""):gsub("/%.$", ""))
+  put(out, root .. "/luna/init.lua", shown("luna/init.lua"), scaffold.sdk(root))
   local table_text = "[bridge]\nmodules = \"bridge\"\n"
   if not text then
-    put(toml_path, shown("Luna.toml"),
+    put(out, toml_path, shown("Luna.toml"),
       ('[package]\nname = "%s"\nversion = "0.1.0"\n\n'):format(package_name(root)) .. table_text)
   elseif type(parsed) ~= "table" or parsed.bridge == nil then
     local ok, write_err = fs.write(toml_path, text .. (text:sub(-1) == "\n" and "\n" or "\n\n") .. table_text)
     if not ok then ui.fail("bridge", write_err, "E1403") end
-    io.stdout:write(t("added [bridge] to {path}", { path = shown("Luna.toml") }), "\n")
+    out:step(report.paint(shown("Luna.toml"), "path", out.depth), t("[bridge] added"), "ok")
   else
-    io.stdout:write(t("kept {path} as is", { path = shown("Luna.toml") }), "\n")
+    out:step(report.paint(shown("Luna.toml"), "path", out.depth), t("kept as is"), "ok")
   end
   fs.mkdir(root .. "/bridge", { parents = true })
+  out:close_with(t("the bridge is ready"), "ok", nil, {
+    { text = "luna bridge serve", detail = t("start the host") },
+    { text = "luna bridge add <libs>", detail = t("add a bridge package") },
+  })
   return 0
 end
 

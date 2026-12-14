@@ -173,7 +173,7 @@ Soluzione: correggi il codice, oppure il valore atteso se l'aspettativa è sbagl
 
 ```text
 unformatted.lua
-luna fmt: 1 of 1 file(s) would change
+● 1 of 1 file(s) would change
 ```
 
 Causa: `luna fmt --check` confronta ogni file con il suo testo formattato. Indica i file che differiscono e termina con `1`.

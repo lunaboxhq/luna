@@ -8,6 +8,13 @@ local client = require("@std.http.client")
 local process = require("@std.process")
 local test = require("@std.test")
 
+-- The line that says where the server listens (a header and perhaps a warning come before it).
+local function served_line(child, timeout)
+  for line in child:lines(timeout) do
+    if line:find("localhost:%d+/") then return line end
+  end
+end
+
 local function needs_net(name, fn)
   test(name, fn)
 end
@@ -283,7 +290,7 @@ needs_net("--serve of files: their pages, from memory", function()
       group = true,
     }))
     local ok, err = pcall(function()
-      local line = child:lines(300)()
+      local line = served_line(child, 300)
       local served = assert(tonumber(line and line:match("localhost:(%d+)/")), tostring(line))
       local res = assert(client.fetch("http://127.0.0.1:" .. served .. "/hello.html", { timeout = 60 }))
       test.eq(res.status, 200)

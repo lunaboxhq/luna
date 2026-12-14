@@ -7,8 +7,14 @@ local fs = require("@std.fs")
 local json = require("@std.json")
 local t = require("luna.cmd.lib.i18n")
 local luals = require("luna.cmd.lib.luals")
+local report = require("luna.cmd.lib.report")
 local ui = require("luna.cmd.lib.ui")
 local rpc = require("luna.cmd.lsp.rpc")
+
+-- What the server says to the editor's log (stderr; stdout is the protocol): luna's line for a failure.
+local function say(text)
+  io.stderr:write(report.message("lsp", text, "err", report.depth(io.stderr)), "\n")
+end
 
 -- JSON-RPC's code for a request luna failed on.
 local INTERNAL_ERROR = -32603
@@ -100,7 +106,7 @@ local function serve()
   while not initialize do
     local messages = next_messages()
     if not messages then
-      io.stderr:write("luna lsp: the editor's input ended before initialize\n")
+      say("the editor's input ended before initialize")
       os.exit(1)
     end
     for _, body in ipairs(messages) do
@@ -128,7 +134,7 @@ local function serve()
     async.spawn(function()
       local ok, answer = pcall(job)
       if not ok then
-        if id == nil then return io.stderr:write("luna lsp: ", tostring(answer), "\n") end
+        if id == nil then return say(tostring(answer)) end
         answer = { jsonrpc = "2.0", id = id, error = { code = INTERNAL_ERROR, message = tostring(answer) } }
       end
       if answer then to_editor(rpc.encode(answer)) end
@@ -145,7 +151,7 @@ local function serve()
     -- on as it came: LuaLS answers it.
     local ok_proxy, out, changed, job = pcall(through.editor, through, message)
     if not ok_proxy then
-      io.stderr:write("luna lsp: ", tostring(out), "\n")
+      say(tostring(out))
       out, changed, job = message, false, nil
     end
     if job then run_job(job, message.method and message.id) end
@@ -182,7 +188,7 @@ local function serve()
       local bytes, read_err, read_code = child:read(CHUNK)
       trace("luals read", bytes and #bytes or ("nil " .. tostring(read_code)))
       if not bytes then
-        io.stderr:write("luna lsp: LuaLS's output: ", tostring(read_err), " ", tostring(read_code), "\n")
+        say("LuaLS's output: " .. tostring(read_err) .. " " .. tostring(read_code))
         return
       end
       local messages = from:feed(bytes)
@@ -195,7 +201,7 @@ local function serve()
         else
           local ok_proxy, out, changed = pcall(through.server, through, message)
           if not ok_proxy then
-            io.stderr:write("luna lsp: ", tostring(out), "\n")
+            say(tostring(out))
             out, changed = message, false
           end
           if out then to_editor(changed and rpc.encode(out) or body) end
@@ -247,7 +253,7 @@ local function serve()
   local ok, race_err = pcall(async.race, named("the editor's input", up), named("LuaLS's output", down),
     named("the Luna.toml watcher", watch), named("TERM", signal("TERM")), named("INT", signal("INT")),
     named("HUP", signal("HUP")))
-  if not ok then io.stderr:write("luna lsp: ", tostring(race_err), "\n") end
+  if not ok then say(tostring(race_err)) end
   if not exited then
     -- (LuaLS's output closes a moment before the process is reaped: give it that moment)
     local gone = first == "LuaLS's output" and child:wait(1)

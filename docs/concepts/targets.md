@@ -50,7 +50,7 @@ luna build -t linux/amd64 -t linux/arm64
 ```
 
 ```text
-☾ luna build  hello 0.1.0 · speed · 2 targets
+❯ luna build  hello 0.1.0 · speed · 2 targets
   ✓ resolve linux/amd64  lua: src/main.lua + 1 module
   ✓ compile linux/amd64  3 objects
   ✓ link linux/amd64     266 KB

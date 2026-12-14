@@ -3,8 +3,10 @@
 local env = require("@std.env")
 local fs = require("@std.fs")
 local process = require("@std.process")
+local time = require("@std.time")
 local resolve = require("luna.cmd.build.resolve")
 local t = require("luna.cmd.lib.i18n")
+local report = require("luna.cmd.lib.report")
 local ui = require("luna.cmd.lib.ui")
 local internal = require("luna.internal")
 
@@ -174,6 +176,9 @@ function bundle.run(targets)
   if not ok then ui.fail("bridge", err, "E1403") end
   if #targets == 0 then targets = { host_target() } end
   local failed
+  local say = report.open()
+  say:header("bridge bundle", project.package.name .. " · " .. t.plural("{n} target", "{n} targets", #targets))
+  local began = time.monotonic()
   for _, target in ipairs(targets) do
     local out = project.root .. "/luna/bin/luna-" .. binary_name(target)
     assert(fs.mkdir(project.root .. "/luna/bin", { parents = true }))
@@ -185,13 +190,16 @@ function bundle.run(targets)
       failed = target
       break
     end
-    io.stdout:write(t("built {path} ({count} @std modules)", {
-      path = "luna/bin/luna-" .. binary_name(target),
-      count = #std,
-    }), "\n")
+    say:step(report.paint("luna/bin/luna-" .. binary_name(target), "path", say.depth),
+      t("{count} @std modules", { count = #std }), "ok")
   end
   fs.remove(entry)
-  if failed then ui.fail("bridge", t("the build for {target} failed", { target = failed }), "E1404") end
+  if failed then
+    say:step(failed, t("the build failed"), "err")
+    ui.fail("bridge", t("the build for {target} failed", { target = failed }), "E1404")
+  end
+  say:close_with(t.plural("built {n} bundle", "built {n} bundles", #targets), "ok",
+    report.seconds(time.monotonic() - began))
   return 0
 end
 

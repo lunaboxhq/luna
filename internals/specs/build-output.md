@@ -1,6 +1,7 @@
 # Spec: `luna build`'s output
 
-Status: **done** (2026-12-06), chosen by the user from previews (luna build output artifact). Roadmap: 6.4
+Status: **done** (2026-12-06; its frames live in `luna.cmd.lib.report`, shared by every command, and the
+header's glyph is `❯`: [output-design.md](output-design.md)), chosen by the user from previews (luna build output artifact). Roadmap: 6.4
 (output polish), read.txt points 4 and 4.1. Implemented after `luna graph`.
 
 ## Progress: "Phases"
@@ -8,7 +9,7 @@ Status: **done** (2026-12-06), chosen by the user from previews (luna build outp
 While building, on a terminal, one live line at the bottom:
 
 ```
-☾ luna build  orbit 0.3.0 · speed · 3 targets
+❯ luna build  orbit 0.3.0 · speed · 3 targets
   ✓ resolve     14 modules · 3 of @std
   ✓ build.lua   2 modules generated
   ✓ compile     @std.json ◆

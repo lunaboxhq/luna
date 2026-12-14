@@ -18,7 +18,7 @@ luna fmt
 ```
 
 ```text
-luna fmt: 1 of 6 file(s) formatted
+● 1 of 6 file(s) formatted
 ```
 
 Un fitxer amb espais de més i sense salts de línia, com aquest:
@@ -47,7 +47,7 @@ luna fmt --check
 
 ```text
 src/messy.lua
-luna fmt: 1 of 6 file(s) would change
+● 1 of 6 file(s) would change
 ```
 
 ## Formata text de l'entrada estàndard
@@ -99,8 +99,8 @@ Amb aquesta configuració, `luna fmt --check` enumera el fitxer que té espais, 
 
 ```text
 src/tabs.lua
-luna fmt: 1 of 1 file(s) would change
-luna fmt: 1 of 1 file(s) formatted
+● 1 of 1 file(s) would change
+● 1 of 1 file(s) formatted
 ```
 
 Ara el fitxer té tabuladors:
@@ -140,7 +140,7 @@ Canvia l'estil a `[fmt]`, no en aquest fitxer. El següent `luna fmt` torna a es
 ```text
 error[E0901]: src/broken.lua: does not parse: left as it is
    = note: `luna --explain E0901`
-luna fmt: 0 of 1 file(s) formatted
+● 0 of 1 file(s) formatted
 ```
 
 Corregeix primer l'error de sintaxi. Vegeu [Resolució de problemes](../help/troubleshooting.md).

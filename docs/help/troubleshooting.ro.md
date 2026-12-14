@@ -173,7 +173,7 @@ Remedierea: repară codul sau valoarea așteptată, dacă așteptarea este greș
 
 ```text
 unformatted.lua
-luna fmt: 1 of 1 file(s) would change
+● 1 of 1 file(s) would change
 ```
 
 Cauza: `luna fmt --check` compară fiecare fișier cu textul lui formatat. Numește fișierele care diferă și iese cu `1`.

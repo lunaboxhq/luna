@@ -189,7 +189,7 @@ luna build digest.lua -o digest
 ```
 
 ```text
-☾ luna build  digest.lua · speed · linux/amd64
+❯ luna build  digest.lua · speed · linux/amd64
   ✓ resolve     lua: digest.lua + 0 modules · @std: csv, datetime, env, fs, path, regex, template, template.internal.translate, time
   ✓ compile     3 objects
   ✓ link        1.4 MB

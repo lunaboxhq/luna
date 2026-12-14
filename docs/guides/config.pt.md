@@ -35,7 +35,7 @@ targets = ["linux/amd64", "linux/arm64"]
 Executar `luna build` neste projeto grava dois binários em `dist`:
 
 ```text
-☾ luna build  greeter 0.1.0 · speed · 2 targets
+❯ luna build  greeter 0.1.0 · speed · 2 targets
   ✓ resolve linux/amd64  lua: src/main.lua + 1 module
   ✓ compile linux/amd64  3 objects
   ✓ link linux/amd64     266 KB

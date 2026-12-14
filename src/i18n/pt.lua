@@ -9,7 +9,6 @@ return {
   ["run Lua code from the command line (`luna -` reads it from stdin): luna -e 'print(1 + 1)' [args]"] =
   "executa código Lua da linha de comando (`luna -` lê do stdin): luna -e 'print(1 + 1)' [args]",
   [" (did you mean {name}?)"] = " (quis dizer {name}?)",
-  ["(an empty git repository)"] = "(um repositório git vazio)",
   [", {n} skipped"] = ", {n} pulados",
   [", {n} todo"] = ", {n} pend.",
   ["--check and --fix need a project (a Luna.toml here or above)"] =
@@ -148,8 +147,6 @@ return {
   ["compiling {what} failed: {file} (see the error above)"] = "falhou a compilação de {what}: {file} (veja o erro acima)",
   ["copy as Markdown"] = "copiar como Markdown",
   ["copy the link"] = "copiar o link",
-  ["created project {name} in the current directory"] = "projeto {name} criado no diretório atual",
-  ["created project {name} in {path}"] = "projeto {name} criado em {path}",
   ["dependency cycle: {path}"] = "ciclo em depends: {path}",
   ["do not ask the linter about the failures"] = "não consultar o linter sobre as falhas",
   ["do not create a git repository"] = "não criar um repositório git",
@@ -203,19 +200,7 @@ return {
   ["luna doc serves localhost only"] = "luna doc só serve localhost",
   ["luna doc takes Lua files, or one name; not both, nor several names"] =
   "luna doc aceita arquivos Lua, ou um nome; não ambos, nem vários nomes",
-  ["luna doc: serving the site at http://localhost:{port}/ (Ctrl-C stops it)"] =
-  "luna doc: servindo o site em http://localhost:{port}/ (Ctrl-C o para)",
-  ["luna doc: {count} annotation(s) written in {files} file(s); {left} left (no type LuaLS infers)"] =
-  "luna doc: {count} anotação(ões) escrita(s) em {files} arquivo(s); restam {left} (sem tipo que o LuaLS infira)",
-  ["luna doc: {count} example value(s) rewritten"] = "luna doc: {count} valor(es) de exemplo reescritos",
-  ["luna doc: {count} file(s) in {dir}"] = "luna doc: {count} arquivo(s) em {dir}",
-  ["luna doc: {count} page(s) in {dir}"] = "luna doc: {count} página(s) em {dir}",
   ["luna fmt would change this file from this line on"] = "luna fmt mudaria este arquivo a partir desta linha",
-  ["luna fmt: {changed} of {total} file(s) formatted"] = "luna fmt: {changed} de {total} arquivo(s) formatado(s)",
-  ["luna fmt: {changed} of {total} file(s) would change"] = "luna fmt: {changed} de {total} arquivo(s) mudaria(m)",
-  ["luna lint: fixed {count} problem(s) in {files} file(s)"] = "luna lint: {count} correção(ões) em {files} arquivo(s)",
-  ["luna lint: {errors} error(s), {warnings} warning(s) in {files} file(s)"] =
-  "luna lint: {errors} erro(s), {warnings} aviso(s) em {files} arquivo(s)",
   ["luna lsp: LuaLS stopped; restart the language server"] = "luna lsp: o LuaLS parou; reinicie o servidor de linguagem",
   ["luna lsp: Luna.toml: {message} ({code})"] = "luna lsp: Luna.toml: {message} ({code})",
   ["luna's documentation is not installed in {dir}; run `luna task tour` to build it"] =
@@ -223,8 +208,6 @@ return {
   ["luna's language: en, es, pt, fr, it, ro, ca (default: LANG)"] =
   "idioma do luna: en, es, pt, fr, it, ro, ca (padrão: LANG)",
   ["luna: apply the fix of {name} ({code})"] = "luna: aplicar a correção de {name} ({code})",
-  ["luna: the tour of luna's documentation is at http://localhost:{port}/ (Ctrl-C stops it)"] =
-  "luna: o tour pela documentação do luna está em http://localhost:{port}/ (Ctrl-C o encerra)",
   ["make a lint, a code or a group an error (-D warnings: every warning)"] =
   "torna erro um lint, código ou grupo (-D warnings: todo aviso)",
   ["md (one file per module and type) or json (the model)"] = "md (um arquivo por módulo e tipo) ou json (o modelo)",
@@ -249,7 +232,6 @@ return {
   ["must match [a-z][a-z0-9_-]* (at most 64 characters)"] = "deve casar com [a-z][a-z0-9_-]* (máximo 64 caracteres)",
   ["native module not installed: @std.{name} (missing {path})"] =
   "módulo nativo não instalado: @std.{name} (falta {path})",
-  ["next steps:"] = "e depois:",
   ["no Luna.toml here or above: without paths, luna fmt works on a project\nname what to format (luna fmt src/ file.lua) or use - for stdin"] =
   "não há Luna.toml aqui nem acima: sem caminhos, luna fmt trabalha sobre um projeto\nindique o que formatar (luna fmt src/ arquivo.lua) ou use - para stdin",
   ["no Luna.toml here or above: without paths, luna lint works on a project\nname what to check (luna lint src/ file.lua)"] =
@@ -303,7 +285,6 @@ return {
   ["required table"] = "tabela obrigatória",
   ["restart it when a file it loaded (or Luna.toml) changes"] =
   "reinicia quando muda um arquivo que carregou (ou Luna.toml)",
-  ["restarting: {what}"] = "reiniciando: {what}",
   ["rewrite nothing: list the files that would change, exit 1 if any"] =
   "não reescreve nada: lista o que mudaria, sai com 1 se houver",
   ["rewrite the snapshots (test.snapshot) that differ"] = "reescreve os snapshots (test.snapshot) que diferem",
@@ -634,7 +615,6 @@ return {
   ["never use the network (an error for what must be fetched)"] = "não usa a rede (erro se algo precisa ser baixado)",
   ["no Luna.toml in this directory or above: run `luna add` inside a project (luna init creates one)"] =
   "não há Luna.toml aqui nem acima: execute `luna add` dentro de um projeto (luna init cria um)",
-  ["note:"] = "nota:",
   ["nothing to change"] = "nada a mudar",
   ["the latest tag of a git repository"] = "a última tag de um repositório git",
   ["{name} has no semver tags: pinned to the default branch at {commit}"] =
@@ -648,7 +628,6 @@ return {
   ["{package} already gives the module {module}"] = "{package} já dá o módulo {module}",
   ["{spec} is neither a version tag nor a commit"] = "{spec} não é uma tag de versão nem um commit",
   ["not empty or 0: no network, only the cache"] = "não vazio nem 0: sem rede, só o cache",
-  ["Luna.lock is not in luna's form"] = "Luna.lock não tem a forma do luna",
   ["Luna.lock lacks a dependency of Luna.toml: run luna tidy"] =
   "falta a Luna.lock uma dependência do Luna.toml: execute luna tidy",
   ["Make Luna.toml and Luna.lock true to the code"] = "Ajusta Luna.toml e Luna.lock ao código",
@@ -793,14 +772,8 @@ return {
   "um host já serve este projeto",
   ["Add luna-side libraries to the bridge's project (luna add)"] =
   "Adiciona bibliotecas do lado do luna ao projeto da ponte (luna add)",
-  ["added [bridge] to {path}"] =
-  "[bridge] adicionado a {path}",
   ["Build a luna binary that holds only what the bridge uses"] =
   "Compila um binário do luna só com o que a ponte usa",
-  ["built {path} ({count} @std modules)"] =
-  "compilado {path} ({count} módulos @std)",
-  ["kept {path} as is"] =
-  "{path} intacto",
   ["no Luna.toml in this directory or above: run `luna bridge init` first"] =
   "não há Luna.toml neste diretório nem acima: execute antes `luna bridge init`",
   ["reload the luna-side modules when they change, and log every call"] =
@@ -825,8 +798,6 @@ return {
   "o alvo, repetível (linux/amd64, linux/arm64, linux/rv64)",
   ["Write the SDK into an engine's project"] =
   "Escreve o SDK no projeto de um motor",
-  ["wrote {path}"] =
-  "escrito {path}",
   ["tree (default), grouped, dot, json, svg or treemap (what each module adds)"] =
   "tree (padrão), grouped, dot, json, svg ou treemap (o que cada módulo acrescenta)",
   ["for svg: down (default), right or radial"] = "para svg: down (padrão), right ou radial",
@@ -910,4 +881,57 @@ return {
   ["Luna.toml has [dependencies] but there is no Luna.lock: run luna tidy to resolve and pin them"] =
   "Luna.toml tem [dependencies] mas não há Luna.lock: execute luna tidy para resolvê-las e fixá-las",
   ["a module name may only hold letters, digits, _, . and -"] = "um nome de módulo só aceita letras, dígitos, _, . e -",
+  ["--verbose needs --serve"] = "--verbose precisa de --serve",
+  ["Ctrl-C stops it"] = "Ctrl-C a encerra",
+  ["Luna.toml and Luna.lock are as they were"] = "Luna.toml e Luna.lock ficaram como estavam",
+  ["[bridge] added"] = "[bridge] incluído",
+  ["add a bridge package"] = "adicione um pacote bridge",
+  ["added"] = "incluso",
+  ["an empty git repository"] = "um repositório git vazio",
+  ["fixed {count} problem(s) in {files} file(s)"] = "{count} problema(s) corrigido(s) em {files} arq.",
+  ["formatted"] = "formatado",
+  ["guides and @std's reference"] = "guias e a referência de @std",
+  ["kept as is"] = "mantido",
+  ["lacks a dependency of Luna.toml"] = "falta uma dependência de Luna.toml",
+  ["luna graph --format svg -o graph.svg"] = "luna graph --format svg -o graph.svg",
+  ["luna's documentation"] = "a documentação do luna",
+  ["make a binary"] = "gere um binário",
+  ["not in luna's form"] = "fora da forma do luna",
+  ["nothing changed"] = "nada mudou",
+  ["port {asked} is taken, using {port}"] = "porta {asked} ocupada, usando {port}",
+  ["removed"] = "removido",
+  ["rewrite"] = "reescreve",
+  ["run it"] = "rode-o",
+  ["run luna fmt"] = "use luna fmt",
+  ["run luna tidy"] = "execute luna tidy",
+  ["serving"] = "servindo",
+  ["start the host"] = "inicie o host",
+  ["test it"] = "teste-o",
+  ["the bridge is ready"] = "a bridge está pronta",
+  ["the build failed"] = "a compilação falhou",
+  ["updated"] = "alterado",
+  ["with --serve, print each request"] = "com --serve, mostra cada requisição",
+  ["would change"] = "mudaria",
+  ["written"] = "gravado",
+  ["{changed} of {total} file(s) formatted"] = "{changed} de {total} arquivo(s) formatado(s)",
+  ["{changed} of {total} file(s) would change"] = "{changed} de {total} arquivo(s) mudariam",
+  ["{count} @std modules"] = "{count} módulos de @std",
+  ["{count} annotation(s) written in {files} file(s); {left} left (no type LuaLS infers)"] =
+  "{count} anotação(ões) escrita(s) em {files} arq.; {left} restante(s) (sem tipo do LuaLS)",
+  ["{count} example value(s) rewritten"] = "{count} valor(es) de exemplo reescrito(s)",
+  ["{count} file(s) in {dir}"] = "{count} arquivo(s) em {dir}",
+  ["{count} page(s) in {dir}"] = "{count} página(s) em {dir}",
+  ["{errors} error(s), {warnings} warning(s) in {files} file(s)"] =
+  "{errors} erro(s), {warnings} aviso(s) em {files} arquivo(s)",
+  ["{name} is ready"] = "{name} está pronto",
+  ["{n} of @std"] = "{n} de @std",
+  ["{what} · restarted in {seconds}"] = "{what} · reiniciado em {seconds}",
+  ["added {n} dependency"] = { one = "incluída {n} dependência", other = "incluídas {n} dependências" },
+  ["built {n} bundle"] = { one = "gerado {n} pacote", other = "gerados {n} pacotes" },
+  ["{n} change made"] = { one = "{n} mudança feita", other = "{n} mudanças feitas" },
+  ["{n} cycle"] = { one = "{n} ciclo", other = "{n} ciclos" },
+  ["{n} dependency"] = { one = "{n} dependência", other = "{n} dependências" },
+  ["{n} file watched"] = { one = "{n} arquivo vigiado", other = "{n} arquivos vigiados" },
+  ["{n} package"] = { one = "{n} pacote", other = "{n} pacotes" },
+  ["{n} task done"] = { one = "{n} concluída", other = "{n} concluídas" },
 }

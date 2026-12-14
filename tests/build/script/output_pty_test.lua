@@ -46,7 +46,7 @@ test("the live line is drawn while it builds and wiped at the end", function()
     local text = table.concat(session.screen:all(), "\n")
     test.ok(not text:find("━", 1, true) and not text:find("╸", 1, true), text)
     test.ok(not text:find("%d%%"), text)
-    for _, want in ipairs({ "☾ luna build  orbit 0.3.0 · speed", "✓ resolve", "✓ compile", "✓ link", "● built orbit 0.3.0 in",
+    for _, want in ipairs({ "❯ luna build  orbit 0.3.0 · speed", "✓ resolve", "✓ compile", "✓ link", "● built orbit 0.3.0 in",
       "dist/orbit" }) do
       test.ok(text:find(want, 1, true), want .. " is not on the screen:\n" .. text)
     end
@@ -86,5 +86,30 @@ test("Ctrl-C while the live line is drawn closes it: wiped, on a line of its own
   session:kill()
   fs.remove(session.home, { recursive = true })
   fs.remove(cache, { recursive = true })
+  if not ok then error(err, 0) end
+end)
+
+test("luna test on a terminal: the live line follows the files and is gone at the end", function()
+  local dir = helpers.project({
+    ["Luna.toml"] = '[package]\nname = "orbit"\nversion = "0.3.0"\n',
+    ["src/main.lua"] = 'print("hi")\n',
+    ["tests/a_test.lua"] = 'local test = require("@std.test")\ntest("a", function() test.eq(1, 1) end)\n',
+    ["tests/b_test.lua"] = 'local test = require("@std.test")\ntest("b", function() test.eq(1, 1) end)\n',
+  })
+  local session = pty.start({ args = { "test" }, cwd = dir, cols = 80, rows = 24 })
+  local ok, err = pcall(function()
+    local status = session:finish(240)
+    test.eq(status, 0, session.screen:dump())
+    local raw = session.raw
+    test.ok(raw:find("\r\27[2K  ", 1, true), "no live line")
+    test.ok(raw:find("%d+%%\27%[0m  %d/2  tests/"), "the live line names the file that runs")
+    local text = table.concat(session.screen:all(), "\n")
+    test.ok(not text:find("%d+%%"), "the live line is left on the screen:\n" .. text)
+    for _, want in ipairs({ "❯ luna test  orbit · 2 files", "✓ a", "✓ b", "● 2 test(s) in 2 file(s): 2 passed, 0 failed" }) do
+      test.ok(text:find(want, 1, true), want .. " is not on the screen:\n" .. text)
+    end
+  end)
+  session:kill()
+  fs.remove(session.home, { recursive = true })
   if not ok then error(err, 0) end
 end)

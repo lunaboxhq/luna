@@ -8,6 +8,7 @@ local fs = require("@std.fs")
 local format = require("luna.cmd.fmt.format")
 local config = require("luna.cmd.lib.config")
 local t = require("luna.cmd.lib.i18n")
+local report = require("luna.cmd.lib.report")
 local from_cwd = require("luna.cmd.lib.paths").from_cwd
 local ui = require("luna.cmd.lib.ui")
 
@@ -125,8 +126,13 @@ local function fmt(options)
   local paths = #options.paths > 0 and options.paths or { from_cwd(root) }
   local files, collect_err = format.collect(paths, root, project and project.fmt.exclude)
   if not files then ui.fail("fmt", collect_err, "E0001") end
+  local started = require("@std.time").monotonic()
+  local out = report.open({ name_width = 0 })
+  out:header(options.check and "fmt --check" or "fmt",
+    report.context(project and project.package.name, t.plural("{n} file", "{n} files", #files)))
   local results, err = format.files(files, formatter)
   if not results then ui.fail("fmt", err, "E0002") end
+  for _, file in ipairs(files) do out.name_width = math.max(out.name_width, math.min(#from_cwd(file), 60)) end
   local changed, problems = 0, 0
   for _, file in ipairs(files) do
     local result = results[file]
@@ -142,13 +148,14 @@ local function fmt(options)
       if text ~= result.original then
         if options.check then
           changed = changed + 1
-          io.stdout:write(from_cwd(file), "\n")
+          out:step(report.paint(from_cwd(file), "path", out.depth), t("would change"), "warn")
         else
           local ok, write_err = rewrite(file, result.original, text)
           if ok == "changed" then
             ui.warn(t("{path} changed while luna formatted it: left as it is", { path = from_cwd(file) }), "W0902")
           elseif ok then
             changed = changed + 1
+            out:step(report.paint(from_cwd(file), "path", out.depth), t("formatted"), "ok")
           else
             problems = problems + 1
             ui.error(from_cwd(file) .. ": " .. tostring(write_err), "E0001")
@@ -157,12 +164,17 @@ local function fmt(options)
       end
     end
   end
+  out:line("")
+  local text
   if options.check then
-    io.stdout:write(t("luna fmt: {changed} of {total} file(s) would change", { changed = changed, total = #files }),
-      "\n")
+    text = t("{changed} of {total} file(s) would change", { changed = changed, total = #files })
   else
-    io.stdout:write(t("luna fmt: {changed} of {total} file(s) formatted", { changed = changed, total = #files }), "\n")
+    text = t("{changed} of {total} file(s) formatted", { changed = changed, total = #files })
   end
+  local kind = problems > 0 and "err" or (options.check and changed > 0 and "warn") or "ok"
+  out:line(report.closing(text, out.depth, kind,
+    changed > 0 and options.check and t("run luna fmt") or report.seconds(require("@std.time").monotonic() - started)))
+  out:close()
   io.stdout:flush()
   if problems > 0 or (options.check and changed > 0) then os.exit(1) end
 end

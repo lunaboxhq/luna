@@ -59,23 +59,25 @@ test("a tree fits the terminal's width", function()
   end
 end)
 
+-- The palette of the "luna graph previews" the user chose (luna-graph.md, "Colours"), in truecolor: project modules
+-- #7aa2f7, dependencies #4fc79b, @std #8f8f8f, the native mark #c08cf0, cycles #f09a5e (orange), the tree's lines and
+-- repeats dim (#7d8089), bold white for headings and sizes.
+local TRUE = 16777216
+local SGR = {
+  project = "\27[38;2;122;162;247m",
+  dependency = "\27[38;2;79;199;155m",
+  std = "\27[38;2;143;143;143m",
+  dim = "\27[38;2;125;128;137m",
+  native = "\27[38;2;192;140;240m",
+  cycle = "\27[38;2;240;154;94m",
+  bold = "\27[1;38;2;255;255;255m",
+}
+
 test("colour: dependencies and @std are painted for a depth, nothing for 0", function()
   local graph = model.collapse(graph_of("plain/src/main.lua"))
   test.ok(not text(tree.lines(graph, { depth = 0 })):find("\27", 1, true))
-  test.ok(text(tree.lines(graph, { depth = 16 })):find("\27[2m", 1, true))
+  test.ok(text(tree.lines(graph, { depth = TRUE })):find(SGR.std, 1, true))
 end)
-
--- The palette of the demo the user chose (luna-graph.md, "Colours"), at depth 16: SGR 94 project modules, 32
--- dependencies, 2 dim (@std, the tree's lines, repeats), 35 the native mark, 31 cycles, 1 bold, 33 warnings.
-local SGR = {
-  project = "\27[94m",
-  dependency = "\27[32m",
-  dim = "\27[2m",
-  native = "\27[35m",
-  red = "\27[31m",
-  bold =
-  "\27[1m",
-}
 
 local function plain_of(lines)
   local out = {}
@@ -85,15 +87,15 @@ end
 
 test("colour: one colour per kind, dim lines, and the same text without it", function()
   local graph = model.collapse(graph_of("plain/src/main.lua"))
-  local coloured = tree.lines(graph, { depth = 16, width = 80 })
+  local coloured = tree.lines(graph, { depth = TRUE, width = 80 })
   local out = text(coloured)
   test.ok(out:find(SGR.project .. "greet", 1, true), "project modules")
-  test.ok(out:find(SGR.dim .. "@std.tablex", 1, true), "@std is dim")
+  test.ok(out:find(SGR.std .. "@std.tablex", 1, true), "@std is grey")
   test.ok(out:find(SGR.dim .. "├── ", 1, true), "the tree's lines are dim")
   test.ok(out:find(SGR.native .. "◆", 1, true), "the native mark")
-  test.ok(not out:find(SGR.red, 1, true), "no cycle, no red")
+  test.ok(not out:find(SGR.cycle, 1, true), "no cycle, no orange")
   test.eq(plain_of(coloured), text(tree.lines(graph, { depth = 0, width = 80 })))
-  local grouped = tree.grouped(graph, { depth = 16, width = 80 })
+  local grouped = tree.grouped(graph, { depth = TRUE, width = 80 })
   test.ok(text(grouped):find(SGR.bold .. "project", 1, true))
   test.eq(plain_of(grouped), text(tree.grouped(graph, { depth = 0, width = 80 })))
 end)
@@ -102,23 +104,23 @@ test("colour: dependencies are green", function()
   local graph = model.collapse(graph_of("plain/src/main.lua"))
   graph.nodes.util.kind = "dependency"
   graph.nodes.util.package = "github.com/a/b"
-  local out = text(tree.lines(graph, { depth = 16, width = 80 }))
+  local out = text(tree.lines(graph, { depth = TRUE, width = 80 }))
   test.ok(out:find(SGR.dependency .. "util [github.com/a/b]", 1, true), out)
 end)
 
 test("colour: cycles are red, in the tree and in the list", function()
   local graph = graph_of("cycles/main.lua")
-  local coloured = tree.lines(graph, { depth = 16, width = 80 })
+  local coloured = tree.lines(graph, { depth = TRUE, width = 80 })
   local out = text(coloured)
-  test.ok(out:find(SGR.red .. "a" .. "\27[0m " .. SGR.red .. "↺", 1, true), "the closing edge")
-  test.ok(out:find("\27[1;31m", 1, true), "the heading")
-  test.ok(out:find(SGR.red .. "  a → b → a", 1, true), "the path")
+  test.ok(out:find(SGR.cycle .. "a" .. "\27[0m " .. SGR.cycle .. "↺", 1, true), "the closing edge")
+  test.ok(out:find(SGR.cycle .. "cycles:", 1, true), "the heading")
+  test.ok(out:find(SGR.cycle .. "  a → b → a", 1, true), "the path")
   test.eq(plain_of(coloured), text(tree.lines(graph, { depth = 0, width = 80 })))
 end)
 
 test("colour: sizes are bold and keep their columns", function()
   local graph = sized(model.collapse(graph_of("plain/src/main.lua")))
-  local coloured = tree.lines(graph, { depth = 16, width = 80, sizes = true })
+  local coloured = tree.lines(graph, { depth = TRUE, width = 80, sizes = true })
   test.ok(text(coloured):find(SGR.bold, 1, true))
   test.eq(plain_of(coloured), text(tree.lines(graph, { depth = 0, width = 80, sizes = true })))
 end)

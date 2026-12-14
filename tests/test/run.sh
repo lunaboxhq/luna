@@ -59,7 +59,7 @@ got="$(env -i "$luna" test "$f/pass" "$f/fail.lua" "$f/crash_toplevel.lua" 2>&1)
 summary="$(echo "$got" | sed -n '/^failures:$/,$p')"
 if echo "$summary" | grep -q "^  $f/fail.lua › fails$" && echo "$summary" | grep -q "^      fail.lua:4: expected 2, got 1$" &&
    echo "$summary" | grep -q "^  $f/crash_toplevel.lua$" &&
-   echo "$summary" | grep -q "^7 test(s) in 4 file(s): 5 passed, 2 failed ([0-9.]* s)$"; then
+   echo "$summary" | grep -q "^● 7 test(s) in 4 file(s): 5 passed, 2 failed ([0-9.]* s)$"; then
     pass "summary: every failure again with file, name and message, then totals and time"
 else fail "summary: every failure again with file, name and message, then totals and time" "$got"; fi
 

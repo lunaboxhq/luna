@@ -1,32 +1,34 @@
 -- `luna graph`'s terminal views (internals/specs/luna-graph.md): the tree (the default), with branches,
 -- and the grouped view. Text lines, painted for a colour depth and cut to the terminal's width.
-local color = require("@std.color")
 local tty = require("@std.tty")
 local utf8 = require("@std.utf8")
 local model = require("luna.cmd.graph.model")
 local sizes = require("luna.cmd.graph.sizes")
 local t = require("luna.cmd.lib.i18n")
+local report = require("luna.cmd.lib.report")
 
 local tree = {}
 
--- One colour per kind, as in the demo the user chose (luna-graph.md, "Colours"): the project's modules blue,
--- dependencies green, @std dim, the native mark ◆ purple, cycles red, warnings yellow; the tree's lines, paths and
--- relations dim, headings and sizes bold. Nothing is painted without a colour depth (a pipe, NO_COLOR, TERM=dumb).
-local DIM = { dim = true }
-local RED = { fg = "red" }
+-- One colour per kind, as in the "luna graph previews" the user chose (luna-graph.md, "Colours"): the project's
+-- modules blue (#7aa2f7), dependencies green (#4fc79b), @std grey (#8f8f8f), the native mark ◆ purple (#c08cf0),
+-- cycles orange (#f09a5e), warnings yellow (#e5c07b); the tree's lines, paths and relations dim, headings and sizes
+-- bold white. The palette is luna.cmd.lib.report's `graph`, truecolor brought down to the terminal's depth, and
+-- nothing is painted without a colour depth (a pipe, NO_COLOR, TERM=dumb).
+local DIM = "dim"
+local RED = "cycle"
 local STYLES = {
-  lua = { fg = "bright_blue" },
-  std = DIM,
-  native = DIM,
-  dependency = { fg = "green" },
+  lua = "name",
+  std = "std",
+  native = "std",
+  dependency = "dep",
 }
-local NATIVE = { fg = "magenta" }
-local WARN = { fg = "yellow", bold = true }
-local BOLD = { bold = true }
+local NATIVE = "native"
+local WARN = "warn"
+local BOLD = "num"
 
-local function paint(text, spec, depth)
-  if (depth or 0) == 0 or not spec or next(spec) == nil then return text end
-  return color.paint(text, spec, depth)
+local function paint(text, role, depth)
+  if (depth or 0) == 0 or not role then return text end
+  return report.paint(text, role, depth, "graph")
 end
 
 -- The text cut to `columns` display columns (with an ellipsis), never inside a UTF-8 character.
@@ -166,7 +168,7 @@ local function footer(graph, opts, lines)
   local width = columns_of(opts)
   if #graph.cycles > 0 then
     lines[#lines + 1] = ""
-    lines[#lines + 1] = paint(t("cycles") .. ":", { fg = "red", bold = true }, opts.depth)
+    lines[#lines + 1] = paint(t("cycles") .. ":", RED, opts.depth)
     for _, path in ipairs(graph.cycles) do
       local names = {}
       for i, id in ipairs(path) do names[i] = graph.nodes[id].display or id end
@@ -270,7 +272,7 @@ function tree.grouped(graph, opts)
   local function block(title, list, relation, next_of)
     if #list == 0 then return end
     if #lines > 0 then lines[#lines + 1] = "" end
-    lines[#lines + 1] = paint(("%s (%d)"):format(title, #list), { bold = true }, opts.depth)
+    lines[#lines + 1] = paint(("%s (%d)"):format(title, #list), "title", opts.depth)
     for _, id in ipairs(list) do
       local node = graph.nodes[id]
       local tail = tags(node) .. (node.cut and " …" or "")

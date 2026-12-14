@@ -18,7 +18,7 @@ luna fmt
 ```
 
 ```text
-luna fmt: 1 of 6 file(s) formatted
+● 1 of 6 file(s) formatted
 ```
 
 Un fișier cu spații în plus și fără sfârșituri de linie, cum este acesta:
@@ -47,7 +47,7 @@ luna fmt --check
 
 ```text
 src/messy.lua
-luna fmt: 1 of 6 file(s) would change
+● 1 of 6 file(s) would change
 ```
 
 ## Formatează text din intrarea standard
@@ -99,8 +99,8 @@ Cu aceste setări, `luna fmt --check` listează fișierul care are spații, iar 
 
 ```text
 src/tabs.lua
-luna fmt: 1 of 1 file(s) would change
-luna fmt: 1 of 1 file(s) formatted
+● 1 of 1 file(s) would change
+● 1 of 1 file(s) formatted
 ```
 
 Fișierul are acum tab-uri:
@@ -140,7 +140,7 @@ Schimbă stilul în `[fmt]`, nu în acest fișier. Următorul `luna fmt` scrie f
 ```text
 error[E0901]: src/broken.lua: does not parse: left as it is
    = note: `luna --explain E0901`
-luna fmt: 0 of 1 file(s) formatted
+● 0 of 1 file(s) formatted
 ```
 
 Repară mai întâi eroarea de sintaxă. Vezi [Rezolvarea problemelor](../help/troubleshooting.md).

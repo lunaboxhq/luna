@@ -5,6 +5,7 @@ local fs = require("@std.fs")
 local templates = require("luna.cmd.init.templates")
 local config = require("luna.cmd.lib.config")
 local t = require("luna.cmd.lib.i18n")
+local report = require("luna.cmd.lib.report")
 
 local function fail(message, code)
   require("luna.cmd.lib.ui").fail("init", message, code)
@@ -139,23 +140,19 @@ local function init(options)
     end
   end
 
-  local lines = { dir == "." and t("created project {name} in the current directory", { name = ("%q"):format(name) })
-  or t("created project {name} in {path}", { name = ("%q"):format(name), path = dir }) }
+  local out = report.open()
+  out:header("init", name)
   for _, file in ipairs(files) do
-    lines[#lines + 1] = "  " .. file[1]
+    out:step(report.paint(file[1], "path", out.depth), nil, "ok")
   end
   if git then
-    lines[#lines + 1] = "  .git/  " .. t("(an empty git repository)")
+    out:step(report.paint(".git", "path", out.depth), t("an empty git repository"), "ok")
   end
-  lines[#lines + 1] = ""
-  lines[#lines + 1] = t("next steps:")
-  if dir ~= "." then
-    lines[#lines + 1] = "  cd " .. dir
-  end
-  lines[#lines + 1] = "  luna run"
-  lines[#lines + 1] = "  luna test"
-  lines[#lines + 1] = "  luna build"
-  io.stdout:write(table.concat(lines, "\n"), "\n")
+  local rows = {}
+  rows[#rows + 1] = { text = (dir ~= "." and ("cd " .. dir .. " && ") or "") .. "luna run", detail = t("run it") }
+  rows[#rows + 1] = { text = "luna test", detail = t("test it") }
+  rows[#rows + 1] = { text = "luna build", detail = t("make a binary") }
+  out:close_with(t("{name} is ready", { name = name }), "ok", nil, rows)
 end
 
 return cli.command("init [dir]", t("Create a project (Luna.toml, src/, tests/)"), {

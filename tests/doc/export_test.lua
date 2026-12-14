@@ -30,7 +30,7 @@ test("--format md -o dir: an index, a file per module and type, items in full, l
   local dir = assert(fs.temp_dir())
   local r = doc("--format", "md", "-o", dir)
   test.eq(r.code, 0, r.stderr)
-  test.ok(r.stdout:find("luna doc: 8 file(s)", 1, true), r.stdout)
+  test.ok(r.stdout:find("8 file(s)", 1, true), r.stdout)
   local greet = assert(fs.read(dir .. "/greet.md"))
   test.ok(greet:find("- [`greet.hello`](greet.md) — Greets someone by name.", 1, true), greet)
   test.ok(greet:find("## `greet.hello`", 1, true), greet)

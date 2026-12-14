@@ -7,6 +7,13 @@
 local cli = require("@std.cli")
 local config = require("luna.cmd.lib.config")
 local t = require("luna.cmd.lib.i18n")
+
+-- The header and the closing line of a command that writes its result and is done (luna.cmd.lib.report).
+local function finish(command, text, kind)
+  local out = require("luna.cmd.lib.report").open()
+  out:header(command)
+  out:close_with(text, kind or "ok")
+end
 local ui = require("luna.cmd.lib.ui")
 
 -- The project's model (nil when the directory has no Lua to document).
@@ -55,9 +62,7 @@ local function write_format(m, options, project, title)
     local ok, err = fs.write(dir .. "/" .. name, files[name], { parents = true, atomic = true })
     if not ok then ui.fail("doc", err, "E0001") end
   end
-  io.stdout:write(t("luna doc: {count} file(s) in {dir}", {
-    count = #names, dir = shown(dir) }), "\n")
-  io.stdout:flush()
+  finish("doc --format " .. options.format, t("{count} file(s) in {dir}", { count = #names, dir = shown(dir) }))
 end
 
 -- The options of a site. `kind` is what it documents: nil (the project:
@@ -300,8 +305,7 @@ local function run_doctests(project, fix, target)
       end
     end
   end
-  io.stdout:write(t("luna doc: {count} example value(s) rewritten", { count = count }), "\n")
-  io.stdout:flush()
+  finish("doc --fix", t("{count} example value(s) rewritten", { count = count }))
 end
 
 -- --annotate: the ---@param and ---@return lines LuaLS infers for the
@@ -325,9 +329,8 @@ local function annotate(project, paths)
   end
   local count, files = require("luna.cmd.lint.fix").run(fixable)
   if not count then ui.fail("doc", files, "E0001") end
-  io.stdout:write(t("luna doc: {count} annotation(s) written in {files} file(s); {left} left (no type LuaLS infers)",
-    { count = count, files = files, left = left }), "\n")
-  io.stdout:flush()
+  finish("doc --annotate", t("{count} annotation(s) written in {files} file(s); {left} left (no type LuaLS infers)",
+    { count = count, files = files, left = left }))
 end
 
 -- The first module of `m` that does not compile, as an error and its
@@ -398,7 +401,12 @@ local function serve_site(options, root, kind, target)
     end
   end
   local ok, err, code = require("luna.cmd.doc.serve").run({
-    build = build, watch = watch, port = options.port or 4242, out = io.stdout,
+    build = build,
+    watch = watch,
+    port = options.port or 4242,
+    out = io.stdout,
+    verbose = options.verbose,
+    context = root and require("luna.cmd.lib.paths").from_cwd(root) or nil,
   })
   if not ok then ui.fail("doc", err, code == "address_in_use" and "E0713" or "E0001") end
   -- Stopped (INT, TERM): the watcher's task ends with the process.
@@ -591,9 +599,7 @@ local function doc(options)
     local errors = report_lints(m, site_project)
     if target then reindex(m) end
     local pages = write_site(m, out, site_options(m, site_project, title, std, kind))
-    io.stdout:write(t("luna doc: {count} page(s) in {dir}", {
-      count = pages, dir = shown(out) }), "\n")
-    io.stdout:flush()
+    finish("doc", t("{count} page(s) in {dir}", { count = pages, dir = shown(out) }), errors > 0 and "warn" or "ok")
     -- The site is written either way; a denied lint or a module that does
     -- not compile is still a failure (exit code 1).
     local broken, broken_code = uncompiled(m)
@@ -627,6 +633,7 @@ return cli.command("doc [names]...", t("Document the project from its annotated 
     coverage = cli.flag("--coverage", t("how much of the public API has docs and examples, per module")),
     serve = cli.flag("--serve", t("serve the site on localhost, rebuilt and reloaded on every change")),
     port = cli.int("--port", t("with --serve, the first port tried (default 4242)"), { min = 1, max = 65535 }),
+    verbose = cli.flag("-v, --verbose", t("with --serve, print each request")),
   }, function(ctx)
     local f = ctx.flags
     doc({
@@ -640,6 +647,7 @@ return cli.command("doc [names]...", t("Document the project from its annotated 
       coverage = f.coverage,
       serve = f.serve,
       port = f.port,
+      verbose = f.verbose,
     })
   end):arg("names", t("a name (greet.hello, User:greeting, @std.fs.read), @std (its modules), or Lua files"))
   :example("luna doc", t("the project's site, in [doc] output (dist/doc)"))
@@ -653,6 +661,7 @@ return cli.command("doc [names]...", t("Document the project from its annotated 
   :example("luna doc --coverage", t("the share of documented items, per module"))
   :example("luna doc --serve", t("write the docs with the site open in a browser: it reloads on save"))
   :check(function(ctx) return not ctx.flags.port or ctx.flags.serve, t("--port needs --serve") end)
+  :check(function(ctx) return not ctx.flags.verbose or ctx.flags.serve, t("--verbose needs --serve") end)
   :exclusive("check", "fix")
   :exclusive("annotate", "check")
   :exclusive("annotate", "fix")

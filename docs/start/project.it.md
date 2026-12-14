@@ -110,7 +110,7 @@ Un progetto è una directory con un file `Luna.toml`. Luna trova il progetto da 
    ```
 
    ```text
-   ☾ luna build  hello 0.1.0 · speed · linux/amd64
+   ❯ luna build  hello 0.1.0 · speed · linux/amd64
      ✓ resolve     lua: src/main.lua + 1 module
      ✓ compile     3 objects
      ✓ link        266 KB
@@ -137,7 +137,7 @@ Un progetto è una directory con un file `Luna.toml`. Luna trova il progetto da 
    ```
 
    ```text
-   ☾ luna build  hello 0.1.0 · speed · linux/arm64
+   ❯ luna build  hello 0.1.0 · speed · linux/arm64
      ✓ resolve     lua: src/main.lua + 1 module
      ✓ compile     3 objects
      ✓ link        270 KB

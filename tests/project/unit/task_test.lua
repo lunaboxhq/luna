@@ -17,6 +17,16 @@ local function task(args, dir)
   return assert(process.run(cmd, { cwd = dir or FIXTURE, env = { LUNA_LANG = "en" } }))
 end
 
+-- The tasks that ended, in order, from luna's report on stderr (`  ✓ gen  …`, `  ✗ boom  …`).
+local function ran(stderr)
+  local names = {}
+  for line in stderr:gmatch("[^\n]+") do
+    local name = line:match("^  ✓ (%S+)") or line:match("^  ✗ (%S+)")
+    if name then names[#names + 1] = name end
+  end
+  return names
+end
+
 -- A project in a temporary directory: files = { path = text }.
 local function project(files)
   local dir = assert(fs.temp_dir({ prefix = "luna-task-" }))
@@ -59,7 +69,7 @@ test("a script task: LUNA_TASK, env, root-relative chunkname, modules next to th
   local r = task({ "gen" })
   test.eq(r.code, 0)
   test.eq(r.stdout, "gen task=gen greeting=hi source=@scripts/gen.lua arg=\nlib loaded\n")
-  test.eq(r.stderr, "▸ gen\n")
+  test.eq(ran(r.stderr), { "gen" })
 end)
 
 test("arguments after -- go to the one task, as luna run gives them", function()
@@ -73,7 +83,7 @@ test("a luna task runs luna itself; a group runs its depends first, each header 
   test.eq(r.code, 0)
   test.ok(r.stdout:find("^gen task=gen"), r.stdout)
   test.ok(r.stdout:find("luna %d+%.%d+%.%d+[^\n]*\n$"), r.stdout)
-  test.eq(r.stderr, "▸ gen\n▸ version\n▸ check\n")
+  test.eq(ran(r.stderr), { "gen", "version", "check" })
 end)
 
 test("runs from the project's root, whatever the current directory is", function()
@@ -85,7 +95,7 @@ end)
 test("several names: in order, each task once", function()
   local r = task({ "version", "check" })
   test.eq(r.code, 0)
-  test.eq(r.stderr, "▸ version\n▸ gen\n▸ check\n")
+  test.eq(ran(r.stderr), { "version", "gen", "check" })
 end)
 
 test("--dry-run prints the order and runs nothing", function()
@@ -99,8 +109,7 @@ test("the first failure stops the run and gives its code", function()
   local r = task({ "all-boom" })
   test.eq(r.code, 7)
   test.ok(not r.stdout:find("after ran", 1, true), r.stdout)
-  test.ok(r.stderr:find("▸ boom\n", 1, true), r.stderr)
-  test.ok(not r.stderr:find("▸ after", 1, true), r.stderr)
+  test.eq(ran(r.stderr), { "boom" })
   test.ok(r.stderr:find("error[E1007]: task boom failed: exited with code 7", 1, true), r.stderr)
 end)
 
@@ -108,7 +117,7 @@ test("an unknown name: E1001 with the closest, nothing runs", function()
   local r = task({ "gen", "chek" })
   test.eq(r.code, 1)
   test.ok(r.stderr:find("error[E1001]: no task named chek (did you mean check?)", 1, true), r.stderr)
-  test.ok(not r.stderr:find("▸", 1, true), r.stderr)
+  test.ok(not r.stderr:find("❯", 1, true), r.stderr)
 end)
 
 test("a missing script is found when its task is about to run", function()
@@ -198,7 +207,7 @@ test("Ctrl-C reaches the running task and stops the run: luna ends by the signal
   test.ok(result, "luna task did not stop")
   test.eq(result.signal, "INT", output)
   test.ok(not output:find("after ran", 1, true), output)
-  test.ok(not output:find("▸ after", 1, true), output)
+  test.eq(#ran(output), 0, output)
   test.ok(not output:find("E1007", 1, true), output)
   test.ok(gone(pid), "the running task is still alive")
 end)
@@ -270,7 +279,7 @@ test("a task of another project with the same name is not a circle", function()
   fs.remove(dir, { recursive = true })
   fs.remove(other, { recursive = true })
   test.eq(r.code, 0, r.stderr)
-  test.ok(r.stderr:find("▸ cross", 1, true), r.stderr)
+  test.eq(ran(r.stderr), { "cross" })
   test.ok(not r.stdout:find("E1002", 1, true), r.stdout)
   test.ok(r.stdout:find("other ran", 1, true), r.stdout)
 end)
@@ -291,13 +300,13 @@ test("arguments after -- for a group are a usage error", function()
   local r = task({ "check", "--", "x" })
   test.eq(r.code, 2)
   test.ok(r.stderr:find("arguments after -- need a task that runs something, not a group", 1, true), r.stderr)
-  test.ok(not r.stderr:find("▸", 1, true), r.stderr)
+  test.ok(not r.stderr:find("❯", 1, true), r.stderr)
 end)
 
 test("a name given twice is one task, and takes the arguments after --", function()
   local r = task({ "gen", "gen", "--", "x" })
   test.eq(r.code, 0, r.stderr)
-  test.eq(r.stderr, "▸ gen\n")
+  test.eq(ran(r.stderr), { "gen" })
   test.ok(r.stdout:find("arg=x\n", 1, true), r.stdout)
 end)
 

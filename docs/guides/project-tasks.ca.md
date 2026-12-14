@@ -41,10 +41,10 @@ luna task gen
 ```
 
 ```text
-▸ gen
+  ✓ gen  luna run scripts/gen.lua · 0.1 s
 ```
 
-Luna imprimeix la capçalera `▸ gen` a stderr abans de cada tasca. La tasca fa servir l'entrada i la sortida del terminal. Un nom fa servir lletres minúscules i dígits, amb `_`, `:` i `-` després del primer caràcter, i com a màxim 64 caràcters: `db:seed` i `gen-docs` són noms vàlids. Un `desc` és una sola línia de text, sense caràcters de control.
+Luna imprimeix la capçalera `❯ luna task gen` a stderr abans de cada tasca. La tasca fa servir l'entrada i la sortida del terminal. Un nom fa servir lletres minúscules i dígits, amb `_`, `:` i `-` després del primer caràcter, i com a màxim 64 caràcters: `db:seed` i `gen-docs` són noms vàlids. Un `desc` és una sola línia de text, sense caràcters de control.
 
 ## Executa abans altres tasques
 
@@ -120,7 +120,7 @@ echo "exit code: $?"
 ```
 
 ```text
-▸ gen
+  ✓ gen  luna run scripts/gen.lua · 0.1 s
 error[E1007]: task gen failed: exited with code 3
    = note: `luna --explain E1007`
 exit code: 3

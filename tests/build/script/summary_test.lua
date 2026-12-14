@@ -24,7 +24,7 @@ test("an install-only build says so in the new style", function()
   local lines = {}
   for line in r.stdout:gmatch("[^\n]+") do lines[#lines + 1] = line end
   test.eq(#lines, 3, r.stdout)
-  test.ok(lines[1]:find("^☾ luna build  orbit 0%.3%.0 · speed · linux/"), lines[1])
+  test.ok(lines[1]:find("^❯ luna build  orbit 0%.3%.0 · speed · linux/"), lines[1])
   test.eq(lines[2], "  ✓ build.lua   1 file")
   test.ok(lines[3]:find("^● installed 1 file in .*dist %(linux/%w+, speed%)$"), lines[3])
   test.ok(not r.stdout:find("\27", 1, true))
@@ -102,7 +102,7 @@ test("a build of a program has the steps, the closing line and the script's summ
   local out = r.stdout
   local at = 1
   for _, pattern in ipairs({
-    "☾ luna build  orbit 0%.3%.0 · speed · linux/%w+\n",
+    "❯ luna build  orbit 0%.3%.0 · speed · linux/%w+\n",
     "  ✓ build%.lua\n",
     "  ✓ resolve     lua: src/main%.lua %+ 0 modules",
     "  ✓ compile     %d+ objects?\n",

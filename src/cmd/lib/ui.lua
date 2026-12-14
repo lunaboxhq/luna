@@ -9,7 +9,7 @@ local tty = require("@std.tty")
 
 local ui = {}
 
-local ERROR = color.style({ fg = "red", bold = true })
+local ERROR = color.style({ fg = "#f07a7a", bold = true })
 
 -- The span on the source line: what a syntax error is near, or the
 -- message's last word (the module), when the line has it once; else the
@@ -31,7 +31,7 @@ end
 
 -- A build's live line is wiped before anything else is printed (luna.cmd.build.progress).
 local function interrupt()
-  local progress = package.loaded["luna.cmd.build.progress"]
+  local progress = package.loaded["luna.cmd.lib.report"]
   if progress then progress.interrupt() end
 end
 

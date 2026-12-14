@@ -189,7 +189,7 @@ luna build
 ```
 
 ```text
-☾ luna build  todo 0.1.0 · speed · linux/amd64
+❯ luna build  todo 0.1.0 · speed · linux/amd64
   ✓ resolve     lua: src/main.lua + 1 module · @std: cli, cli.internal.locales, color, env, fmt, fs, i18n, i18n.internal.plural, int64, json, path, signal, text, time, toml, tty, utf8
   ✓ compile     3 objects
   ✓ link        925 KB

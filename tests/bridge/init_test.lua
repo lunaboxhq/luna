@@ -30,7 +30,7 @@ test.describe("luna bridge init", function()
     local again = luna(dir, { "bridge", "init" })
     test.eq(again.code, 0, again.stderr)
     test.eq(fs.read(dir .. "/luna/init.lua"), "mine")
-    test.ok(again.stdout:find("kept luna/init.lua as is", 1, true), again.stdout)
+    test.ok(again.stdout:find("kept as is", 1, true), again.stdout)
     fs.remove(dir, { recursive = true })
   end)
 

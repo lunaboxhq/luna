@@ -240,8 +240,16 @@ local function run(ctx)
       output(package_json(project, view, direct), flags.output, protected)
     elseif flags.format == "dot" then
       output(package_dot(project, view, direct), flags.output, protected)
-    else
+    elseif flags.output then
       output(table.concat(lines, "\n") .. "\n", flags.output, protected)
+    else
+      local report = require("luna.cmd.lib.report")
+      local depth = tty.colors(io.stdout)
+      io.stdout:write(report.header("graph --deps", project.package.name, depth), "\n")
+      io.stdout:write(table.concat(lines, "\n"), "\n\n")
+      local count = 0
+      for _ in pairs(lock.packages or {}) do count = count + 1 end
+      io.stdout:write(report.closing(t.plural("{n} package", "{n} packages", count), depth), "\n")
     end
     return 0
   end
@@ -266,7 +274,32 @@ local function run(ctx)
   local format = flags.format
   local depth = (flags.output == nil) and tty.colors(io.stdout) or 0
   local view = { depth = depth, width = width_of(), sizes = flags.sizes }
-  if format == "tree" then
+  if (format == "tree" or format == "grouped") and not flags.output then
+    -- The terminal views carry luna's header and closing line (internals/specs/output-design.md), painted with
+    -- the graph's own palette.
+    local report = require("luna.cmd.lib.report")
+    local counts = { project = 0, std = 0, dependency = 0 }
+    for _, id in ipairs(graph.order) do
+      local node = graph.nodes[id]
+      local key = node.kind == "dependency" and "dependency" or
+        ((node.kind == "std" or id:sub(1, 5) == "@std.") and "std" or "project")
+      counts[key] = counts[key] + 1
+    end
+    local lines = format == "tree" and tree.lines(graph, view) or tree.grouped(graph, view)
+    local shown = project and project.package.name or entry
+    local paint = function(text, role) return report.paint(text, role, depth, "graph") end
+    local parts = { shown, t.plural("{n} module", "{n} modules", counts.project) }
+    if counts.std > 0 then parts[#parts + 1] = t("{n} of @std", { n = counts.std }) end
+    if counts.dependency > 0 then parts[#parts + 1] = t.plural("{n} dependency", "{n} dependencies", counts.dependency) end
+    io.stdout:write(report.header(flags.sizes and "graph --sizes" or "graph", table.concat(parts, " · "), depth), "\n")
+    io.stdout:write(table.concat(lines, "\n"), "\n\n")
+    local total = t.plural("{n} module", "{n} modules", counts.project + counts.std + counts.dependency)
+    local cycles = #graph.cycles
+    io.stdout:write(paint(report.glyphs().close, cycles > 0 and "warn" or "ok") .. " " .. paint(total, "summary")
+      .. (cycles > 0 and (", " .. paint(t.plural("{n} cycle", "{n} cycles", cycles), "cycle")) or "") .. "  "
+      .. paint(t("luna graph --format svg -o graph.svg"), "dim"), "\n")
+    return 0
+  elseif format == "tree" then
     text = table.concat(tree.lines(graph, view), "\n") .. "\n"
   elseif format == "grouped" then
     text = table.concat(tree.grouped(graph, view), "\n") .. "\n"

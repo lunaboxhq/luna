@@ -11,6 +11,13 @@ local client = require("@std.http.client")
 local process = require("@std.process")
 local test = require("@std.test")
 
+-- The line that says where the server listens (a header and perhaps a warning come before it).
+local function served_line(child, timeout)
+  for line in child:lines(timeout) do
+    if line:find("localhost:%d+/") then return line end
+  end
+end
+
 local function needs_net(name, fn)
   test(name, fn)
 end
@@ -45,6 +52,16 @@ local function tour(prefix)
   }))
 end
 
+local function tour_verbose(prefix)
+  return assert(process.spawn({ prefix .. "/bin/luna", "--tour", "-v" }, {
+    clear_env = true,
+    env = { LUNA_CACHE_DIR = os.getenv("LUNA_CACHE_DIR") },
+    stdout = "pipe",
+    stderr = "capture",
+    group = true,
+  }))
+end
+
 local function stop(child)
   child:kill("TERM")
   local result = child:wait(20)
@@ -65,7 +82,7 @@ needs_net("--tour serves index.html, the pages and their types; 404 for the rest
   with_prefix(SITE, function(prefix)
     local child = tour(prefix)
     local ok, err = pcall(function()
-      local line = child:lines(60)()
+      local line = served_line(child, 60)
       local port = assert(tonumber(line and line:match("localhost:(%d+)/")), tostring(line))
       test.ok(port >= 4242 and port <= 4262, "port 4242 and up to 20 more: " .. port)
       local base = "http://127.0.0.1:" .. port
@@ -102,7 +119,7 @@ needs_net("--tour takes the next port when 4242 is busy", function()
     local busy = net.tcp.listen("127.0.0.1", 4242)
     local child = tour(prefix)
     local ok, err = pcall(function()
-      local line = child:lines(60)()
+      local line = served_line(child, 60)
       local port = assert(tonumber(line and line:match("localhost:(%d+)/")), tostring(line))
       test.ok(port ~= 4242 or not busy, "not the busy port: " .. port)
       test.eq(assert(client.fetch("http://127.0.0.1:" .. port .. "/", { timeout = 30 })).status, 200)
@@ -142,7 +159,7 @@ needs_net("--tour serves a site stored as .br/.gz: as it is when the client take
   with_prefix(STORED, function(prefix)
     local child = tour(prefix)
     local ok, err = pcall(function()
-      local line = child:lines(60)()
+      local line = served_line(child, 60)
       local port = assert(tonumber(line and line:match("localhost:(%d+)/")), tostring(line))
       local base = "http://127.0.0.1:" .. port
       local function get(path, accept)
@@ -205,4 +222,29 @@ test("serve.accepts reads Accept-Encoding", function()
   test.ok(not serve.accepts("gzip", "br"))
   test.ok(not serve.accepts(nil, "gzip"))
   test.ok(not serve.accepts("identity", "gzip"))
+end)
+
+needs_net("--tour says its header and where it serves; the requests only with -v", function()
+  with_prefix(SITE, function(prefix)
+    local quiet = tour(prefix)
+    local verbose = tour_verbose(prefix)
+    local ok, err = pcall(function()
+      for _, child in ipairs({ quiet, verbose }) do
+        local lines = child:lines(60)
+        test.ok(lines():find("^❯ luna %-%-tour  "), "the header comes first")
+      end
+      local function port_of(child)
+        local line = served_line(child, 60)
+        return assert(tonumber(line and line:match("localhost:(%d+)/")), tostring(line))
+      end
+      -- (the two servers are on different ports: the second found the first one's taken)
+      local verbose_port = port_of(verbose)
+      assert(client.fetch("http://127.0.0.1:" .. verbose_port .. "/std.fs.html", { timeout = 30 }))
+      local request = verbose:lines(60)()
+      test.ok(request and request:find("%d+:%d+:%d+  200  /std%.fs%.html   %d+ ms"), tostring(request))
+    end)
+    stop(quiet)
+    stop(verbose)
+    if not ok then error(err, 0) end
+  end)
 end)

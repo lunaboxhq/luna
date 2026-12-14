@@ -41,10 +41,10 @@ luna task gen
 ```
 
 ```text
-▸ gen
+  ✓ gen  luna run scripts/gen.lua · 0.1 s
 ```
 
-Luna prints the header `▸ gen` on stderr before each task. The task uses the terminal's input and output. A name uses lowercase letters and digits, with `_`, `:` and `-` after the first character, and at most 64 characters: `db:seed` and `gen-docs` are names. A `desc` is one line of text, without control characters.
+Luna prints the header `❯ luna task gen` on stderr, a line before each task and a `✓` line after it. The task uses the terminal's input and output. A name uses lowercase letters and digits, with `_`, `:` and `-` after the first character, and at most 64 characters: `db:seed` and `gen-docs` are names. A `desc` is one line of text, without control characters.
 
 ## Run other tasks first
 
@@ -120,7 +120,7 @@ echo "exit code: $?"
 ```
 
 ```text
-▸ gen
+  ✓ gen  luna run scripts/gen.lua · 0.1 s
 error[E1007]: task gen failed: exited with code 3
    = note: `luna --explain E1007`
 exit code: 3

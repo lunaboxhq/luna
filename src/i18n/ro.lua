@@ -9,7 +9,6 @@ return {
   ["run Lua code from the command line (`luna -` reads it from stdin): luna -e 'print(1 + 1)' [args]"] =
   "rulează cod Lua din linia de comandă (`luna -` îl citește din stdin): luna -e 'print(1 + 1)' [args]",
   [" (did you mean {name}?)"] = " (poate {name}?)",
-  ["(an empty git repository)"] = "(un depozit git gol)",
   [", {n} skipped"] = ", {n} omise",
   [", {n} todo"] = ", {n} rest",
   ["--check and --fix need a project (a Luna.toml here or above)"] =
@@ -148,8 +147,6 @@ return {
   "compilarea {what} a eșuat: {file} (vezi eroarea de mai sus)",
   ["copy as Markdown"] = "copiază ca Markdown",
   ["copy the link"] = "copiază linkul",
-  ["created project {name} in the current directory"] = "proiectul {name} creat în directorul curent",
-  ["created project {name} in {path}"] = "proiectul {name} creat în {path}",
   ["dependency cycle: {path}"] = "ciclu de dependențe: {path}",
   ["do not ask the linter about the failures"] = "nu întreba linterul despre eșecuri",
   ["do not create a git repository"] = "nu crea un depozit git",
@@ -204,19 +201,7 @@ return {
   ["luna doc serves localhost only"] = "luna doc servește doar localhost",
   ["luna doc takes Lua files, or one name; not both, nor several names"] =
   "luna doc primește fișiere Lua sau un nume; nu ambele, nici mai multe nume",
-  ["luna doc: serving the site at http://localhost:{port}/ (Ctrl-C stops it)"] =
-  "luna doc: site servit la http://localhost:{port}/ (Ctrl-C îl oprește)",
-  ["luna doc: {count} annotation(s) written in {files} file(s); {left} left (no type LuaLS infers)"] =
-  "luna doc: {count} adnotare(ări) scrisă(e) în {files} fișier(e); rămân {left} (fără tip dedus de LuaLS)",
-  ["luna doc: {count} example value(s) rewritten"] = "luna doc: {count} valoare(i) de exemplu rescrise",
-  ["luna doc: {count} file(s) in {dir}"] = "luna doc: {count} fișier(e) în {dir}",
-  ["luna doc: {count} page(s) in {dir}"] = "luna doc: {count} pagină(i) în {dir}",
   ["luna fmt would change this file from this line on"] = "luna fmt ar schimba acest fișier de la această linie",
-  ["luna fmt: {changed} of {total} file(s) formatted"] = "luna fmt: {changed} din {total} fișiere formatate",
-  ["luna fmt: {changed} of {total} file(s) would change"] = "luna fmt: {changed} din {total} fișiere s-ar schimba",
-  ["luna lint: fixed {count} problem(s) in {files} file(s)"] = "luna lint: {count} corecturi în {files} fișiere",
-  ["luna lint: {errors} error(s), {warnings} warning(s) in {files} file(s)"] =
-  "luna lint: {errors} erori, {warnings} avertismente în {files} fișiere",
   ["luna lsp: LuaLS stopped; restart the language server"] = "luna lsp: LuaLS s-a oprit; repornește serverul de limbaj",
   ["luna lsp: Luna.toml: {message} ({code})"] = "luna lsp: Luna.toml: {message} ({code})",
   ["luna's documentation is not installed in {dir}; run `luna task tour` to build it"] =
@@ -224,8 +209,6 @@ return {
   ["luna's language: en, es, pt, fr, it, ro, ca (default: LANG)"] =
   "limba lui luna: en, es, pt, fr, it, ro, ca (implicit: LANG)",
   ["luna: apply the fix of {name} ({code})"] = "luna: aplică fixul pentru {name} ({code})",
-  ["luna: the tour of luna's documentation is at http://localhost:{port}/ (Ctrl-C stops it)"] =
-  "luna: turul documentației luna este la http://localhost:{port}/ (Ctrl-C îl oprește)",
   ["make a lint, a code or a group an error (-D warnings: every warning)"] =
   "face eroare un lint, cod sau grup (-D warnings: toate avert.)",
   ["md (one file per module and type) or json (the model)"] = "md (un fișier pe modul și tip) sau json (modelul)",
@@ -250,7 +233,6 @@ return {
   "trebuie să respecte [a-z0-9][a-z0-9_:-]* (cel mult 64 de caractere)",
   ["must match [a-z][a-z0-9_-]* (at most 64 characters)"] = "trebuie să urmeze [a-z][a-z0-9_-]* (maxim 64 de caractere)",
   ["native module not installed: @std.{name} (missing {path})"] = "modul nativ neinstalat: @std.{name} (lipsește {path})",
-  ["next steps:"] = "apoi:",
   ["no Luna.toml here or above: without paths, luna fmt works on a project\nname what to format (luna fmt src/ file.lua) or use - for stdin"] =
   "niciun Luna.toml aici sau mai sus: fără căi, luna fmt lucrează pe un proiect\nspune ce să formateze (luna fmt src/ fisier.lua) sau folosește - pentru stdin",
   ["no Luna.toml here or above: without paths, luna lint works on a project\nname what to check (luna lint src/ file.lua)"] =
@@ -304,7 +286,6 @@ return {
   ["required table"] = "tabel obligatoriu",
   ["restart it when a file it loaded (or Luna.toml) changes"] =
   "repornește când se schimbă un fișier încărcat sau Luna.toml",
-  ["restarting: {what}"] = "repornire: {what}",
   ["rewrite nothing: list the files that would change, exit 1 if any"] =
   "nu rescrie nimic: listează ce s-ar schimba, iese cu 1 dacă e cazul",
   ["rewrite the snapshots (test.snapshot) that differ"] = "rescrie snapshot-urile (test.snapshot) diferite",
@@ -633,7 +614,6 @@ return {
   "nu folosește rețeaua (eroare dacă trebuie descărcat ceva)",
   ["no Luna.toml in this directory or above: run `luna add` inside a project (luna init creates one)"] =
   "niciun Luna.toml aici sau deasupra: rulați `luna add` într-un proiect (luna init creează unul)",
-  ["note:"] = "notă:",
   ["nothing to change"] = "nimic de schimbat",
   ["the latest tag of a git repository"] = "ultimul tag al unui depozit git",
   ["{name} has no semver tags: pinned to the default branch at {commit}"] =
@@ -647,7 +627,6 @@ return {
   ["{package} already gives the module {module}"] = "{package} oferă deja modulul {module}",
   ["{spec} is neither a version tag nor a commit"] = "{spec} nu este nici tag de versiune, nici commit",
   ["not empty or 0: no network, only the cache"] = "nevid și nu 0: fără rețea, doar cache",
-  ["Luna.lock is not in luna's form"] = "Luna.lock nu are forma lui luna",
   ["Luna.lock lacks a dependency of Luna.toml: run luna tidy"] =
   "lui Luna.lock îi lipsește o dependență din Luna.toml: rulați luna tidy",
   ["Make Luna.toml and Luna.lock true to the code"] = "Aliniază Luna.toml și Luna.lock la cod",
@@ -791,14 +770,8 @@ return {
   "un host servește deja acest proiect",
   ["Add luna-side libraries to the bridge's project (luna add)"] =
   "Adaugă biblioteci de partea luna la proiectul punții (luna add)",
-  ["added [bridge] to {path}"] =
-  "[bridge] adăugat în {path}",
   ["Build a luna binary that holds only what the bridge uses"] =
   "Compilează un binar luna doar cu ce folosește puntea",
-  ["built {path} ({count} @std modules)"] =
-  "compilat {path} ({count} module @std)",
-  ["kept {path} as is"] =
-  "{path} intact",
   ["no Luna.toml in this directory or above: run `luna bridge init` first"] =
   "nu există Luna.toml aici sau mai sus: rulează întâi `luna bridge init`",
   ["reload the luna-side modules when they change, and log every call"] =
@@ -823,8 +796,6 @@ return {
   "ținta, repetabilă (linux/amd64, linux/arm64, linux/rv64)",
   ["Write the SDK into an engine's project"] =
   "Scrie SDK-ul în proiectul unui motor",
-  ["wrote {path}"] =
-  "scris {path}",
   ["tree (default), grouped, dot, json, svg or treemap (what each module adds)"] =
   "tree (implicit), grouped, dot, json, svg sau treemap (ce aduce fiecare modul)",
   ["for svg: down (default), right or radial"] = "pentru svg: down (implicit), right sau radial",
@@ -909,4 +880,57 @@ return {
   ["Luna.toml has [dependencies] but there is no Luna.lock: run luna tidy to resolve and pin them"] =
   "Luna.toml are [dependencies] dar nu există Luna.lock: rulează luna tidy pentru a le rezolva și fixa",
   ["a module name may only hold letters, digits, _, . and -"] = "un nume de modul admite doar litere, cifre, _, . și -",
+  ["--verbose needs --serve"] = "--verbose cere --serve",
+  ["Ctrl-C stops it"] = "Ctrl-C o oprește",
+  ["Luna.toml and Luna.lock are as they were"] = "Luna.toml și Luna.lock au rămas cum erau",
+  ["[bridge] added"] = "[bridge] adăugat",
+  ["add a bridge package"] = "adaugă un pachet bridge",
+  ["added"] = "adăugat",
+  ["an empty git repository"] = "un depozit git gol",
+  ["fixed {count} problem(s) in {files} file(s)"] = "{count} probleme reparate în {files} fișiere",
+  ["formatted"] = "formatat",
+  ["guides and @std's reference"] = "ghiduri și referința lui @std",
+  ["kept as is"] = "păstrat",
+  ["lacks a dependency of Luna.toml"] = "lipsește o dependență din Luna.toml",
+  ["luna graph --format svg -o graph.svg"] = "luna graph --format svg -o graph.svg",
+  ["luna's documentation"] = "documentația lui luna",
+  ["make a binary"] = "creează un binar",
+  ["not in luna's form"] = "nu are forma lui luna",
+  ["nothing changed"] = "nimic modificat",
+  ["port {asked} is taken, using {port}"] = "portul {asked} ocupat, folosim {port}",
+  ["removed"] = "șters",
+  ["rewrite"] = "rescrie",
+  ["run it"] = "rulează",
+  ["run luna fmt"] = "rulați luna fmt",
+  ["run luna tidy"] = "rulează luna tidy",
+  ["serving"] = "servire",
+  ["start the host"] = "pornește gazda",
+  ["test it"] = "testează",
+  ["the bridge is ready"] = "bridge-ul este gata",
+  ["the build failed"] = "build-ul a eșuat",
+  ["updated"] = "modificat",
+  ["with --serve, print each request"] = "cu --serve, afișează fiecare cerere",
+  ["would change"] = "ar schimba",
+  ["written"] = "scris",
+  ["{changed} of {total} file(s) formatted"] = "{changed} din {total} fișiere formatate",
+  ["{changed} of {total} file(s) would change"] = "{changed} din {total} fișiere ar schimba",
+  ["{count} @std modules"] = "{count} module @std",
+  ["{count} annotation(s) written in {files} file(s); {left} left (no type LuaLS infers)"] =
+  "{count} adnotări scrise în {files} fișiere; {left} rămase (fără tip deductibil de LuaLS)",
+  ["{count} example value(s) rewritten"] = "{count} valori de exemplu rescrise",
+  ["{count} file(s) in {dir}"] = "{count} fișiere în {dir}",
+  ["{count} page(s) in {dir}"] = "{count} pagini în {dir}",
+  ["{errors} error(s), {warnings} warning(s) in {files} file(s)"] =
+  "{errors} erori, {warnings} avertismente în {files} fișiere",
+  ["{name} is ready"] = "{name} este gata",
+  ["{n} of @std"] = "{n} din @std",
+  ["{what} · restarted in {seconds}"] = "{what} · repornit în {seconds}",
+  ["added {n} dependency"] = { one = "adăugată {n} dependență", few = "adăugate {n} dependențe", other = "adăugate {n} de dependențe" },
+  ["built {n} bundle"] = { one = "build: {n} pachet", few = "build: {n} pachete", other = "build: {n} pachete" },
+  ["{n} change made"] = { one = "{n} modificare", few = "{n} modificări", other = "{n} de modificări" },
+  ["{n} cycle"] = { one = "{n} ciclu", few = "{n} cicluri", other = "{n} cicluri" },
+  ["{n} dependency"] = { one = "{n} dependență", few = "{n} dependențe", other = "{n} de dependențe" },
+  ["{n} file watched"] = { one = "{n} fișier urmărit", few = "{n} fișiere urmărite", other = "{n} fișiere urmărite" },
+  ["{n} package"] = { one = "{n} pachet", few = "{n} pachete", other = "{n} de pachete" },
+  ["{n} task done"] = { one = "{n} sarcină gata", few = "{n} sarcini gata", other = "{n} sarcini gata" },
 }

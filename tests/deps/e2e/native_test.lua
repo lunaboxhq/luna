@@ -57,7 +57,7 @@ end
 test("add: the package lists its Lua modules; its build.lua's C module is not in the lock", function()
   local r = luna({ "add", "github.com/ana/cmod" })
   test.eq(r.code, 0, r.stderr)
-  test.eq(r.stdout, "+ github.com/ana/cmod v1.0.0 (cmod.helper)\n")
+  test.eq(harness.changes(r.stdout), { "+ github.com/ana/cmod v1.0.0 (cmod.helper)" })
   local lock = fs.read(dir .. "/Luna.lock")
   test.ok(lock:find('modules = ["cmod.helper"]\n', 1, true), lock)
   test.ok(not lock:find("native", 1, true), lock)

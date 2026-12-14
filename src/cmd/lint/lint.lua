@@ -7,6 +7,7 @@ local cli = require("@std.cli")
 local codes = require("luna.cmd.diagnostics.codes")
 local config = require("luna.cmd.lib.config")
 local t = require("luna.cmd.lib.i18n")
+local report = require("luna.cmd.lib.report")
 local from_cwd = require("luna.cmd.lib.paths").from_cwd
 local ui = require("luna.cmd.lib.ui")
 
@@ -84,6 +85,12 @@ local function lint(options)
     language = t.language,
     levels = levels.resolve(project and project.lint.levels, flags),
   }
+  local started = require("@std.time").monotonic()
+  local machine = options.format == "json" or options.format == "short"
+  local out = report.open()
+  if not machine then
+    out:header(options.fix and "lint --fix" or "lint", project and project.package.name or table.concat(paths, " "))
+  end
   local diagnostics, err, code = engine.run(run)
   if not diagnostics then ui.fail("lint", err, code) end
   diagnostics = with_doc_lints(run, diagnostics)
@@ -93,8 +100,7 @@ local function lint(options)
     if not count then ui.fail("lint", files_or_err, "E0001") end
     if count > 0 then
       if options.format ~= "json" then
-        io.stdout:write(t("luna lint: fixed {count} problem(s) in {files} file(s)",
-          { count = count, files = files_or_err }), "\n")
+        out:step(t("fixed {count} problem(s) in {files} file(s)", { count = count, files = files_or_err }), nil, "ok")
       end
       diagnostics, err, code = engine.run(run)
       if not diagnostics then ui.fail("lint", err, code) end
@@ -103,7 +109,7 @@ local function lint(options)
   end
 
   local render = require("luna.cmd.diagnostics.render")
-  local depth = require("@std.tty").colors(io.stdout)
+  local depth = out.depth
   local errors, warnings, files = 0, 0, {}
   for _, d in ipairs(diagnostics) do
     local display = from_cwd(d.file)
@@ -121,9 +127,14 @@ local function lint(options)
   local file_count = 0
   for _ in pairs(files) do file_count = file_count + 1 end
   if options.format ~= "json" then
-    io.stdout:write(t("luna lint: {errors} error(s), {warnings} warning(s) in {files} file(s)",
-      { errors = errors, warnings = warnings, files = file_count }), "\n")
+    local text = t("{errors} error(s), {warnings} warning(s) in {files} file(s)",
+      { errors = errors, warnings = warnings, files = file_count })
+    local kind = errors > 0 and "err" or (warnings > 0 and "warn" or "ok")
+    if not machine then out:line("") end
+    out:line(report.closing(text, depth, kind,
+      options.format ~= "short" and report.seconds(require("@std.time").monotonic() - started) or nil))
   end
+  out:close()
   io.stdout:flush()
   if errors > 0 then os.exit(1) end
 end

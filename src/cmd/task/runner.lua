@@ -2,18 +2,14 @@
 -- as `luna run <file> args`, a `luna` task as `luna args`, from the project's
 -- root, in a process group of its own so Ctrl-C reaches what the task
 -- started. Never a shell, never a host program.
-local color = require("@std.color")
 local env = require("@std.env")
 local fs = require("@std.fs")
 local process = require("@std.process")
-local tty = require("@std.tty")
 local t = require("luna.cmd.lib.i18n")
 local ui = require("luna.cmd.lib.ui")
 local internal = require("luna.internal")
 
 local runner = {}
-
-local HEADER = color.style({ bold = true })
 
 ---The exit status of a finished child: its code, or 128 + n for a signal.
 ---@param result {code: integer?, signal_number: integer?}
@@ -102,8 +98,16 @@ function runner.argv(task, args)
   return argv
 end
 
----Runs the task `name` of `project` and waits: the header on stderr, then
----the child with the terminal's streams. Ends luna with an error when the
+---What a task runs, as text: `luna run scripts/gen.lua`, `luna fmt --check`, or its depends for a group.
+---@param task table
+---@param args string[]
+---@return string
+function runner.what(task, args)
+  if not task.script and not task.luna then return table.concat(task.depends or {}, " → ") end
+  return "luna " .. table.concat(runner.argv(task, args), " ")
+end
+
+---Runs the task `name` of `project` and waits: the child with the terminal's streams. Ends luna with an error when the
 ---script is missing or the child cannot start.
 ---@param project table the loaded Luna.toml (with .root and .tasks)
 ---@param name string
@@ -115,8 +119,6 @@ function runner.run(project, name, args)
     ui.fail("task", t("task {name}: the script {path} does not exist", { name = name, path = task.script }), "E1004")
   end
   io.stdout:flush()
-  io.stderr:write(HEADER:render("▸ " .. name, tty.colors(io.stderr)), "\n")
-  io.stderr:flush()
   if not task.script and not task.luna then return 0 end -- a group: its depends already ran
   local cmd = { internal.self_exe() }
   for _, word in ipairs(runner.argv(task, args)) do cmd[#cmd + 1] = word end

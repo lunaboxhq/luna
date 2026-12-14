@@ -72,7 +72,7 @@ test("a finished step keeps its name column and a detail", function()
 end)
 
 test("the header and the closing line", function()
-  test.eq(progress.header("orbit 0.3.0 · speed", 0), "☾ luna build  orbit 0.3.0 · speed")
+  test.eq(progress.header("orbit 0.3.0 · speed", 0), "❯ luna build  orbit 0.3.0 · speed")
   test.eq(progress.closing("built orbit 0.3.0 in 2.6 s", 0), "● built orbit 0.3.0 in 2.6 s")
   test.eq(progress.files({ { path = "dist/a", size = "1 KB" }, { path = "dist/long", size = "22 KB" } }, 0),
     { "  dist/a      1 KB", "  dist/long   22 KB" })

@@ -165,7 +165,7 @@ src/cmd/                the command line, and nothing about it elsewhere (intern
                         (build.cc/archive/native/executable), tools (run/fetch/install);
                         test: discover, scan, child; run: watch, native; init: templates)
   run/run.c             runs a script in a Lua state of its own (fast path, luna.cmd.native.run_script)
-  lib/                  what commands share: config (Luna.toml), paths, ui (errors), i18n (luna's translator),
+  lib/                  what commands share: config (Luna.toml), paths, ui (errors), report (the output every command shares: `❯` header, steps, live line, `●` closing, palettes, ASCII fallback; internals/specs/output-design.md), i18n (luna's translator),
                         luals (LuaLS), markdown + highlight (Markdown drawn on a terminal)
   diagnostics/          the registry of codes (codes.lua, codes/<range>.lua), render (rustc's layout,
                         short, json), classify + report (a program's errors), index (internals/errors.md)
@@ -1426,7 +1426,7 @@ build report are done (internals/specs/build-project.md).
   with colors and the build is not `-v`; everything printed meanwhile (errors, warnings, a script's output, the
   link) must wipe it first (`progress.interrupt()`, `report:suspend()`), and a text from build.lua reaches the
   terminal only through `luna.cmd.build.summary.clean`. The tests read a pipe: plain lines
-  (`☾ luna build …`, `  ✓ step  detail`, `● built …`); the terminal is tested on a pty
+  (`❯ luna build …`, `  ✓ step  detail`, `● built …`); the terminal is tested on a pty
   (tests/build/script/output_pty_test.lua).
 - `luna --llms` (`src/cmd/llms/llms.lua`) prints a primer for AI agents:
   English only and outside `t()` on purpose (luna-cli.md, decision 7);

@@ -13,7 +13,7 @@ local function summary_of(entry)
   return entry.summary .. (entry.retired and " (retired: " .. entry.retired .. ")" or "")
 end
 
-local BANDS = { error = "red", warning = "yellow", lint = "magenta" }
+local BANDS = { error = "#f07a7a", warning = "#e8c062", lint = "#c4a6f2" }
 local function heading(entry, depth, width)
   local color = require("@std.color")
   -- Black on the band: a terminal's red, yellow or magenta may be light
@@ -44,7 +44,9 @@ return function(key, out, err)
   end
   local columns = tty.size(out)
   local width = math.min(columns and columns > 0 and columns or 80, 100)
-  out:write(heading(entry, tty.colors(out), width), "\n\n")
+  local depth = tty.colors(out)
+  out:write(require("luna.cmd.lib.report").header("--explain", entry.code, depth), "\n\n")
+  out:write(heading(entry, depth, width), "\n\n")
   out:write(require("luna.cmd.lib.markdown").render(entry.explain, { width = width, depth = tty.colors(out) }))
   return 0
 end
