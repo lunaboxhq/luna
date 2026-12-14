@@ -22,14 +22,14 @@ local function bytes_literal(data)
   return table.concat(out, "\n")
 end
 
----The header's text.
+---Compiles zic and writes every zone as a TZif file into `work/zoneinfo`.
 ---@param luna string the luna that compiles zic (`luna cc`)
 ---@param code string tzcode's directory
 ---@param data string tzdata's directory
 ---@param version string
----@param work string a scratch directory
----@return string header
-function gen.generate(luna, code, data, version, work)
+---@param work string a scratch directory (emptied first)
+---@return string dir `work/zoneinfo`
+function gen.zoneinfo(luna, code, data, version, work)
   fs.remove(work, { recursive = true })
   assert(fs.mkdir(work .. "/gen", { parents = true }))
   -- What tzcode's Makefile would write.
@@ -45,6 +45,18 @@ function gen.generate(luna, code, data, version, work)
   for _, region in ipairs(gen.REGIONS) do args[#args + 1] = data .. "/" .. region end
   local run = assert(process.run(args, { stderr = "stdout" }))
   assert(run.ok, run.stdout)
+  return work .. "/zoneinfo"
+end
+
+---The header's text.
+---@param luna string the luna that compiles zic (`luna cc`)
+---@param code string tzcode's directory
+---@param data string tzdata's directory
+---@param version string
+---@param work string a scratch directory
+---@return string header
+function gen.generate(luna, code, data, version, work)
+  gen.zoneinfo(luna, code, data, version, work)
 
   -- Every zone file, by name; equal contents stored once.
   local names = {}

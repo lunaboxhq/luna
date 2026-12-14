@@ -1,7 +1,7 @@
--- binaries.sh: skip (compiles a C helper with luna cc and reads build/tzdata/)
+-- binaries.sh: skip (compiles a C helper and zic with luna cc and reads the fetched tzdata)
 -- @std.datetime's zones against an independent implementation: musl's
 -- localtime, compiled into a helper with `luna cc` on the spot and given
--- the same TZif files (build/tzdata/zoneinfo/, written by the build).
+-- the same TZif files (compiled by zic from the fetched tzdata, scripts/lib/gen/tzdata.lua).
 -- Every transition (±1 s) and a monthly sample from 1900 to 2100 must give
 -- the same offset, DST flag and abbreviation. Run from the repository root.
 local datetime = require("@std.datetime")
@@ -11,7 +11,6 @@ local process = require("@std.process")
 local test = require("@std.test")
 
 local LUNA = os.getenv("LUNA") or assert(env.executable())
-local ZONEINFO = "build/tzdata/zoneinfo"
 local ZONES = { "America/New_York", "Europe/Madrid", "Australia/Lord_Howe", "Asia/Kathmandu", "America/Sao_Paulo",
   "Africa/Casablanca", "Pacific/Chatham", "America/Santiago", "Europe/Dublin", "Asia/Tehran" }
 
@@ -32,8 +31,14 @@ int main(void) {
 ]]
 
 test("offsets, DST flags and abbreviations agree with musl's localtime", function()
-  assert(fs.is_dir(ZONEINFO), "build/tzdata/zoneinfo missing: run `luna task prepare`, then from the root")
   local dir = assert(fs.temp_dir())
+  -- The zone files: zic over the fetched tzdata (`luna task prepare` fetches it; run from the root).
+  package.path = "./?.lua;" .. package.path
+  local lock = {}
+  for _, dep in ipairs(require("scripts.lib.deps").lock()) do lock[dep.name] = dep end
+  assert(fs.is_dir(lock.tzdata.dest), lock.tzdata.dest .. " missing: run `luna task prepare`")
+  local ZONEINFO = require("scripts.lib.gen.tzdata").zoneinfo(LUNA, lock.tzcode.dest, lock.tzdata.dest,
+    lock.tzdata.version, dir .. "/zic-work")
   assert(fs.write(dir .. "/helper.c", HELPER))
   assert(process.run({ LUNA, "cc", "-O2", "-o", dir .. "/helper", dir .. "/helper.c" }))
   local mismatches = {}
