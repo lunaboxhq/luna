@@ -133,7 +133,12 @@ got="$(in_dir "$app/src" build 2>&1)"
     && pass "build: an invalid Luna.toml names the key" || fail "build: an invalid Luna.toml names the key" "$got"
 cp "$out/Luna.toml.bak" "$app/Luna.toml"
 
-got="$(cd "$app" && env -i "$luna" build 2>&1)"
+# (a copy of luna beside a file named `cache`: its own cache directory cannot be made, as in a read-only installation)
+nocache="$(mktemp -d)"
+cp "$luna" "$nocache/$(basename "$luna")"
+printf 'not a directory' > "$nocache/cache"
+got="$(cd "$app" && env -i "$nocache/$(basename "$luna")" build 2>&1)"
+rm -rf "$nocache"
 if [ $? -ne 0 ] && echo "$got" | grep -q "set LUNA_CACHE_DIR" && ! echo "$got" | grep -q "traceback"; then
     pass "build: no cache location is a clean error"
 else fail "build: no cache location is a clean error" "$got"; fi
