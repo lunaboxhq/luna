@@ -137,6 +137,7 @@ cp "$out/Luna.toml.bak" "$app/Luna.toml"
 nocache="$(mktemp -d)"
 cp "$luna" "$nocache/$(basename "$luna")"
 printf 'not a directory' > "$nocache/cache"
+ln -s "$(cd "$(dirname "$luna")" && pwd)/lib" "$nocache/lib"
 got="$(cd "$app" && env -i "$nocache/$(basename "$luna")" build 2>&1)"
 rm -rf "$nocache"
 if [ $? -ne 0 ] && echo "$got" | grep -q "set LUNA_CACHE_DIR" && ! echo "$got" | grep -q "traceback"; then
