@@ -3,7 +3,7 @@
 
 [package]
 name = "luna"
-version = "0.2.2"
+version = "0.2.3"
 description = "A Lua 5.1 runtime and toolchain in one static binary"
 
 [build]

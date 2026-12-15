@@ -12,11 +12,11 @@ Luna legge le variabili qui sotto. Nessuna è obbligatoria. Ogni riga indica i c
 | Variabile | Usata da | Significato |
 |---|---|---|
 | `LUNA_CACHE_DIR` | `luna build` e i comandi che eseguono LuaLS | La directory della cache. Ha la precedenza. |
-| `XDG_CACHE_HOME` | lo stesso | La base della cache: la cache è `$XDG_CACHE_HOME/luna`. Si usa quando `LUNA_CACHE_DIR` non è impostata. |
-| `HOME` | lo stesso | La base della cache: la cache è `$HOME/.cache/luna`. Si usa quando non sono impostate nessuna delle due precedenti. |
+| `XDG_CACHE_HOME` | lo stesso | La base della cache: la cache è `$XDG_CACHE_HOME/luna`. Si usa quando `LUNA_CACHE_DIR` non è impostata e la directory `cache` di luna non può essere scritta. |
+| `HOME` | lo stesso | La base della cache: la cache è `$HOME/.cache/luna`. Si usa quando nessuna delle precedenti si applica. |
 | `LUNA_OFFLINE` | `luna add`, `tidy`, `run`, `test` e `build` | Non vuota né `0`: non usa mai la rete. Un file fissato che non è nella cache è l'errore `E1207`. |
 
-La cache conserva il runtime Lua compilato e i moduli @std compilati che `luna build` riutilizza. Conserva anche i file di cui LuaLS ha bisogno per `luna lint`, `luna fmt`, `luna doc` e `luna lsp`. Quando nessuna delle tre variabili è impostata, questi comandi si fermano con un messaggio che nomina `LUNA_CACHE_DIR` e `HOME`.
+La cache conserva il runtime Lua compilato e i moduli @std compilati che `luna build` riutilizza. Conserva anche i file di cui LuaLS ha bisogno per `luna lint`, `luna fmt`, `luna doc` e `luna lsp`. Senza `LUNA_CACHE_DIR`, la cache è la directory `cache` della luna che esegui (quella che contiene la sua `lib/luna/`, per esempio `~/.luna/versions/0.2.3/cache`), quando luna può crearla e scrivervi. Un'installazione in sola lettura (`/usr/local`, un gestore di pacchetti) non può, e allora la cache è in `$XDG_CACHE_HOME/luna` o `$HOME/.cache/luna`. Quando nessuna di queste può essere usata, questi comandi si fermano con un messaggio che nomina `LUNA_CACHE_DIR` e `HOME`.
 
 ## Lingua
 

@@ -124,7 +124,7 @@ error[E0406]: nowhere to put the cache: set LUNA_CACHE_DIR (or HOME)
    = note: `luna --explain E0406`
 ```
 
-Cauza: `luna build` își păstrează cache-ul într-un director. Folosește `LUNA_CACHE_DIR`, apoi `XDG_CACHE_HOME`, apoi `HOME`. Niciunul nu este setat într-un mediu gol, cum este `env -i`.
+Cauza: `luna build` își păstrează cache-ul într-un director. Folosește `LUNA_CACHE_DIR`, apoi directorul `cache` al instalării lunii (când luna poate scrie acolo), apoi `XDG_CACHE_HOME`, apoi `HOME`. Niciunul dintre ele nu poate fi folosit când directorul lunii este doar-citire și mediul este gol, cum este `env -i`.
 
 Remedierea: setează `HOME`, sau setează `LUNA_CACHE_DIR` la un director în care poți scrie. Vezi [Variabile de mediu](../reference/environment.md).
 

@@ -117,25 +117,90 @@ function love.update(dt)
 end
 ```
 
-**Deixar o luna chamar o motor.** `luna.expose(nome, fn)` oferece uma função do motor. O código do lado do luna, em `bridge/` ou em `luna.run`, a chama com `@std.bridge`:
+**Deixar o luna chamar o motor.** `luna.expose(nome, fn)` oferece uma função do motor ao código do lado do luna. [Do luna para o motor](#do-luna-para-o-motor) mostra isso de ponta a ponta.
+
+**Sair.** `luna.close()` se despede do host. Faça isso quando o jogo terminar.
+
+## Do luna para o motor
+
+Até aqui o motor chama o luna. A outra direção também funciona: código do lado do luna, em `bridge/` ou em um trecho de `luna.run`, pode chamar funções que o motor **expõe**. É assim que um módulo do lado do luna lê o estado do jogo (a posição do jogador, uma lista de inimigos) ou age sobre ele (mostrar uma mensagem), sem que o motor copie esse estado para o luna antes.
+
+São duas metades, uma de cada lado.
+
+- No motor, `luna.expose(nome, fn)` oferece `fn` com o `nome`. Um nome pode ter pontos (`"game.score"`), e expor um nome de novo substitui a função.
+- No luna, `require("@std.bridge")` dá `bridge.engine`. `bridge.engine.<nome>(…)` chama a função que o motor expôs com esse nome, e cada ponto de um nome é um campo: `bridge.engine.game.score()` chama `"game.score"`. A chamada espera a resposta e devolve o que a função do motor devolveu, com vários valores se for o caso.
+
+Os valores atravessam por cópia, como em todo o bridge ([Valores que atravessam](#valores-que-atravessam)). Um erro lançado pela função do motor lança no luna. Um nome que o motor nunca expôs lança "the engine has no function <name>". Fora de um host de bridge (um script executado por `luna run`) não há motor, e `bridge.engine.x()` lança "not in a bridge".
+
+**O motor responde quando consegue ler o pipe.** Ele faz isso enquanto espera numa chamada (`luna.call`, `job:result()`) e dentro de `luna.update()`, então um laço de frames que chama `luna.update()` a cada frame sempre responde (`job:done()` também a chama). Se o motor deixar de ler, a função do lado do luna espera por ele: mantenha `luna.update()` no laço enquanto uma chamada puder estar rodando.
+
+### Exemplo: um radar
+
+O jogo tem um jogador e inimigos. O módulo `scan`, do lado do luna, acha os inimigos perto do jogador e mostra um aviso; o motor pede uma varredura com `luna.async`, então um frame nunca espera.
+
+O lado do motor (aqui, o `main.lua` de um jogo; `update` roda uma vez por frame):
 
 ```lua no-run
 # ---@diagnostic disable: undefined-global
--- in the engine
-luna.expose("player_pos", function(id) return player.x, player.y end)
+local luna = require("luna")
 
--- in bridge/radar.lua, on the luna side
-local bridge = require("@std.bridge")
+local player = { x = 10, y = 4 }
+local enemies = {
+  { id = 1, x = 12, y = 5 },
+  { id = 2, x = 40, y = 40 },
+  { id = 3, x = 9,  y = 2 },
+}
+local message = ""
 
-local function nearby(id)
-  local x, y = bridge.engine.player_pos(id)
-  return x, y
+-- what luna-side code may call
+luna.expose("player_pos", function() return player.x, player.y end)
+luna.expose("enemies", function() return enemies end)
+luna.expose("warn", function(text) message = text end)
+
+local job
+
+function update(dt)
+  luna.update()                                   -- answers luna's calls, reads finished jobs
+  if not job then job = luna.async("scan.near", 8) end
+  if job:done() then
+    local near = job:result()                     -- a list of { id, distance }
+    for _, e in ipairs(near) do print(e.id, e.distance) end
+    job = nil
+  end
 end
+
+function quit() luna.close() end
 ```
 
-A chamada espera a resposta do motor, e o motor responde enquanto espera numa chamada ou em `luna.update()`. Fora de um host de bridge, `bridge.engine.x()` lança "not in a bridge".
+O lado do luna, `bridge/scan.lua`, no diretório `bridge/` do projeto:
 
-**Sair.** `luna.close()` se despede do host. Faça isso quando o jogo terminar.
+```lua no-run
+# ---@diagnostic disable: undefined-global
+local bridge = require("@std.bridge")
+
+local scan = {}
+
+---The enemies within `range` of the player, the nearest first.
+---@param range number
+---@return {id: integer, distance: number}[]
+function scan.near(range)
+  local px, py = bridge.engine.player_pos()
+  local near = {}
+  for _, enemy in ipairs(bridge.engine.enemies()) do
+    local distance = math.sqrt((enemy.x - px) ^ 2 + (enemy.y - py) ^ 2)
+    if distance <= range then near[#near + 1] = { id = enemy.id, distance = distance } end
+  end
+  table.sort(near, function(a, b) return a.distance < b.distance end)
+  if near[1] then bridge.engine.warn(("enemy %d at %.1f"):format(near[1].id, near[1].distance)) end
+  return near
+end
+
+return scan
+```
+
+A sequência de um frame é: `luna.async("scan.near", 8)` envia a chamada e devolve na hora; o luna roda `scan.near`, que chama `player_pos` e `enemies` e espera; o próximo `luna.update()` do motor lê essas duas chamadas, roda as funções expostas e responde; quando `scan.near` retorna, `job:done()` é verdadeiro e `job:result()` dá a lista. O motor nunca bloqueia: ele só atende o luna enquanto o jogo roda.
+
+`bridge.client()` diz a uma função do lado do luna qual motor a chamou (`id` e `engine`, o Lua do motor), para código que atende vários motores ao mesmo tempo. Um [pacote de bridge](#pacotes-de-bridge) é este mesmo mecanismo tornado reutilizável: o `engine.lua` dele chama `luna.expose` para a API do motor, e o lado do luna envolve `bridge.engine`.
 
 ## Pacotes de bridge
 

@@ -58,15 +58,46 @@ local function common(target)
   return { "-DLUA_USE_POSIX", "-w" }
 end
 
--- $LUNA_CACHE_DIR -> $XDG_CACHE_HOME/luna -> $HOME/.cache/luna.
--- getenv can be injected for the tests (Lua 5.1 cannot change the environment).
-function runtime.cache_dir(getenv)
+-- The cache directory, the one function every part of luna asks (the runtime's and @std's objects, build.lua's
+-- results, LuaLS's logs, the dependencies' mirror, the test and lint caches). The order:
+--   1. $LUNA_CACHE_DIR
+--   2. <prefix>/cache, the install's own (the prefix luna finds by walking up to lib/luna/): when it exists or
+--      can be made and this user can write in it, so a read-only install (/usr/local, a package manager) goes on
+--   3. $XDG_CACHE_HOME/luna, then $HOME/.cache/luna (Windows: %LOCALAPPDATA%\luna\cache).
+-- (src/core/compiler.c's cache_directory is the same order.) For the tests `getenv` and `prefix` can be injected
+-- (Lua 5.1 cannot change the environment): with a `getenv` given, `prefix` is the one given (none: step 2 is skipped).
+local own_cache -- the prefix's cache, once decided: false when it is not usable
+local function prefix_cache(prefix)
+  if prefix == false then return nil end
+  if own_cache ~= nil and prefix == nil then return own_cache or nil end
+  local injected = prefix ~= nil
+  prefix = prefix or internal.prefix()
+  local found = false
+  if prefix and prefix ~= "" then
+    local dir = prefix .. "/cache"
+    if fs.mkdir(dir, { parents = true }) or fs.is_dir(dir) then
+      -- (writable: a file can be made in it)
+      local probe = dir .. "/.write_probe"
+      if fs.write(probe, "") then
+        fs.remove(probe)
+        found = dir
+      end
+    end
+  end
+  if not injected then own_cache = found end
+  return found or nil
+end
+
+function runtime.cache_dir(getenv, prefix)
+  local injected = getenv ~= nil
   getenv = getenv or os.getenv
   -- Absolute: LuaLS, which luna starts in other directories, reads it too.
   local luna = getenv("LUNA_CACHE_DIR")
   if luna and luna ~= "" then
     return fs.absolute(luna) or luna
   end
+  local own = prefix_cache(injected and (prefix or false) or nil)
+  if own then return own end
   local xdg = getenv("XDG_CACHE_HOME")
   if xdg and xdg ~= "" then
     return (fs.absolute(xdg) or xdg) .. "/luna"

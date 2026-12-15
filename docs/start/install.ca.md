@@ -5,7 +5,7 @@ order: 10
 
 # Instal·la luna
 
-Al final tindràs un executable `luna`, i `luna --version` imprimeix la seva versió. La versió publicada actual és **Lucero** (0.2.2), la primera beta. Luna s'executa a Linux (amd64, arm64 i riscv64), macOS (silici d'Apple i Intel) i Windows (amd64, Windows 10 versió 1903 o posterior), i compila programes per a més sistemes, com diu [Targets](#targets).
+Al final tindràs un executable `luna`, i `luna --version` imprimeix la seva versió. La versió publicada actual és **Lucero** (0.2.3), la primera beta. Luna s'executa a Linux (amd64, arm64 i riscv64), macOS (silici d'Apple i Intel) i Windows (amd64, Windows 10 versió 1903 o posterior), i compila programes per a més sistemes, com diu [Targets](#targets).
 
 Hi ha tres maneres: l'instal·lador, un arxiu de versió que descarregues tu mateix, o una compilació des del codi font.
 
@@ -25,14 +25,14 @@ A Windows, a PowerShell:
 irm https://lunabox.org/install.ps1 | iex
 ```
 
-luna va a `$HOME/.luna` (`%USERPROFILE%\.luna` a Windows). Dins d'aquest prefix, `versions/<version>/` conté `luna` i el seu `lib/`, i `bin/luna` és un enllaç cap a ell (a Windows, `current` és una junction a la versió, i `current` és el que va al teu `PATH`). Afegeix al teu `PATH` el directori que t'indica, obre un terminal nou i comprova la versió:
+luna va a `$HOME/.luna` (`%USERPROFILE%\.luna` a Windows). Dins d'aquest prefix, `versions/<version>/` conté `luna` i el seu `lib/`, i `bin/luna` és un enllaç cap a ell (a Windows, `current` és una junction a la versió, i `current` és el que va al teu `PATH`). Luna també guarda la memòria cau allà, a `versions/<version>/cache`, de manera que eliminar una versió n'elimina la memòria cau (`LUNA_CACHE_DIR` la posa en un altre lloc; una instal·lació de només lectura usa `~/.cache/luna`). Afegeix al teu `PATH` el directori que t'indica, obre un terminal nou i comprova la versió:
 
 ```sh
 luna --version
 ```
 
 ```text
-luna 0.2.2 Lucero (<commit>)
+luna 0.2.3 Lucero (<commit>)
 ```
 
 Els dos instal·ladors tenen les mateixes dues opcions. Cadascun també llegeix una variable d'entorn, que l'opció substitueix.
@@ -40,39 +40,41 @@ Els dos instal·ladors tenen les mateixes dues opcions. Cadascun també llegeix 
 | Opció | Variable | Significat |
 |---|---|---|
 | `--prefix DIR` (Windows: `-Prefix DIR`) | `LUNA_HOME` | On va luna. El valor per defecte és `$HOME/.luna`. |
-| `--version V` (Windows: `-Version V`) | `LUNA_VERSION` | La versió a instal·lar, com `0.2.2`. El valor per defecte és la més recent. |
+| `--version V` (Windows: `-Version V`) | `LUNA_VERSION` | La versió a instal·lar, com `0.2.3`. El valor per defecte és la més recent. |
 
 Les opcions arriben a l'script després de `sh -s --`:
 
 ```sh
-curl -fsSL https://lunabox.org/install.sh | sh -s -- --prefix ~/tools/luna --version 0.2.2
+curl -fsSL https://lunabox.org/install.sh | sh -s -- --prefix ~/tools/luna --version 0.2.3
 ```
 
 A Windows, passa les opcions a l'script com a bloc d'script. `-AddToPath` afegeix luna al teu `PATH` d'usuari sense preguntar, i `-NoPath` mai no el toca:
 
 ```powershell
-& ([scriptblock]::Create((irm https://lunabox.org/install.ps1))) -Prefix D:\luna -Version 0.2.2 -NoPath
+& ([scriptblock]::Create((irm https://lunabox.org/install.ps1))) -Prefix D:\luna -Version 0.2.3 -NoPath
 ```
 
 L'instal·lador de Unix necessita `curl` o `wget`, `tar`, `gzip` i `sha256sum` o `shasum`, i els comprova abans de descarregar res. Tria l'arxiu del teu sistema i arquitectura. Torna a executar-lo per actualitzar: instal·la la versió nova, fa que `bin/luna` apunti a ella i elimina l'antiga.
 
 ## Descarrega un arxiu
 
-Cada versió té un arxiu per sistema, i `SHA256SUMS` amb les seves sumes de comprovació. Els arxius de 0.2.2 són:
+Cada versió té dos arxius per sistema, i `SHA256SUMS` amb les seves sumes de comprovació. Els arxius de 0.2.3 són:
 
 | Sistema | Arxiu |
 |---|---|
-| Linux | `luna-0.2.2-linux-amd64.tar.gz`, `luna-0.2.2-linux-arm64.tar.gz`, `luna-0.2.2-linux-rv64.tar.gz` |
-| macOS | `luna-0.2.2-macos-arm64.tar.gz`, `luna-0.2.2-macos-amd64.tar.gz` |
-| Windows | `luna-0.2.2-windows-amd64.zip` |
+| Linux | `luna-0.2.3-linux-amd64.tar.gz`, `luna-0.2.3-linux-arm64.tar.gz`, `luna-0.2.3-linux-rv64.tar.gz` |
+| macOS | `luna-0.2.3-macos-arm64.tar.gz`, `luna-0.2.3-macos-amd64.tar.gz` |
+| Windows | `luna-0.2.3-windows-amd64.zip` |
 
-Són a la [pàgina de versions](https://github.com/wux4an/luna/releases/tag/v0.2.2). Cadascun conté un directori amb `luna` (`luna.exe` a Windows), el seu `lib/` i la `LICENSE`.
+Són a la [pàgina de versions](https://github.com/wux4an/luna/releases/tag/v0.2.3). Cadascun conté un directori amb `luna` (`luna.exe` a Windows), el seu `lib/` (els bundles de target del compilador, `@std`, el servidor de llenguatge i la documentació de luna, que serveix `luna --tour`) i la `LICENSE`.
+
+L'arxiu de dalt és el que cal descarregar. El mateix nom amb `-selfhost` abans de l'extensió (`luna-0.2.3-linux-amd64-selfhost.tar.gz`) conté els mateixos fitxers més `lib/luna/host/`, el backend amb què s'enllaça luna. Res del que executes no llegeix aquest directori, i és més de la meitat de la mida, així que només cal aquest arxiu per a [compilar luna mateix](#compila-des-del-codi-font) des d'una versió sense xarxa. Els instal·ladors agafen el primer arxiu.
 
 1. Descarrega l'arxiu de la teva màquina i el fitxer amb les sumes de comprovació. Canvia el nom de l'arxiu de sota pel teu.
 
    ```sh
-   curl -LO https://github.com/wux4an/luna/releases/download/v0.2.2/luna-0.2.2-linux-amd64.tar.gz
-   curl -LO https://github.com/wux4an/luna/releases/download/v0.2.2/SHA256SUMS
+   curl -LO https://github.com/wux4an/luna/releases/download/v0.2.3/luna-0.2.3-linux-amd64.tar.gz
+   curl -LO https://github.com/wux4an/luna/releases/download/v0.2.3/SHA256SUMS
    ```
 
 2. Comprova l'arxiu amb les sumes de comprovació. L'ordre imprimeix `OK` per a ell. A macOS, fes servir `shasum -a 256` en lloc de `sha256sum`.
@@ -84,8 +86,8 @@ Són a la [pàgina de versions](https://github.com/wux4an/luna/releases/tag/v0.2
 3. Descomprimeix-lo i posa el directori al teu `PATH`.
 
    ```sh
-   tar -xzf luna-0.2.2-linux-amd64.tar.gz
-   export PATH="$PWD/luna-0.2.2-linux-amd64:$PATH"
+   tar -xzf luna-0.2.3-linux-amd64.tar.gz
+   export PATH="$PWD/luna-0.2.3-linux-amd64:$PATH"
    ```
 
 4. Comprova la versió.
@@ -97,11 +99,11 @@ Són a la [pàgina de versions](https://github.com/wux4an/luna/releases/tag/v0.2
 A Windows, a PowerShell, els mateixos passos són aquests. Compara el hash que imprimeix `Get-FileHash` amb la línia de l'arxiu a `SHA256SUMS`:
 
 ```powershell
-Invoke-WebRequest https://github.com/wux4an/luna/releases/download/v0.2.2/luna-0.2.2-windows-amd64.zip -OutFile luna-0.2.2-windows-amd64.zip
-Invoke-WebRequest https://github.com/wux4an/luna/releases/download/v0.2.2/SHA256SUMS -OutFile SHA256SUMS
-Get-FileHash luna-0.2.2-windows-amd64.zip -Algorithm SHA256
-Expand-Archive luna-0.2.2-windows-amd64.zip -DestinationPath .
-$env:Path = "$PWD\luna-0.2.2-windows-amd64;$env:Path"
+Invoke-WebRequest https://github.com/wux4an/luna/releases/download/v0.2.3/luna-0.2.3-windows-amd64.zip -OutFile luna-0.2.3-windows-amd64.zip
+Invoke-WebRequest https://github.com/wux4an/luna/releases/download/v0.2.3/SHA256SUMS -OutFile SHA256SUMS
+Get-FileHash luna-0.2.3-windows-amd64.zip -Algorithm SHA256
+Expand-Archive luna-0.2.3-windows-amd64.zip -DestinationPath .
+$env:Path = "$PWD\luna-0.2.3-windows-amd64;$env:Path"
 luna --version
 ```
 
@@ -109,7 +111,7 @@ Luna troba els seus fitxers en un directori `lib/luna/`, al costat de l'executab
 
 ```sh
 mkdir -p ~/.local/bin
-ln -s "$PWD/luna-0.2.2-linux-amd64/luna" ~/.local/bin/luna
+ln -s "$PWD/luna-0.2.3-linux-amd64/luna" ~/.local/bin/luna
 ```
 
 Luna és un programa estàtic. No necessita res més a la teva màquina i no fa servir cap compilador del teu sistema.
@@ -142,7 +144,7 @@ Necessites un programa: un luna. Qualsevol versió publicada serveix (instal·la
    ```
 
    ```text
-   luna 0.2.2 creciente (<commit>)
+   luna 0.2.3 creciente (<commit>)
    ```
 
 `luna build` escriu l'executable a `./luna`, a l'arrel del repositori. L'executable pesa uns 257 MiB, perquè el compilador hi va dins. Una compilació des d'un commit que no és una versió publicada diu `creciente` (creixent) en lloc del nom de la versió.

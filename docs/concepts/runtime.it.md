@@ -23,7 +23,7 @@ Ciò che cambia è da dove arrivano i moduli e com'è fatto l'errore.
 
 1. Compila lo script in bytecode Lua, dentro luna.
 2. Trova le chiamate `require` nel bytecode, non nel testo. Un commento o una stringa non possono aggiungere un modulo. Segue ogni modulo allo stesso modo, quindi dentro finisce ogni modulo di cui il programma ha bisogno.
-3. Compila la VM Lua e il runtime per il target, una volta sola. Conserva il risultato in una cache. La cache è `LUNA_CACHE_DIR`, oppure `$XDG_CACHE_HOME/luna`, oppure `~/.cache/luna`.
+3. Compila la VM Lua e il runtime per il target, una volta sola. Conserva il risultato in una cache. La cache è `LUNA_CACHE_DIR`, oppure la directory `cache` dell'installazione di luna quando è scrivibile, oppure `$XDG_CACHE_HOME/luna`, oppure `~/.cache/luna`.
 4. Scrive un file C che contiene il bytecode e una tabella dei moduli. Il file C non ha codice proprio.
 5. Collega il runtime dalla cache, il file C e i moduli `@std` nativi che il programma usa.
 

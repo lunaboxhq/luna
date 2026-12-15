@@ -12,11 +12,11 @@ Luna lit les variables ci-dessous. Aucune n'est obligatoire. Chaque ligne indiqu
 | Variable | Utilisée par | Signification |
 |---|---|---|
 | `LUNA_CACHE_DIR` | `luna build`, et les commandes qui lancent LuaLS | Le dossier du cache. Elle passe en premier. |
-| `XDG_CACHE_HOME` | la même chose | La base du cache : le cache est `$XDG_CACHE_HOME/luna`. Utilisée quand `LUNA_CACHE_DIR` n'est pas définie. |
-| `HOME` | la même chose | La base du cache : le cache est `$HOME/.cache/luna`. Utilisée quand aucune des deux précédentes n'est définie. |
+| `XDG_CACHE_HOME` | la même chose | La base du cache : le cache est `$XDG_CACHE_HOME/luna`. Utilisée quand `LUNA_CACHE_DIR` n'est pas définie et que le dossier `cache` de luna ne peut pas être écrit. |
+| `HOME` | la même chose | La base du cache : le cache est `$HOME/.cache/luna`. Utilisée quand aucun des cas précédents ne s'applique. |
 | `LUNA_OFFLINE` | `luna add`, `tidy`, `run`, `test` et `build` | Non vide et pas `0` : n'utilise jamais le réseau. Un fichier fixé absent du cache est l'erreur `E1207`. |
 
-Le cache garde le runtime Lua compilé et les modules @std compilés que `luna build` réutilise. Il garde aussi les fichiers dont LuaLS a besoin pour `luna lint`, `luna fmt`, `luna doc` et `luna lsp`. Quand aucune des trois variables n'est définie, ces commandes s'arrêtent avec un message qui nomme `LUNA_CACHE_DIR` et `HOME`.
+Le cache garde le runtime Lua compilé et les modules @std compilés que `luna build` réutilise. Il garde aussi les fichiers dont LuaLS a besoin pour `luna lint`, `luna fmt`, `luna doc` et `luna lsp`. Sans `LUNA_CACHE_DIR`, le cache est le dossier `cache` de luna qui s'exécute (le dossier qui contient son `lib/luna/`, par exemple `~/.luna/versions/0.2.3/cache`), quand luna peut le créer et y écrire. Une installation en lecture seule (`/usr/local`, un gestionnaire de paquets) ne le peut pas : le cache est alors dans `$XDG_CACHE_HOME/luna` ou `$HOME/.cache/luna`. Quand aucun de ces emplacements ne peut servir, ces commandes s'arrêtent avec un message qui nomme `LUNA_CACHE_DIR` et `HOME`.
 
 ## Langue
 

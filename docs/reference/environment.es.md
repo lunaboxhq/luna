@@ -12,11 +12,11 @@ Luna lee las variables de abajo. Ninguna es obligatoria. Cada fila indica los co
 | Variable | La usan | Significado |
 |---|---|---|
 | `LUNA_CACHE_DIR` | `luna build`, y los comandos que ejecutan LuaLS | El directorio de caché. Tiene prioridad. |
-| `XDG_CACHE_HOME` | lo mismo | La base de la caché: la caché es `$XDG_CACHE_HOME/luna`. Se usa cuando `LUNA_CACHE_DIR` no está definida. |
-| `HOME` | lo mismo | La base de la caché: la caché es `$HOME/.cache/luna`. Se usa cuando ninguna de las dos anteriores está definida. |
+| `XDG_CACHE_HOME` | lo mismo | La base de la caché: la caché es `$XDG_CACHE_HOME/luna`. Se usa cuando `LUNA_CACHE_DIR` no está definida y el directorio `cache` de luna no se puede escribir. |
+| `HOME` | lo mismo | La base de la caché: la caché es `$HOME/.cache/luna`. Se usa cuando ninguna de las anteriores se aplica. |
 | `LUNA_OFFLINE` | `luna add`, `tidy`, `run`, `test` y `build` | No vacía ni `0`: nunca usa la red. Un archivo fijado que no está en la caché es el error `E1207`. |
 
-La caché guarda el runtime de Lua compilado y los módulos de @std compilados que `luna build` reutiliza. También guarda los archivos que LuaLS necesita para `luna lint`, `luna fmt`, `luna doc` y `luna lsp`. Cuando ninguna de las tres variables está definida, estos comandos se detienen con un mensaje que nombra `LUNA_CACHE_DIR` y `HOME`.
+La caché guarda el runtime de Lua compilado y los módulos de @std compilados que `luna build` reutiliza. También guarda los archivos que LuaLS necesita para `luna lint`, `luna fmt`, `luna doc` y `luna lsp`. Sin `LUNA_CACHE_DIR`, la caché es el directorio `cache` del luna que se ejecuta (el que contiene su `lib/luna/`, como `~/.luna/versions/0.2.3/cache`), cuando luna puede crearlo y escribir en él. Una instalación de solo lectura (`/usr/local`, un gestor de paquetes) no puede, y entonces la caché está en `$XDG_CACHE_HOME/luna` o en `$HOME/.cache/luna`. Cuando ninguna de estas se puede usar, estos comandos se detienen con un mensaje que nombra `LUNA_CACHE_DIR` y `HOME`.
 
 ## Idioma
 

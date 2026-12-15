@@ -5,7 +5,7 @@ order: 10
 
 # Install luna
 
-By the end you have a `luna` executable and `luna --version` prints its version. The current release is **Lucero** (0.2.2), the first beta. luna runs on Linux (amd64, arm64 and riscv64), macOS (Apple silicon and Intel) and Windows (amd64, Windows 10 version 1903 or later), and it builds programs for more systems, as [Targets](#targets) says.
+By the end you have a `luna` executable and `luna --version` prints its version. The current release is **Lucero** (0.2.3), the first beta. luna runs on Linux (amd64, arm64 and riscv64), macOS (Apple silicon and Intel) and Windows (amd64, Windows 10 version 1903 or later), and it builds programs for more systems, as [Targets](#targets) says.
 
 There are three ways: the installer, a release archive that you download yourself, or a build from source.
 
@@ -25,14 +25,14 @@ On Windows, in PowerShell:
 irm https://lunabox.org/install.ps1 | iex
 ```
 
-luna goes to `$HOME/.luna` (`%USERPROFILE%\.luna` on Windows). Inside that prefix, `versions/<version>/` holds `luna` and its `lib/`, and `bin/luna` is a link to it (on Windows, `current` is a junction to the version, and `current` is what goes on your `PATH`). Add the directory it tells you to your `PATH`, open a new terminal and check the version:
+luna goes to `$HOME/.luna` (`%USERPROFILE%\.luna` on Windows). Inside that prefix, `versions/<version>/` holds `luna` and its `lib/`, and `bin/luna` is a link to it (on Windows, `current` is a junction to the version, and `current` is what goes on your `PATH`). Luna also keeps its cache there, in `versions/<version>/cache`, so removing a version removes its cache (`LUNA_CACHE_DIR` puts it elsewhere; a read-only installation falls back to `~/.cache/luna`). Add the directory it tells you to your `PATH`, open a new terminal and check the version:
 
 ```sh
 luna --version
 ```
 
 ```text
-luna 0.2.2 Lucero (<commit>)
+luna 0.2.3 Lucero (<commit>)
 ```
 
 Both installers take the same two options. Each also reads an environment variable, which the option overrides.
@@ -40,39 +40,41 @@ Both installers take the same two options. Each also reads an environment variab
 | Option | Variable | Meaning |
 |---|---|---|
 | `--prefix DIR` (Windows: `-Prefix DIR`) | `LUNA_HOME` | Where luna goes. The default is `$HOME/.luna`. |
-| `--version V` (Windows: `-Version V`) | `LUNA_VERSION` | The release to install, such as `0.2.2`. The default is the latest. |
+| `--version V` (Windows: `-Version V`) | `LUNA_VERSION` | The release to install, such as `0.2.3`. The default is the latest. |
 
 Options reach the script after `sh -s --`:
 
 ```sh
-curl -fsSL https://lunabox.org/install.sh | sh -s -- --prefix ~/tools/luna --version 0.2.2
+curl -fsSL https://lunabox.org/install.sh | sh -s -- --prefix ~/tools/luna --version 0.2.3
 ```
 
 On Windows, give the options to the script as a script block. `-AddToPath` adds luna to your user `PATH` without asking, and `-NoPath` never touches it:
 
 ```powershell
-& ([scriptblock]::Create((irm https://lunabox.org/install.ps1))) -Prefix D:\luna -Version 0.2.2 -NoPath
+& ([scriptblock]::Create((irm https://lunabox.org/install.ps1))) -Prefix D:\luna -Version 0.2.3 -NoPath
 ```
 
 The Unix installer needs `curl` or `wget`, `tar`, `gzip` and `sha256sum` or `shasum`, and it checks for them before it downloads anything. It picks the archive of your system and architecture. Run it again to update: it installs the new version, points `bin/luna` at it and removes the old one.
 
 ## Download an archive
 
-Every release has one archive per system, and `SHA256SUMS` with their checksums. The archives of 0.2.2 are:
+Every release has two archives per system, and `SHA256SUMS` with their checksums. The archives of 0.2.3 are:
 
 | System | Archive |
 |---|---|
-| Linux | `luna-0.2.2-linux-amd64.tar.gz`, `luna-0.2.2-linux-arm64.tar.gz`, `luna-0.2.2-linux-rv64.tar.gz` |
-| macOS | `luna-0.2.2-macos-arm64.tar.gz`, `luna-0.2.2-macos-amd64.tar.gz` |
-| Windows | `luna-0.2.2-windows-amd64.zip` |
+| Linux | `luna-0.2.3-linux-amd64.tar.gz`, `luna-0.2.3-linux-arm64.tar.gz`, `luna-0.2.3-linux-rv64.tar.gz` |
+| macOS | `luna-0.2.3-macos-arm64.tar.gz`, `luna-0.2.3-macos-amd64.tar.gz` |
+| Windows | `luna-0.2.3-windows-amd64.zip` |
 
-They are on the [releases page](https://github.com/wux4an/luna/releases/tag/v0.2.2). Each holds one directory with `luna` (`luna.exe` on Windows), its `lib/` and the `LICENSE`.
+They are on the [releases page](https://github.com/wux4an/luna/releases/tag/v0.2.3). Each holds one directory with `luna` (`luna.exe` on Windows), its `lib/` (the compiler's target bundles, `@std`, the language server and luna's documentation, which `luna --tour` serves) and the `LICENSE`.
+
+The archive above is the one to download. The same name with `-selfhost` before the extension (`luna-0.2.3-linux-amd64-selfhost.tar.gz`) holds the same files plus `lib/luna/host/`, the backend that luna is linked with. Nothing you run reads that directory, and it is more than half of the size, so you need that archive only to [build luna itself](#build-from-source) from a release without the network. The installers take the first archive.
 
 1. Download the archive of your machine and the file with the checksums. Change the name of the archive below for yours.
 
    ```sh
-   curl -LO https://github.com/wux4an/luna/releases/download/v0.2.2/luna-0.2.2-linux-amd64.tar.gz
-   curl -LO https://github.com/wux4an/luna/releases/download/v0.2.2/SHA256SUMS
+   curl -LO https://github.com/wux4an/luna/releases/download/v0.2.3/luna-0.2.3-linux-amd64.tar.gz
+   curl -LO https://github.com/wux4an/luna/releases/download/v0.2.3/SHA256SUMS
    ```
 
 2. Check the archive against the checksums. The command prints `OK` for it. On macOS, use `shasum -a 256` in place of `sha256sum`.
@@ -84,8 +86,8 @@ They are on the [releases page](https://github.com/wux4an/luna/releases/tag/v0.2
 3. Unpack it and put the directory on your `PATH`.
 
    ```sh
-   tar -xzf luna-0.2.2-linux-amd64.tar.gz
-   export PATH="$PWD/luna-0.2.2-linux-amd64:$PATH"
+   tar -xzf luna-0.2.3-linux-amd64.tar.gz
+   export PATH="$PWD/luna-0.2.3-linux-amd64:$PATH"
    ```
 
 4. Check the version.
@@ -97,11 +99,11 @@ They are on the [releases page](https://github.com/wux4an/luna/releases/tag/v0.2
 On Windows, in PowerShell, the same steps are these. Compare the hash that `Get-FileHash` prints with the line of the archive in `SHA256SUMS`:
 
 ```powershell
-Invoke-WebRequest https://github.com/wux4an/luna/releases/download/v0.2.2/luna-0.2.2-windows-amd64.zip -OutFile luna-0.2.2-windows-amd64.zip
-Invoke-WebRequest https://github.com/wux4an/luna/releases/download/v0.2.2/SHA256SUMS -OutFile SHA256SUMS
-Get-FileHash luna-0.2.2-windows-amd64.zip -Algorithm SHA256
-Expand-Archive luna-0.2.2-windows-amd64.zip -DestinationPath .
-$env:Path = "$PWD\luna-0.2.2-windows-amd64;$env:Path"
+Invoke-WebRequest https://github.com/wux4an/luna/releases/download/v0.2.3/luna-0.2.3-windows-amd64.zip -OutFile luna-0.2.3-windows-amd64.zip
+Invoke-WebRequest https://github.com/wux4an/luna/releases/download/v0.2.3/SHA256SUMS -OutFile SHA256SUMS
+Get-FileHash luna-0.2.3-windows-amd64.zip -Algorithm SHA256
+Expand-Archive luna-0.2.3-windows-amd64.zip -DestinationPath .
+$env:Path = "$PWD\luna-0.2.3-windows-amd64;$env:Path"
 luna --version
 ```
 
@@ -109,7 +111,7 @@ Luna finds its files in a `lib/luna/` directory, next to the executable and in t
 
 ```sh
 mkdir -p ~/.local/bin
-ln -s "$PWD/luna-0.2.2-linux-amd64/luna" ~/.local/bin/luna
+ln -s "$PWD/luna-0.2.3-linux-amd64/luna" ~/.local/bin/luna
 ```
 
 Luna is a static program. It needs nothing else on your machine, and it does not use a compiler from your system.
@@ -142,7 +144,7 @@ You need one program: a luna. Any release will do (install it with one of the wa
    ```
 
    ```text
-   luna 0.2.2 creciente (<commit>)
+   luna 0.2.3 creciente (<commit>)
    ```
 
 `luna build` writes the executable to `./luna`, in the repository root. The executable is about 257 MiB, because the compiler is inside it. A build from a commit that is not a release says `creciente` (waxing) in place of the release's name.

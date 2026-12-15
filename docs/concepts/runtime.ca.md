@@ -23,7 +23,7 @@ El que canvia és d'on venen els mòduls, i com són els errors.
 
 1. Compila l'script a bytecode de Lua, dins de luna.
 2. Troba les crides a `require` al bytecode, no al text. Un comentari o una cadena no poden afegir un mòdul. Segueix cada mòdul de la mateixa manera, de manera que hi entra cada mòdul que el programa necessita.
-3. Compila la VM de Lua i el runtime per a l'objectiu, una sola vegada. Guarda el resultat en una memòria cau. La memòria cau és `LUNA_CACHE_DIR`, o `$XDG_CACHE_HOME/luna`, o `~/.cache/luna`.
+3. Compila la VM de Lua i el runtime per a l'objectiu, una sola vegada. Guarda el resultat en una memòria cau. La memòria cau és `LUNA_CACHE_DIR`, o el directori `cache` de la instal·lació de luna quan hi pot escriure, o `$XDG_CACHE_HOME/luna`, o `~/.cache/luna`.
 4. Escriu un fitxer de C que conté el bytecode i una taula de mòduls. El fitxer de C no té codi propi.
 5. Enllaça el runtime de la memòria cau, el fitxer de C i els mòduls natius `@std` que fa servir el programa.
 

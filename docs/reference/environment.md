@@ -12,11 +12,11 @@ Luna reads the variables below. None of them is required. Each row names the com
 | Variable | Used by | Meaning |
 |---|---|---|
 | `LUNA_CACHE_DIR` | `luna build`, and the commands that run LuaLS | The cache directory. It comes first. |
-| `XDG_CACHE_HOME` | the same | The base of the cache: the cache is `$XDG_CACHE_HOME/luna`. Used when `LUNA_CACHE_DIR` is not set. |
-| `HOME` | the same | The base of the cache: the cache is `$HOME/.cache/luna`. Used when neither of the two above is set. |
+| `XDG_CACHE_HOME` | the same | The base of the cache: the cache is `$XDG_CACHE_HOME/luna`. Used when `LUNA_CACHE_DIR` is not set and luna's own `cache` directory cannot be written. |
+| `HOME` | the same | The base of the cache: the cache is `$HOME/.cache/luna`. Used when none of the above applies. |
 | `LUNA_OFFLINE` | `luna add`, `tidy`, `run`, `test` and `build` | Not empty or `0`: never use the network. A locked file that is not in the cache is error `E1207`. |
 
-The cache keeps the compiled Lua runtime and the compiled @std modules that `luna build` reuses. It also keeps the files that LuaLS needs for `luna lint`, `luna fmt`, `luna doc` and `luna lsp`. When none of the three variables is set, these commands stop with a message that names `LUNA_CACHE_DIR` and `HOME`.
+The cache keeps the compiled Lua runtime and the compiled @std modules that `luna build` reuses. It also keeps the files that LuaLS needs for `luna lint`, `luna fmt`, `luna doc` and `luna lsp`. Without `LUNA_CACHE_DIR`, the cache is the `cache` directory of the luna that runs (the directory that holds its `lib/luna/`, such as `~/.luna/versions/0.2.3/cache`), when luna can create it and write in it. A read-only installation (`/usr/local`, a package manager) cannot, and then the cache is in `$XDG_CACHE_HOME/luna` or `$HOME/.cache/luna`. When none of these can be used, these commands stop with a message that names `LUNA_CACHE_DIR` and `HOME`.
 
 ## Language
 

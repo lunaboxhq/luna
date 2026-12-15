@@ -24,6 +24,7 @@ done
 curl -fsSL "$url" -o "$work/install.sh"
 want="luna $version${name:+ $name} ($(echo "$sha" | cut -c1-7))"
 printf 'print("hello from " .. _VERSION)\n' > "$work/run/hello.lua"
+cp "$(dirname "$0")/tour_check.lua" "$work/run/tour_check.lua"
 for mode in version latest; do
     prefix="$work/prefix-$mode"
     echo "== install.sh ($mode) into $prefix"
@@ -36,5 +37,7 @@ for mode in version latest; do
     echo "installed: $got"
     [ "$got" = "$want" ] || { echo "release_install: wanted '$want'" >&2; exit 1; }
     (cd "$work/run" && [ "$("$prefix/bin/luna" run hello.lua)" = "hello from Lua 5.1" ])
+    # the documentation came with it: luna --tour serves it
+    (cd "$work/run" && "$prefix/bin/luna" run tour_check.lua)
 done
 echo "release_install: install.sh ok"

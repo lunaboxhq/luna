@@ -23,7 +23,7 @@ What differs is where the modules come from, and how errors look.
 
 1. It compiles the script to Lua bytecode, inside luna.
 2. It finds the `require` calls in the bytecode, not in the text. A comment or a string cannot add a module. It follows each module the same way, so every module the program needs goes in.
-3. It compiles the Lua VM and the runtime for the target, once. It keeps the result in a cache. The cache is `LUNA_CACHE_DIR`, or `$XDG_CACHE_HOME/luna`, or `~/.cache/luna`.
+3. It compiles the Lua VM and the runtime for the target, once. It keeps the result in a cache. The cache is `LUNA_CACHE_DIR`, or the `cache` directory of luna's installation when it is writable, or `$XDG_CACHE_HOME/luna`, or `~/.cache/luna`.
 4. It writes a C file that holds the bytecode and a table of modules. The C file has no code of its own.
 5. It links the cached runtime, the C file and the native `@std` modules that the program uses.
 

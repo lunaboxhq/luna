@@ -43,7 +43,7 @@ No. `luna add` i `luna tidy` encara no estan implementats. Els mòduls propis d'
 
 ## On guarda luna la memòria cau?
 
-Luna usa `LUNA_CACHE_DIR` quan està definida. Si no, usa `$XDG_CACHE_HOME/luna`, i després `$HOME/.cache/luna`. Vegeu [Variables d'entorn](../reference/environment.md).
+Luna usa `LUNA_CACHE_DIR` quan està definida. Si no, usa el directori `cache` dins de la seva pròpia instal·lació (al costat de `lib/luna/`) quan hi pot escriure. Si no hi pot escriure, com en una instal·lació de només lectura, usa `$XDG_CACHE_HOME/luna`, i després `$HOME/.cache/luna`. Vegeu [Variables d'entorn](../reference/environment.md).
 
 ## On trobo el significat d'un missatge?
 

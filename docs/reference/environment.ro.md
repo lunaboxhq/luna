@@ -12,11 +12,11 @@ Luna citește variabilele de mai jos. Niciuna nu este obligatorie. Fiecare rând
 | Variabilă | Folosită de | Înseamnă |
 |---|---|---|
 | `LUNA_CACHE_DIR` | `luna build`, și comenzile care rulează LuaLS | Directorul cache-ului. Are prioritate. |
-| `XDG_CACHE_HOME` | la fel | Baza cache-ului: cache-ul este `$XDG_CACHE_HOME/luna`. Se folosește când `LUNA_CACHE_DIR` nu e setată. |
-| `HOME` | la fel | Baza cache-ului: cache-ul este `$HOME/.cache/luna`. Se folosește când nu sunt setate nici cele două de mai sus. |
+| `XDG_CACHE_HOME` | la fel | Baza cache-ului: cache-ul este `$XDG_CACHE_HOME/luna`. Se folosește când `LUNA_CACHE_DIR` nu e setată și directorul `cache` al lunii nu poate fi scris. |
+| `HOME` | la fel | Baza cache-ului: cache-ul este `$HOME/.cache/luna`. Se folosește când nu se aplică niciuna dintre cele de mai sus. |
 | `LUNA_OFFLINE` | `luna add`, `tidy`, `run`, `test` și `build` | Nevidă și nu `0`: nu folosește niciodată rețeaua. Un fișier fixat care nu este în cache este eroarea `E1207`. |
 
-Cache-ul păstrează runtime-ul Lua compilat și modulele @std compilate, pe care `luna build` le refolosește. Păstrează și fișierele de care are nevoie LuaLS pentru `luna lint`, `luna fmt`, `luna doc` și `luna lsp`. Când nu e setată nicio variabilă dintre cele trei, aceste comenzi se opresc cu un mesaj care numește `LUNA_CACHE_DIR` și `HOME`.
+Cache-ul păstrează runtime-ul Lua compilat și modulele @std compilate, pe care `luna build` le refolosește. Păstrează și fișierele de care are nevoie LuaLS pentru `luna lint`, `luna fmt`, `luna doc` și `luna lsp`. Fără `LUNA_CACHE_DIR`, cache-ul este directorul `cache` al lunii care rulează (directorul care ține `lib/luna/`, de exemplu `~/.luna/versions/0.2.3/cache`), când luna poate să-l creeze și să scrie în el. O instalare doar-citire (`/usr/local`, un manager de pachete) nu poate, și atunci cache-ul este în `$XDG_CACHE_HOME/luna` sau `$HOME/.cache/luna`. Când nu se poate folosi niciuna dintre acestea, aceste comenzi se opresc cu un mesaj care numește `LUNA_CACHE_DIR` și `HOME`.
 
 ## Limbă
 

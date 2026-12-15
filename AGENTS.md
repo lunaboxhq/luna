@@ -136,7 +136,8 @@ A release is a tag `v<version>` on a commit whose `ci` run is green. To cut one:
 4. Push a **lightweight** tag (`git tag v<version> <commit>`, not `-a`): `luna`'s build reads tags as plain files
    and a loose annotated tag is invisible to it, so the build would say `creciente`. `release.yml` then builds
    luna from the tag (amd64 by `luna build`, arm64 and rv64 by `luna task dist`), packs
-   `luna-<version>-linux-<arch>.tar.gz` (`luna` and `lib/` in one directory) and `SHA256SUMS`, verifies each
+   `luna-<version>-linux-<arch>.tar.gz` (`luna` and `lib/` in one directory, with the documentation `luna --tour` serves, without
+   `lib/luna/host`) and `-selfhost.tar.gz` (the same plus `lib/luna/host`, for building luna itself; the seed uses the first), and `SHA256SUMS`, verifies each
    tarball on a clean runner (sums, `luna version`, the quick suites; rv64 a reduced selection under qemu) and
    only then runs `gh release create`.
 5. A tag push cannot read the caches of a branch (`tree-…`, `backend-objects-…`): the amd64 build starts from
@@ -413,7 +414,10 @@ args → target → resolve (bytecode + requires) → cached runtime.o + native 
   positives. Non-literal uses are warnings.
 - The runtime (Lua VM + `runtime.c`) is compiled per (target, mode) from
   `lib/luna/runtime/`, joined with `luna ld.lld -r` and cached atomically in
-  `$LUNA_CACHE_DIR` → `$XDG_CACHE_HOME/luna` → `~/.cache/luna`. The key
+  `luna.cmd.build.runtime.cache_dir` (the one function every cache asks; `src/core/compiler.c`'s `cache_directory` has the same order):
+  `$LUNA_CACHE_DIR` → `<prefix>/cache` (the install's own; in the repository the root's `cache/`, gitignored, used
+  when it exists or can be made and is writable, so a read-only install goes on) → `$XDG_CACHE_HOME/luna` →
+  `~/.cache/luna`. The bridge's SDK and host keep their own copy for the runtime directory (core Lua). The key
   includes the luna executable's size+mtime: every rebuild of luna
   recompiles the runtime once.
 - `@std` in binaries: `std.x` is normalized to `@std.x`. Lua modules are

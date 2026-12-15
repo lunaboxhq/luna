@@ -23,7 +23,7 @@ O `luna build` gera o binário nestas etapas:
 
 1. Compila o script para bytecode do Lua, dentro do luna.
 2. Encontra as chamadas `require` no bytecode, e não no texto. Um comentário ou uma string não consegue acrescentar um módulo. Ele segue cada módulo do mesmo modo, então todo módulo que o programa precisa entra no binário.
-3. Compila a VM do Lua e o runtime para o alvo, uma única vez. Guarda o resultado em um cache. O cache fica em `LUNA_CACHE_DIR`, ou em `$XDG_CACHE_HOME/luna`, ou em `~/.cache/luna`.
+3. Compila a VM do Lua e o runtime para o alvo, uma única vez. Guarda o resultado em um cache. O cache fica em `LUNA_CACHE_DIR`, ou no diretório `cache` da instalação do luna quando ele pode gravar ali, ou em `$XDG_CACHE_HOME/luna`, ou em `~/.cache/luna`.
 4. Escreve um arquivo em C que contém o bytecode e uma tabela de módulos. Esse arquivo em C não tem código próprio.
 5. Liga o runtime em cache, o arquivo em C e os módulos nativos de `@std` que o programa usa.
 

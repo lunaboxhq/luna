@@ -755,3 +755,26 @@ verifies every host; the release is published only when each verify job passes.
   the client's `diagnostics` now says the end of LuaLS's own log (`Client:luals_log`).
 - **Solved (2026-12-10):** a race in LuaLS 3.19.2's diagnostic provider, where an older diagnosis's `clear` closed a newer change's
   diagnosis; luna corrects it from its plugin (`src/luals/fixes.lua`). Evidence, cause, fix and guard: luna-lsp.md, decision 18.
+
+## Decisions of 0.2.3 (Lucero, 2026-12)
+
+1. **The documentation is in every archive.** `luna --tour` serves `<prefix>/lib/luna/docs`, which only `luna task tour` makes, and 0.2.2's
+   archives had none (E0719 after the website's installer). `release.yml`'s `build` job runs `./luna task tour` (brotli-stored, as in the repository) before it
+   packs the tree; `dist` and `dist-host` copy `lib/luna/docs` from that tree (`scripts/tasks/dist.lua` already does), so Linux, macOS and Windows
+   all have it. `release_pack.sh` refuses a tree without it.
+2. **Two archives per system.** `lib/luna/host/<triple>/` (the backend luna is linked with, about 550 of 950 MB on Linux amd64) is read only by
+   `build.lua`, `scripts/lib/backend*.lua`, `scripts/tasks/{backend,frontend}.lua` and `scripts/gen0/*`, that is by building luna itself: no command of
+   luna's command line, no `luna build -t`, no test reads it (grep of `src/`, `scripts/`, `tests/`; the verify jobs build and run programs with the
+   archive that lacks it). `release_pack.sh <tree> <version> <platform> <out>` writes
+   `luna-<version>-<platform>.tar.gz` (`.zip` on Windows) without it, the default, and `luna-<version>-<platform>-selfhost.tar.gz` (`.zip`) with it, both
+   holding the same directory name `luna-<version>-<platform>/`. `sums` demands twelve lines. The Windows zips keep the case-pair rule for both.
+3. **The seed.** `scripts/seed.lock` takes the **default** archive for future seeds (same names as before): `luna task gen0` copies from the seed its
+   `luna`, `lib/luna/targets` and `lib/clang` and makes the host bundle itself (`luna task backend`), and `scripts/seed.sh` unpacks the whole archive and uses
+   `luna` only. The selfhost archive exists for building luna from a release with no network for the backend's sources (its `lib/luna/host` is the
+   backend of that release), not for the seed.
+4. **Verify.** `release_verify.sh` checks both sums, that the default archive holds no `lib/luna/host` and has `lib/luna/docs`, that the selfhost listing
+   has `lib/luna/host`, and runs `scripts/ci/tour_check.lua` with the archive's luna (`luna --tour` on a free port, `GET /` answers 200 with a page, stop).
+   The installers' checks run the same script with the installed luna. Every verify job (Linux amd64, arm64, rv64 under qemu, macOS, Windows) runs it.
+5. **The installers** take the default archive (its name did not change). The website's installers offer `--selfhost` (PowerShell: `-Selfhost`) for the other.
+6. **The cache** (`luna.cmd.build.runtime.cache_dir`, one function; `src/core/compiler.c` has the same order): `LUNA_CACHE_DIR`, then `<prefix>/cache` when it can be
+   made and written, then `$XDG_CACHE_HOME/luna`, then `~/.cache/luna`. Tested by tests/build/unit/runtime_test.lua with injected environment and prefix.

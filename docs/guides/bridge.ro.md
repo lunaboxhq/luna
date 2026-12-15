@@ -117,25 +117,90 @@ function love.update(dt)
 end
 ```
 
-**Lasă luna să apeleze motorul.** `luna.expose(nume, fn)` oferă o funcție a motorului. Codul din partea luna, în `bridge/` sau în `luna.run`, o apelează cu `@std.bridge`:
+**Lasă luna să apeleze motorul.** `luna.expose(nume, fn)` oferă codului din partea luna o funcție a motorului. [De la luna la motor](#de-la-luna-la-motor) arată asta cap-coadă.
+
+**Ieșirea.** `luna.close()` își ia rămas-bun de la gazdă. Fă-o când se termină jocul.
+
+## De la luna la motor
+
+Până aici motorul cheamă luna. Direcția inversă funcționează și ea: codul din partea luna, în `bridge/` sau într-un fragment din `luna.run`, poate apela funcțiile pe care motorul le **expune**. Așa un modul din partea luna citește starea jocului (poziția jucătorului, o listă de inamici) sau acționează asupra ei (arată un mesaj), fără ca motorul să copieze în prealabil starea aceea în luna.
+
+Sunt două jumătăți, câte una pe fiecare parte.
+
+- În motor, `luna.expose(nume, fn)` oferă `fn` sub `nume`. Un nume poate avea puncte (`"game.score"`), iar expunerea din nou a unui nume înlocuiește funcția.
+- În luna, `require("@std.bridge")` dă `bridge.engine`. `bridge.engine.<nume>(…)` apelează funcția pe care motorul a expus-o cu numele acela, iar fiecare punct dintr-un nume este un câmp: `bridge.engine.game.score()` apelează `"game.score"`. Apelul așteaptă răspunsul motorului și întoarce ce a întors funcția motorului, inclusiv mai multe valori.
+
+Valorile trec prin copiere, ca în tot bridge-ul ([Valorile care trec](#valorile-care-trec)). O eroare ridicată de funcția motorului se ridică în luna. Un nume pe care motorul nu l-a expus niciodată ridică `the engine has no function <nume>`. În afara unei gazde bridge (un script rulat cu `luna run`) nu există motor, iar `bridge.engine.x()` ridică „not in a bridge”.
+
+**Motorul răspunde când poate citi conducta.** Răspunde cât așteaptă într-un apel (`luna.call`, `job:result()`) și în `luna.update()`, deci o buclă de cadre care apelează `luna.update()` la fiecare cadru răspunde mereu (`job:done()` îl apelează și el). Dacă motorul nu mai citește, funcția din partea luna așteaptă: păstrează `luna.update()` în buclă atât timp cât un apel poate rula.
+
+### Un exemplu: un radar
+
+Jocul are un jucător și inamici. Modulul din partea luna `scan` găsește inamicii din apropierea jucătorului și arată un avertisment; motorul cere o scanare cu `luna.async`, deci un cadru nu așteaptă niciodată.
+
+Partea motorului (aici `main.lua` al unui joc; `update` rulează o dată pe cadru):
 
 ```lua no-run
 # ---@diagnostic disable: undefined-global
--- in the engine
-luna.expose("player_pos", function(id) return player.x, player.y end)
+local luna = require("luna")
 
--- in bridge/radar.lua, on the luna side
-local bridge = require("@std.bridge")
+local player = { x = 10, y = 4 }
+local enemies = {
+  { id = 1, x = 12, y = 5 },
+  { id = 2, x = 40, y = 40 },
+  { id = 3, x = 9,  y = 2 },
+}
+local message = ""
 
-local function nearby(id)
-  local x, y = bridge.engine.player_pos(id)
-  return x, y
+-- ce poate apela codul din partea luna
+luna.expose("player_pos", function() return player.x, player.y end)
+luna.expose("enemies", function() return enemies end)
+luna.expose("warn", function(text) message = text end)
+
+local job
+
+function update(dt)
+  luna.update()                                   -- răspunde apelurilor lunii, citește joburile terminate
+  if not job then job = luna.async("scan.near", 8) end
+  if job:done() then
+    local near = job:result()                     -- o listă de { id, distance }
+    for _, e in ipairs(near) do print(e.id, e.distance) end
+    job = nil
+  end
 end
+
+function quit() luna.close() end
 ```
 
-Apelul așteaptă răspunsul motorului, iar motorul răspunde cât timp așteaptă într-un apel sau în `luna.update()`. În afara unei gazde bridge, `bridge.engine.x()` aruncă „not in a bridge".
+Partea luna, `bridge/scan.lua`, în directorul `bridge/` al proiectului:
 
-**Ieșirea.** `luna.close()` își ia rămas-bun de la gazdă. Fă-o când se termină jocul.
+```lua no-run
+# ---@diagnostic disable: undefined-global
+local bridge = require("@std.bridge")
+
+local scan = {}
+
+---Inamicii din raza `range` a jucătorului, cel mai apropiat primul.
+---@param range number
+---@return {id: integer, distance: number}[]
+function scan.near(range)
+  local px, py = bridge.engine.player_pos()
+  local near = {}
+  for _, enemy in ipairs(bridge.engine.enemies()) do
+    local distance = math.sqrt((enemy.x - px) ^ 2 + (enemy.y - py) ^ 2)
+    if distance <= range then near[#near + 1] = { id = enemy.id, distance = distance } end
+  end
+  table.sort(near, function(a, b) return a.distance < b.distance end)
+  if near[1] then bridge.engine.warn(("enemy %d at %.1f"):format(near[1].id, near[1].distance)) end
+  return near
+end
+
+return scan
+```
+
+Secvența unui cadru este: `luna.async("scan.near", 8)` trimite apelul și întoarce imediat; luna rulează `scan.near`, care apelează `player_pos` și `enemies` și așteaptă; următorul `luna.update()` al motorului citește cele două apeluri, rulează funcțiile expuse și răspunde; când `scan.near` întoarce, `job:done()` este adevărat, iar `job:result()` dă lista. Motorul nu blochează niciodată: servește luna doar cât joacă.
+
+`bridge.client()` spune unei funcții din partea luna ce motor a apelat-o (`id` și `engine`, Lua-ul motorului), pentru codul care servește mai multe motoare deodată. Un [pachet de bridge](#pachete-de-bridge) este acest mecanism făcut refolosibil: `engine.lua` al lui apelează `luna.expose` pentru API-ul motorului, iar partea lui din luna înfășoară `bridge.engine`.
 
 ## Pachete de bridge
 

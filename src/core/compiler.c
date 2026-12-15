@@ -817,13 +817,44 @@ static void hmac_sha256(const char *key, size_t key_size, const char *message, s
     free(buffer);
 }
 
-/* The cache directory, as luna.cmd.build.runtime.cache_dir has it. */
+static void make_parents(char *path);
+
+/* `<prefix>/cache` when that directory exists or can be made and this user can write it, else NULL. */
+static char *prefix_cache(void) {
+    const char *prefix = luna_backend_prefix();
+    if (!prefix || !*prefix)
+        return NULL;
+    size_t n = strlen(prefix) + sizeof("/cache") + 1;
+    char *path = malloc(n);
+    if (!path)
+        return NULL;
+    snprintf(path, n, "%s/cache", prefix);
+    make_parents(path);
+#ifdef _WIN32
+    int writable = _access(path, 2) == 0;
+#else
+    int writable = access(path, W_OK | X_OK) == 0;
+#endif
+    if (!writable) {
+        free(path);
+        return NULL;
+    }
+    return path;
+}
+
+/* The cache directory, as luna.cmd.build.runtime.cache_dir has it: LUNA_CACHE_DIR, then `<prefix>/cache`
+ * (when writable), then $XDG_CACHE_HOME/luna, then the user's home. */
 static char *cache_directory(void) {
     const char *luna = getenv("LUNA_CACHE_DIR");
     const char *xdg = getenv("XDG_CACHE_HOME");
     const char *home = getenv("HOME");
     const char *tail = "";
     const char *base;
+    if (!(luna && *luna)) {
+        char *own = prefix_cache();
+        if (own)
+            return own;
+    }
     if (luna && *luna) {
         base = luna;
     } else if (xdg && *xdg) {

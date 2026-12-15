@@ -43,7 +43,7 @@ No. `luna add` e `luna tidy` non sono ancora implementati. I moduli di un proget
 
 ## Dove mette luna la sua cache?
 
-Luna usa `LUNA_CACHE_DIR` quando è impostata. Altrimenti usa `$XDG_CACHE_HOME/luna`, e poi `$HOME/.cache/luna`. Vedi [Variabili d'ambiente](../reference/environment.md).
+Luna usa `LUNA_CACHE_DIR` quando è impostata. Altrimenti usa la directory `cache` dentro la sua installazione (accanto a `lib/luna/`) quando può scriverci. Se non può, come in un'installazione in sola lettura, usa `$XDG_CACHE_HOME/luna`, e poi `$HOME/.cache/luna`. Vedi [Variabili d'ambiente](../reference/environment.md).
 
 ## Dove trovo il significato di un messaggio?
 

@@ -12,11 +12,11 @@ Luna llegeix les variables següents. Cap no és obligatòria. Cada fila indica 
 | Variable | La usa | Significat |
 |---|---|---|
 | `LUNA_CACHE_DIR` | `luna build`, i les comandes que executen LuaLS | El directori de la memòria cau. És la primera. |
-| `XDG_CACHE_HOME` | el mateix | La base de la memòria cau: la memòria cau és `$XDG_CACHE_HOME/luna`. Es fa servir quan `LUNA_CACHE_DIR` no està definida. |
-| `HOME` | el mateix | La base de la memòria cau: la memòria cau és `$HOME/.cache/luna`. Es fa servir quan no n'estan definides cap de les dues anteriors. |
+| `XDG_CACHE_HOME` | el mateix | La base de la memòria cau: la memòria cau és `$XDG_CACHE_HOME/luna`. Es fa servir quan `LUNA_CACHE_DIR` no està definida i el directori `cache` propi de luna no es pot escriure. |
+| `HOME` | el mateix | La base de la memòria cau: la memòria cau és `$HOME/.cache/luna`. Es fa servir quan no s'aplica cap de les anteriors. |
 | `LUNA_OFFLINE` | `luna add`, `tidy`, `run`, `test` i `build` | No buida ni `0`: mai no fa servir la xarxa. Un fitxer fixat que no és a la memòria cau és l'error `E1207`. |
 
-La memòria cau guarda el runtime de Lua compilat i els mòduls de @std compilats que reutilitza `luna build`. També guarda els fitxers que necessita LuaLS per a `luna lint`, `luna fmt`, `luna doc` i `luna lsp`. Quan no n'hi ha cap de les tres definida, aquestes comandes s'aturen amb un missatge que anomena `LUNA_CACHE_DIR` i `HOME`.
+La memòria cau guarda el runtime de Lua compilat i els mòduls de @std compilats que reutilitza `luna build`. També guarda els fitxers que necessita LuaLS per a `luna lint`, `luna fmt`, `luna doc` i `luna lsp`. Sense `LUNA_CACHE_DIR`, la memòria cau és el directori `cache` del luna que s'executa (el que conté el seu `lib/luna/`, com `~/.luna/versions/0.2.3/cache`), quan luna el pot crear i hi pot escriure. Una instal·lació de només lectura (`/usr/local`, un gestor de paquets) no ho pot fer, i aleshores la memòria cau és a `$XDG_CACHE_HOME/luna` o `$HOME/.cache/luna`. Quan no es pot usar cap d'aquests, aquestes comandes s'aturen amb un missatge que anomena `LUNA_CACHE_DIR` i `HOME`.
 
 ## Idioma
 

@@ -23,7 +23,7 @@ Ce diferă este de unde vin modulele și cum arată erorile.
 
 1. Compilează scriptul în bytecode Lua, în interiorul lunii.
 2. Găsește apelurile `require` în bytecode, nu în text. Un comentariu sau un șir nu pot adăuga un modul. Urmărește fiecare modul în același fel, deci fiecare modul de care are nevoie programul intră în binar.
-3. Compilează mașina virtuală Lua și runtime-ul pentru țintă, o singură dată. Rezultatul îl păstrează într-un cache. Cache-ul este `LUNA_CACHE_DIR`, sau `$XDG_CACHE_HOME/luna`, sau `~/.cache/luna`.
+3. Compilează mașina virtuală Lua și runtime-ul pentru țintă, o singură dată. Rezultatul îl păstrează într-un cache. Cache-ul este `LUNA_CACHE_DIR`, sau directorul `cache` al instalării lunii când poate fi scris, sau `$XDG_CACHE_HOME/luna`, sau `~/.cache/luna`.
 4. Scrie un fișier C care conține bytecode-ul și o tabelă de module. Fișierul C nu are cod propriu.
 5. Leagă runtime-ul din cache, fișierul C și modulele native `@std` pe care le folosește programul.
 

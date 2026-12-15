@@ -43,7 +43,7 @@ Não. O `luna add` e o `luna tidy` ainda não estão implementados. Os módulos 
 
 ## Onde o luna guarda o seu cache?
 
-O luna usa `LUNA_CACHE_DIR` quando essa variável está definida. Caso contrário, usa `$XDG_CACHE_HOME/luna` e, depois, `$HOME/.cache/luna`. Veja [Variáveis de ambiente](../reference/environment.md).
+O luna usa `LUNA_CACHE_DIR` quando essa variável está definida. Caso contrário, usa o diretório `cache` dentro da sua própria instalação (ao lado de `lib/luna/`), quando consegue gravar nele. Se não consegue, como numa instalação somente leitura, usa `$XDG_CACHE_HOME/luna` e, depois, `$HOME/.cache/luna`. Veja [Variáveis de ambiente](../reference/environment.md).
 
 ## Onde encontro o significado de uma mensagem?
 

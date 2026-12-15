@@ -33,6 +33,7 @@ try {
     $empty = Join-Path $Work 'empty.txt'
     Set-Content -Path $empty -Value ''
     Set-Content -Path (Join-Path $Work 'run/hello.lua') -Value 'print("hello from " .. _VERSION)'
+    Copy-Item -Path (Join-Path $PSScriptRoot 'tour_check.lua') -Destination (Join-Path $Work 'run/tour_check.lua')
 
     # Each case runs in a child shell with the base in its environment and no input (as in a pipeline of a job).
     function Invoke-Case([string]$Shell, [string]$Label, [string]$Command, [hashtable]$Env) {
@@ -59,6 +60,9 @@ try {
         try {
             $hello = (& $exe run hello.lua | Out-String).Trim()
             if ($hello -ne 'hello from Lua 5.1') { throw "luna run printed '$hello'" }
+            # the documentation came with it: luna --tour serves it
+            & $exe run tour_check.lua
+            if ($LASTEXITCODE -ne 0) { throw "luna --tour does not serve the documentation" }
         } finally { Pop-Location }
     }
 

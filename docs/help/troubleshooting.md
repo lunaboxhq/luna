@@ -124,7 +124,7 @@ error[E0406]: nowhere to put the cache: set LUNA_CACHE_DIR (or HOME)
    = note: `luna --explain E0406`
 ```
 
-Cause: `luna build` keeps its cache in a directory. It uses `LUNA_CACHE_DIR`, then `XDG_CACHE_HOME`, then `HOME`. None of them is set in an empty environment, such as `env -i`.
+Cause: `luna build` keeps its cache in a directory. It uses `LUNA_CACHE_DIR`, then the `cache` directory of luna's installation (when luna can write there), then `XDG_CACHE_HOME`, then `HOME`. None of them can be used when luna's own directory is read-only and the environment is empty, such as `env -i`.
 
 Fix: set `HOME`, or set `LUNA_CACHE_DIR` to a directory that you can write to. See [Environment variables](../reference/environment.md).
 
