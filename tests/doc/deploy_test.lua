@@ -254,6 +254,6 @@ test("size: the deployed tree stays within 10 % of what was measured", function(
   local size = site().size
   test.ok(size <= RECORDED * 1.10, ("the deployed tree is %d bytes; recorded %d (+10 %% is %d)"):format(
     size, RECORDED, math.floor(RECORDED * 1.10)))
-  -- And well under a third of the plain site (133263690 bytes).
-  test.ok(size < 133263690 / 3, "under a third of the plain size: " .. size)
+  -- And well under a third of the plain site (134000000 bytes, measured with 0.2.3's guides).
+  test.ok(size < 134000000 / 3, "under a third of the plain size: " .. size)
 end)

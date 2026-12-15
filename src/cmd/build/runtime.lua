@@ -96,7 +96,12 @@ function runtime.cache_dir(getenv, prefix)
   if luna and luna ~= "" then
     return fs.absolute(luna) or luna
   end
-  local own = prefix_cache(injected and (prefix or false) or nil)
+  local own
+  if injected then
+    own = prefix_cache(prefix or false)
+  else
+    own = prefix_cache(nil)
+  end
   if own then return own end
   local xdg = getenv("XDG_CACHE_HOME")
   if xdg and xdg ~= "" then
