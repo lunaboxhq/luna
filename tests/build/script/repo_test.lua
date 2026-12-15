@@ -254,6 +254,14 @@ test("luna test in a project with a build script and no cache directory still ru
     ["Luna.toml"] = '[package]\nname = "x"\nversion = "0.1.0"\n',
     ["a_test.lua"] = 'local test = require("@std.test")\ntest("ok", function() end)\n',
   })
-  local r = assert(process.run({ helpers.LUNA, "test" }, { cwd = dir, clear_env = true, env = { LUNA_LANG = "en" } }))
+  -- (a copy of luna beside a file named `cache`: its own cache directory cannot be made, as in a read-only
+  -- installation, and the empty environment has no other place)
+  local bin = assert(fs.temp_dir())
+  local copy = bin .. "/" .. helpers.LUNA:match("[^/\\]*$")
+  assert(fs.copy(helpers.LUNA, copy))
+  assert(fs.chmod(copy, tonumber("755", 8)))
+  assert(fs.write(bin .. "/cache", "not a directory"))
+  local r = assert(process.run({ copy, "test" }, { cwd = dir, clear_env = true, env = { LUNA_LANG = "en" } }))
+  fs.remove(bin, { recursive = true })
   test.eq(r.code, 0, r.stdout .. r.stderr)
 end)

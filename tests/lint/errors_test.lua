@@ -71,7 +71,7 @@ local WITHOUT = {
 local function run(code, source)
   local path = DIR .. "/" .. code .. ".lua"
   assert(fs.write(path, source))
-  return assert(process.run({ LUNA, "run", path }, { clear_env = true, timeout = 60 }))
+  return assert(process.run({ LUNA, "run", path }, { clear_env = true, env = { LUNA_LINT = "off" }, timeout = 60 }))
 end
 
 for code, source in pairs(CASES) do
