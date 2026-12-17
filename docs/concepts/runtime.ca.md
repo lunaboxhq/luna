@@ -35,9 +35,9 @@ Un binari conté la VM, el runtime, el bytecode i només els mòduls de `@std` q
 
 | Mode | Mida en bytes | Usa-ho quan |
 |---|---|---|
-| `-O speed` (el per defecte) | 272,152 | vols el codi més ràpid |
-| `-O size` | 235,192 | distribueixes per una connexió lenta |
-| `-O debug` | 1,174,992 | depures el propi binari |
+| `-O speed` (el per defecte) | 282,488 | vols el codi més ràpid |
+| `-O size` | 245,400 | distribueixes per una connexió lenta |
+| `-O debug` | 1,228,568 | depures el propi binari |
 
 Les mides provenen d'un projecte amb un `print` i un mòdul. Un programa que fa servir més mòduls de `@std` és més gran. L'informe de compilació llista els mòduls que inclou.
 

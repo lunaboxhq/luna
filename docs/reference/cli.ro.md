@@ -13,6 +13,7 @@ Această pagină listează fiecare comandă și fiecare opțiune a lui `luna`. F
 |---|---|
 | `run` | Rulează un script Lua, sau intrarea proiectului. |
 | `build` | Compilează un program, sau proiectul, în executabile statice. |
+| `graph` | Arată cum se îmbină modulele unui program: un arbore, o imagine, DOT sau JSON. |
 | `test` | Rulează testele scrise cu [`@std.test`]. |
 | `init` | Creează un proiect cu `Luna.toml`, `src/` și `tests/`. |
 | `task` | Rulează sarcinile din tabelul `[tasks]` al proiectului. |
@@ -22,13 +23,15 @@ Această pagină listează fiecare comandă și fiecare opțiune a lui `luna`. F
 | `fmt` | Formatează codul Lua în stilul luna. |
 | `lsp` | Servește un editor cu LuaLS, lint-urile luna și stilul luna. |
 | `doc` | Compilează site-ul de documentație al unui proiect, sau arată un nume. |
+| `repl` | Pornește REPL-ul: Lua pe care o scrii, cu rezultatele afișate. |
+| `bridge` | Rulează luna lângă un motor care încorporează Lua. |
 | `version` | Afișează versiunea. `-V` și `--version` fac același lucru. |
 | `completion` | Afișează un script de completare pentru `bash`, `zsh` sau `fish`. |
 | `help` | Afișează ajutorul unei comenzi: `luna help run` afișează același text ca `luna run --help`. |
 
-Uneltele integrate `cc`, `c++`, `ar`, `ranlib`, `objcopy`, `strip`, `nm` și `readelf` sunt și ele comenzi. Iau argumentele uneltelor LLVM pe care le înlocuiesc. Vezi [Compilează C cu luna cc](../guides/native.md).
+Uneltele de înlocuire `cc`, `c++`, `ar`, `ranlib`, `objcopy`, `strip`, `nm`, `readelf` și `dlltool` sunt și ele comenzi. Ele primesc argumentele uneltelor LLVM pe care le înlocuiesc. Vezi [Compilează C cu luna cc](../guides/native.md).
 
-`luna --explain <code>` explică un cod de eroare, de avertisment sau de lint. Vezi [Coduri de eroare și lint](codes.md). `luna --tour` servește documentația proprie a lui luna, ghidurile și referința lui `@std`, pe `localhost`. `luna --llms` afișează pe stdout un ghid pentru agenții de programare cu AI: cum se folosește luna, unde e documentația lui și lista modulelor `@std`.
+`luna -e <code>` rulează cod Lua din linia de comandă, iar `luna -` rulează programul de pe intrarea standard. `luna --explain <code>` explică un cod de eroare, de avertisment sau de lint. Vezi [Coduri de eroare și lint](codes.md). `luna --tour` servește documentația proprie a lunii, ghidurile și referința `@std`, pe `localhost`. `luna --llms` afișează pe ieșirea standard un ghid pentru agenții de programare cu AI: cum se folosește luna, unde este documentația ei și lista modulelor `@std`.
 
 ## Coduri de ieșire
 
@@ -56,7 +59,8 @@ Run a Lua script, or the project's entry
 Usage: luna run [options] [file] [args...]
 
 Arguments:
-  file  the script (default: the project's entry)
+  file  the script, or - for a program on standard input (default: the project's
+        entry)
   args  the script's arguments (in `arg` and `...`)
 
 Options:
@@ -69,12 +73,15 @@ Options:
   --no-lint           when the program fails, do not ask the linter about the
                       error
   --no-prompt         never ask for a permission: refuse it
+  --offline           never use the network (an error for what must be fetched)
   --watch             restart it when a file it loaded (or Luna.toml) changes
   -h, --help          show this help
 
 Examples:
   # a script and its arguments
   luna run app.lua --port 8080
+  # a program on standard input, as luna -
+  echo 'print(1)' | luna run -
   # the project's entry, restarted on changes
   luna run --watch
 ```
@@ -97,6 +104,8 @@ Options:
   --allow-run <a,b>                  programs build.lua may run; bare: any
   --no-lint                          do not lint the program before compiling it
   --no-prompt                        never ask for a permission: refuse it
+  --offline                          never use the network (an error for what
+                                     must be fetched)
   -O, --optimize <speed|size|debug>  what to optimize for (default: speed)
   -o, --output <path>                output binary (default: dist/<name> in a
                                      project, the input without .lua in the
@@ -127,6 +136,55 @@ and the options override them.
 
 Opțiunile `--allow-net`, `--allow-run`, `--allow-env`, `--allow-read`, `-A` și `--no-prompt` dau permisiuni scriptului de compilare al proiectului, în `luna build`, `luna run` și `luna test`. Vezi [Rulează cod înainte de compilare](../guides/build-script.md).
 
+## `luna graph`
+
+```text
+Show how a program's modules fit: a tree, an image, DOT or JSON
+
+Usage: luna graph [options] [entry]
+
+Arguments:
+  entry  the program's entry (default: the project's)
+
+Options:
+  --deps                                        the packages of Luna.lock, not
+                                                the modules
+  --depth <int>                                 cut the tree at N levels
+  --focus <module>                              only what a module depends on
+                                                and what uses it
+  --format <tree|grouped|dot|json|svg|treemap>  tree (default), grouped, dot,
+                                                json, svg or treemap (what each
+                                                module adds)
+  --layout <down|right|radial>                  for svg: down (default), right
+                                                or radial
+  -O, --optimize <speed|size|debug>             for --sizes: what to optimize
+                                                for (default: speed)
+  -o, --output <path>                           write there (default: standard
+                                                output)
+  --sizes                                       what each module adds to a
+                                                binary, and what removing it
+                                                saves
+  --std                                         expand @std: its modules,
+                                                internal parts and native cores
+  --style <box|dot>                             for svg: box (default) or dot
+  -t, --target <target>                         for --sizes: os/arch (default:
+                                                the host)
+  -h, --help                                    show this help
+
+Examples:
+  # the project's modules as a tree
+  luna graph
+  # what each module, @std's too, adds to a binary
+  luna graph --sizes --std
+  # a picture of the modules
+  luna graph --format svg -o modules.svg
+
+The graph comes from the literal requires luna build finds on bytecode; nothing
+is run.
+```
+
+Vezi [Vezi cum se îmbină modulele](../guides/graph.md).
+
 ## `luna test`
 
 ```text
@@ -151,6 +209,7 @@ Options:
   -j, --jobs <int>    files in parallel (default: [test] jobs, or the cores)
   --no-lint           do not ask the linter about the failures
   --no-prompt         never ask for a permission: refuse it
+  --offline           never use the network (an error for what must be fetched)
   --timeout <s>       kill a file after this many seconds, 0 = never (default:
                       [test] timeout, or 60)
   --update-snapshots  rewrite the snapshots (test.snapshot) that differ
@@ -237,7 +296,7 @@ Examples:
   luna add github.com/ana/strings@4f1c0de
 ```
 
-`luna add` numește fiecare dependență (`<gazdă>/<cale>`, calea unui depozit git), o scrie în `[dependencies]`, o rezolvă cu ce fixează `Luna.lock`, descarcă și verifică fișierele după hash și scrie `Luna.lock` și `.luna/deps/`. Afișează `+` pentru un pachet adăugat, `~` pentru unul schimbat și `-` pentru unul eliminat. În afara unui proiect eșuează cu `E0607`. Vezi [Folosește bibliotecile altora](../guides/dependencies.md).
+`luna add` numește fiecare dependență (`<host>/<path>`, calea unui depozit git), o scrie în `[dependencies]`, o rezolvă cu ce fixează `Luna.lock`, descarcă fișierele și le verifică hash-ul, apoi scrie `Luna.lock` și `.luna/deps/`. Afișează o linie `✓ added` pentru fiecare pachet, o linie `✓ Luna.lock` și o linie de încheiere care listează pachetele cu versiunile lor. În afara unui proiect eșuează cu `E0607`. Vezi [Folosește bibliotecile altora](../guides/dependencies.md).
 
 ## `luna tidy`
 
@@ -397,6 +456,41 @@ A name is the project's, then @std's; it needs a project. Files and @std work
 anywhere. See internals/specs/luna-doc.md.
 ```
 
+## `luna repl`
+
+```text
+Start the REPL: Lua you type, with its results shown
+
+Usage: luna repl [options]
+
+Options:
+  -q, --quiet          no welcome and no goodbye
+  --timeout <seconds>  stop an entry after this many seconds (default: no limit)
+  -h, --help           show this help
+```
+
+Într-un terminal, `luna` fără comandă pornește același REPL. Printr-un pipe, citește câte o intrare pe linie. Vezi [Încearcă cod în REPL](../guides/repl.md).
+
+## `luna bridge`
+
+```text
+Run luna beside an engine that embeds Lua
+
+Usage: luna bridge <command> [options]
+
+Commands:
+  init         Write the SDK into an engine's project
+  serve        Run the host for the project in the current directory
+  add          Add luna-side libraries to the bridge's project (luna add)
+  bundle       Build a luna binary that holds only what the bridge uses
+  help         Show the help of a command
+
+Options:
+  -h, --help  show this help
+```
+
+Fiecare comandă are propriul ajutor: `luna bridge init --help`, `serve`, `add` și `bundle`. Vezi [Folosește luna în LÖVE, Cuberite și alte motoare](../guides/bridge.md).
+
 ## `luna version`
 
 ```text
@@ -405,6 +499,7 @@ Show the version (also -V, --version)
 Usage: luna version [options]
 
 Options:
+  --verbose   print every field of the build: commit, Lua, LLVM, target
   -h, --help  show this help
 ```
 

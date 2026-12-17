@@ -5,7 +5,7 @@ order: 20
 
 # Luna.toml
 
-`Luna.toml` marchează un proiect. Luna îl citește din cel mai apropiat director care îl conține, întâi directorul curent și apoi fiecare director părinte. Fișierul are șapte tabele: `[package]`, `[build]`, `[test]`, `[tasks]`, `[lint]`, `[fmt]` și `[doc]`. Fiecare tabel și fiecare cheie sunt opționale, în afară de `[package]`, cu `name` și `version`. Tabelele și cheile necunoscute sunt erori.
+`Luna.toml` marchează un proiect. Luna îl citește din cel mai apropiat director care îl conține, întâi directorul curent, apoi fiecare director părinte. Fișierul are nouă tabele: `[package]`, `[build]`, `[test]`, `[tasks]`, `[dependencies]`, `[lint]`, `[bridge]`, `[fmt]` și `[doc]`. Fiecare tabel și fiecare cheie sunt opționale, cu excepția lui `[package]` și a cheilor `name` și `version` din el. Tabelele și cheile necunoscute sunt erori.
 
 Un fișier complet, cu valorile implicite scrise:
 
@@ -124,6 +124,17 @@ L3005 = "allow"
 ```
 
 Linia de comandă schimbă aceste niveluri pentru o singură rulare: `-W`, `-A` și `-D` în [Verifică-ți codul](../guides/lint.md).
+
+## `[bridge]`
+
+Setările lui `luna bridge`, care rulează luna lângă un motor care încorporează Lua. `luna bridge init` scrie tabelul.
+
+| Cheie | Tip | Implicit | Înseamnă |
+|---|---|---|---|
+| `std` | listă de șiruri | `[]` | Modulele `@std` pe care `luna bridge bundle` le adaugă la cele pe care le găsește în scripturi. |
+| `modules` | cale | `bridge` | Directorul modulelor din partea lunii. |
+
+Vezi [Folosește luna în LÖVE, Cuberite și alte motoare](../guides/bridge.md).
 
 ## `[fmt]`
 

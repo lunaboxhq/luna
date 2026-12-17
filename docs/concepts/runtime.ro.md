@@ -35,9 +35,9 @@ Un binar conține mașina virtuală, runtime-ul, bytecode-ul și doar modulele `
 
 | Mod | Dimensiune în octeți | Folosește-l când |
 |---|---|---|
-| `-O speed` (implicit) | 272,152 | vrei cel mai rapid cod |
-| `-O size` | 235,192 | trimiți printr-o conexiune lentă |
-| `-O debug` | 1,174,992 | depanezi chiar binarul |
+| `-O speed` (implicit) | 282,488 | vrei cel mai rapid cod |
+| `-O size` | 245,400 | trimiți printr-o conexiune lentă |
+| `-O debug` | 1,228,568 | depanezi chiar binarul |
 
 Dimensiunile vin de la un proiect cu un `print` și un modul. Un program care folosește mai multe module `@std` este mai mare. Raportul de compilare listează modulele incluse.
 

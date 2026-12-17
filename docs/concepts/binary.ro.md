@@ -5,7 +5,7 @@ order: 10
 
 # Un singur binar
 
-Luna este un singur executabil. Conține mașina virtuală Lua 5.1, biblioteca standard, linia de comandă și un compilator complet C și C++. Compilatorul este Clang, cu LLVM pentru generarea codului și LLD pentru linkare. Fișierul are aproximativ 257 MiB, iar cea mai mare parte este compilatorul.
+Luna este un singur executabil. Conține mașina virtuală Lua 5.1, biblioteca standard, linia de comandă și un compilator complet C și C++. Compilatorul este Clang, cu LLVM pentru generarea codului și LLD pentru linkare. Fișierul are aproximativ 250 MiB, iar cea mai mare parte este compilatorul.
 
 Luna este compilată în două straturi. Stratul din față este C și Lua: mașina virtuală, modulele `@std` și comenzile. Stratul din spate este C++: compilatorul, compilat o singură dată din surse fixate. Cele două straturi comunică printr-o interfață C mică, care transmite liste simple de argumente. Niciun tip C++ nu trece prin ea.
 

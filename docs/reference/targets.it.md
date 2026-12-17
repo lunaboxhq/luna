@@ -9,7 +9,7 @@ Un target è il sistema operativo e la CPU su cui gira un binario. `luna build` 
 
 ## Target supportati
 
-Luna compila eseguibili statici per Linux con la libreria C musl. Oggi funzionano tre CPU:
+Luna compila eseguibili statici per sei target, da Linux, macOS o Windows. Quelli per Linux usano la libreria C musl:
 
 | Scrivi | Triplo | CPU |
 |---|---|---|
@@ -22,7 +22,18 @@ Luna compila eseguibili statici per Linux con la libreria C musl. Oggi funzionan
 
 Ogni forma indica lo stesso target. La prima forma, `os/arch`, è quella da usare. Un nome di CPU da solo, come `arm64`, significa Linux. Sono accettati anche i tripli `aarch64-linux-musl` e `x86_64-unknown-linux-musl`; qualsiasi altro ambiente diverso da `musl` viene rifiutato.
 
-I programmi per Windows e macOS si compilano da Linux. Non tutti i moduli `@std` vi funzionano ancora: un programma che ne richiede uno che non funziona viene rifiutato con `E0413`, e `internals/specs/release-pipeline.md` li elenca. Il binario Windows è statico sulla UCRT; quello macOS è dinamico solo su libSystem.
+Ogni host compila per ogni target, e i bundle con la libreria C, i suoi header e le librerie di runtime di ogni target arrivano con luna. Ogni modulo di `@std` è disponibile per ogni target. Se un sistema non potesse far girare un modulo, `luna build` rifiuterebbe il programma con `E0413`, mai a tempo di esecuzione; oggi non ne viene rifiutato nessuno. Il binario Windows è statico sull'UCRT; quello macOS è dinamico solo su libSystem.
+
+## Che cosa cambia da sistema a sistema
+
+I programmi si comportano allo stesso modo ovunque, tranne per ciò che il sistema stesso non ha:
+
+- **Windows** non ha link simbolici (`fs.symlink` risponde `unsupported`) né modalità POSIX. Non ha `USR1` né `USR2`, e un processo termina con un codice di uscita, mai con un segnale, quindi un processo figlio non può intercettare `TERM`. Un programma non può passare descrittori a un altro, quindi i server di `@std.http` con `workers` non girano. I socket Unix sono solo flussi. NTFS non distingue maiuscole e minuscole.
+- **macOS** ha un `fs.watch` a interrogazione, e nel suo target solo i builtin di compiler-rt: niente runtime per sanitizer, coverage, profilazione o safe-stack. Non ha socket Unix astratti, e il volume APFS predefinito non distingue maiuscole e minuscole.
+- **Linux su riscv64** non ha il runtime safe-stack.
+- **C++** (`luna c++`) non è ancora disponibile per i target Windows e macOS: non hanno il bundle di libc++. Il C invece sì.
+
+Questi limiti appartengono al sistema del target. Sono elencati nelle note della [release 0.2.0](https://github.com/wux4an/luna/releases/tag/v0.2.0).
 
 ## Target che luna rifiuta
 
@@ -33,7 +44,7 @@ Luna rifiuta con un codice di errore un target che non sa ancora compilare. I co
 | `wasm`, `wasi`, `freebsd`, `windows/arm64` | `E0403`: il sistema operativo non è ancora supportato. |
 | `linux/arm`, `linux/x86` | `E0403`: il formato del bytecode Lua è diverso da quello dell'host (32 bit). |
 
-Luna scrive bytecode Lua 5.1, e la sua dimensione e l'ordine dei byte devono corrispondere a quelli del target. I tre target qui sopra condividono il formato a 64 bit little-endian dell'host, quindi lo stesso bytecode gira su tutti e tre.
+Luna scrive bytecode Lua 5.1, e la sua dimensione e l'ordine dei byte devono corrispondere a quelli del target. I target qui sopra condividono il formato 64 bit little-endian dell'host, quindi lo stesso bytecode gira su tutti.
 
 ## Modalità di ottimizzazione
 
@@ -49,7 +60,7 @@ Nessuna modalità rimuove le informazioni di riga del codice Lua, quindi un trac
 
 ## Dimensioni di un hello world
 
-Misurato con questa versione di luna su `linux/amd64`, un programma che chiama `print` occupa circa 265 KiB con `-O speed`, circa 230 KiB con `-O size` e circa 1.1 MiB con `-O debug`. Le dimensioni cambiano con la versione di luna. Vedi [Rendere un binario più piccolo](../guides/size.md).
+Misurato con questa versione di luna su `linux/amd64`, un programma che chiama `print` occupa circa 275 KiB con `-O speed`, circa 239 KiB con `-O size` e circa 1.2 MiB con `-O debug`. Le dimensioni cambiano con la versione di luna. Vedi [Rendere un binario più piccolo](../guides/size.md).
 
 ## Vedi anche
 

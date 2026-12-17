@@ -35,9 +35,9 @@ A binary holds the VM, the runtime, the bytecode and only the `@std` modules the
 
 | Mode | Size in bytes | Use it when |
 |---|---|---|
-| `-O speed` (the default) | 272,152 | you want the fastest code |
-| `-O size` | 235,192 | you ship over a slow link |
-| `-O debug` | 1,174,992 | you debug the binary itself |
+| `-O speed` (the default) | 282,488 | you want the fastest code |
+| `-O size` | 245,400 | you ship over a slow link |
+| `-O debug` | 1,228,568 | you debug the binary itself |
 
 The sizes come from one project with a `print` and a module. A program that uses more `@std` modules is larger. The build report lists the modules it includes.
 

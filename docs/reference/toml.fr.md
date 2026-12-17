@@ -5,7 +5,7 @@ order: 20
 
 # Luna.toml
 
-`Luna.toml` marque un projet. Luna le lit dans le dossier le plus proche qui en contient un, d'abord le dossier courant, puis chaque dossier parent. Le fichier a sept tables : `[package]`, `[build]`, `[test]`, `[tasks]`, `[lint]`, `[fmt]` et `[doc]`. Chaque table et chaque clé sont facultatives, sauf `[package]`, son `name` et sa `version`. Les tables et les clés inconnues sont des erreurs.
+`Luna.toml` marque un projet. Luna le lit dans le dossier le plus proche qui en contient un : le dossier courant d'abord, puis chacun de ses parents. Le fichier a neuf tables : `[package]`, `[build]`, `[test]`, `[tasks]`, `[dependencies]`, `[lint]`, `[bridge]`, `[fmt]` et `[doc]`. Chaque table et chaque clé sont facultatives, sauf `[package]`, son `name` et sa `version`. Les tables et les clés inconnues sont des erreurs.
 
 Un fichier complet avec les valeurs par défaut écrites :
 
@@ -124,6 +124,17 @@ L3005 = "allow"
 ```
 
 La ligne de commande change ces niveaux pour une seule exécution : `-W`, `-A` et `-D` dans [Vérifier votre code](../guides/lint.md).
+
+## `[bridge]`
+
+Réglages de `luna bridge`, qui fait tourner luna à côté d'un moteur qui embarque Lua. `luna bridge init` écrit la table.
+
+| Clé | Type | Par défaut | Signification |
+|---|---|---|---|
+| `std` | liste de chaînes | `[]` | Modules `@std` que `luna bridge bundle` ajoute à ceux qu'il trouve dans les scripts. |
+| `modules` | chemin | `bridge` | Le dossier des modules côté luna. |
+
+Voir [Utiliser luna dans LÖVE, Cuberite et d'autres moteurs](../guides/bridge.md).
 
 ## `[fmt]`
 

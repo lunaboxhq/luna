@@ -9,7 +9,7 @@ Une cible est le système d'exploitation et le processeur sur lesquels un binair
 
 ## Cibles prises en charge
 
-Luna compile des exécutables statiques pour Linux avec la bibliothèque C musl. Trois processeurs fonctionnent aujourd'hui :
+Luna compile des exécutables statiques pour six cibles, depuis Linux, macOS ou Windows. Les cibles Linux utilisent la bibliothèque C musl :
 
 | Vous écrivez | Triplet | Processeur |
 |---|---|---|
@@ -22,7 +22,18 @@ Luna compile des exécutables statiques pour Linux avec la bibliothèque C musl.
 
 Chaque forme désigne la même cible. La première forme, `os/arch`, est celle à utiliser. Un simple nom de processeur, comme `arm64`, désigne Linux. Les triplets `aarch64-linux-musl` et `x86_64-unknown-linux-musl` sont aussi acceptés ; tout autre environnement que `musl` est refusé.
 
-Les programmes Windows et macOS sont compilés depuis Linux. Tous les modules `@std` n'y fonctionnent pas encore : un programme qui en exige un qui ne fonctionne pas est refusé avec `E0413`, et `internals/specs/release-pipeline.md` les liste. Le binaire Windows est statique sur l'UCRT ; celui de macOS n'est dynamique que sur libSystem.
+Toute machine compile pour toute cible, et les bundles avec la bibliothèque C, ses en-têtes et les bibliothèques d'exécution de chaque cible viennent avec luna. Chaque module `@std` est disponible pour chaque cible. Si un système ne pouvait pas faire tourner un module, `luna build` refuserait le programme avec `E0413`, jamais à l'exécution ; aucun n'est refusé aujourd'hui. Le binaire Windows est statique sur l'UCRT ; celui de macOS n'est dynamique que sur libSystem.
+
+## Ce qui diffère selon le système
+
+Les programmes se comportent de la même façon partout, sauf pour ce que le système lui-même n'a pas :
+
+- **Windows** n'a pas de liens symboliques (`fs.symlink` répond `unsupported`) ni de modes POSIX. Il n'a ni `USR1` ni `USR2`, et un processus se termine par un code de sortie, jamais par un signal, donc un processus fils ne peut pas intercepter `TERM`. Un programme ne peut pas transmettre des descripteurs à un autre, donc les serveurs de `@std.http` avec `workers` ne fonctionnent pas. Les sockets Unix ne sont que des flux. NTFS ne distingue pas les majuscules des minuscules.
+- **macOS** a un `fs.watch` par scrutation (polling), et seulement les primitives (builtins) de compiler-rt dans sa cible : ni runtime de sanitizer, de couverture, de profilage ni de safe-stack. Il n'a pas de sockets Unix abstraites, et le volume APFS par défaut ne distingue pas les majuscules des minuscules.
+- **Linux sur riscv64** n'a pas de runtime safe-stack.
+- **C++** (`luna c++`) n'est pas encore disponible pour les cibles Windows et macOS : elles n'ont pas de bundle libc++. Le C, lui, l'est.
+
+Ces limites appartiennent au système cible. Elles sont listées dans les notes de [la version 0.2.0](https://github.com/wux4an/luna/releases/tag/v0.2.0).
 
 ## Cibles que luna refuse
 
@@ -33,7 +44,7 @@ Luna refuse une cible qu'il ne compile pas encore, avec un code d'erreur. Les co
 | `wasm`, `wasi`, `freebsd`, `windows/arm64` | `E0403` : le système d'exploitation n'est pas encore pris en charge. |
 | `linux/arm`, `linux/x86` | `E0403` : le format du bytecode Lua diffère de celui de l'hôte (32 bits). |
 
-Luna écrit du bytecode Lua 5.1, et sa taille ainsi que son ordre des octets doivent correspondre à ceux de la cible. Les trois cibles ci-dessus partagent le format 64 bits à octets de poids faible de l'hôte, donc le même bytecode tourne sur les trois.
+Luna écrit du bytecode Lua 5.1, dont la taille et l'ordre des octets doivent correspondre à ceux de la cible. Les cibles ci-dessus partagent le format 64 bits à petit-boutiste (little-endian) de l'hôte, donc le même bytecode tourne sur toutes.
 
 ## Modes d'optimisation
 
@@ -49,7 +60,7 @@ Aucun mode ne retire les informations de ligne du code Lua, donc une trace d'app
 
 ## Tailles d'un programme Hello world
 
-Mesuré avec cette version de luna sur `linux/amd64`, un programme qui appelle `print` fait environ 265 KiB avec `-O speed`, environ 230 KiB avec `-O size` et environ 1,1 MiB avec `-O debug`. Les tailles changent avec la version de luna. Voir [Rendre un binaire plus petit](../guides/size.md).
+Mesuré avec cette version de luna sur `linux/amd64`, un programme qui appelle `print` fait environ 275 KiB avec `-O speed`, environ 239 KiB avec `-O size` et environ 1,2 MiB avec `-O debug`. Les tailles changent avec la version de luna. Voir [Rendre un binaire plus petit](../guides/size.md).
 
 ## Voir aussi
 

@@ -5,7 +5,7 @@ order: 10
 
 # One binary
 
-Luna is one executable. It holds the Lua 5.1 virtual machine, the standard library, the command line and a complete C and C++ compiler. The compiler is Clang, with LLVM for code generation and LLD for linking. The file is about 257 MiB, and most of that is the compiler.
+Luna is one executable. It holds the Lua 5.1 virtual machine, the standard library, the command line and a complete C and C++ compiler. The compiler is Clang, with LLVM for code generation and LLD for linking. The file is about 250 MiB, and most of that is the compiler.
 
 Luna is built in two layers. The front layer is C and Lua: the VM, the `@std` modules and the commands. The back layer is C++: the compiler, built once from pinned sources. The two layers talk through a small C interface that passes plain argument lists. No C++ type crosses it.
 

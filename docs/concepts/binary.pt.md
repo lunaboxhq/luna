@@ -5,7 +5,7 @@ order: 10
 
 # Um binário
 
-O luna é um único executável. Ele contém a máquina virtual do Lua 5.1, a biblioteca padrão, a linha de comando e um compilador completo de C e C++. O compilador é o Clang, com o LLVM para gerar código e o LLD para a ligação. O arquivo tem cerca de 257 MiB, e a maior parte é o compilador.
+O luna é um único executável. Ele contém a máquina virtual do Lua 5.1, a biblioteca padrão, a linha de comando e um compilador completo de C e C++. O compilador é o Clang, com o LLVM para gerar código e o LLD para a ligação. O arquivo tem cerca de 250 MiB, e a maior parte é o compilador.
 
 O luna é construído em duas camadas. A camada da frente é em C e Lua: a VM, os módulos de `@std` e os comandos. A camada de trás é em C++: o compilador, construído uma vez a partir de fontes fixadas. As duas camadas se comunicam por uma pequena interface em C que passa listas simples de argumentos. Nenhum tipo de C++ atravessa essa interface.
 

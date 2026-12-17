@@ -5,7 +5,7 @@ order: 20
 
 # Luna.toml
 
-`Luna.toml` marca un projecte. Luna el llegeix del directori més proper que en tingui un, primer el directori actual i després cadascun dels seus pares. El fitxer té set taules: `[package]`, `[build]`, `[test]`, `[tasks]`, `[lint]`, `[fmt]` i `[doc]`. Totes les taules i totes les claus són opcionals excepte `[package]`, el seu `name` i la seva `version`. Les taules i les claus desconegudes són errors.
+`Luna.toml` marca un projecte. Luna el llegeix del directori més proper que en tingui un, primer el directori actual i després cada directori superior. El fitxer té nou taules: `[package]`, `[build]`, `[test]`, `[tasks]`, `[dependencies]`, `[lint]`, `[bridge]`, `[fmt]` i `[doc]`. Totes les taules i totes les claus són opcionals excepte `[package]`, el seu `name` i la seva `version`. Les taules i les claus desconegudes són errors.
 
 Un fitxer complet amb els valors per defecte escrits:
 
@@ -124,6 +124,17 @@ L3005 = "allow"
 ```
 
 La línia de comandes canvia aquests nivells per a una sola execució: `-W`, `-A` i `-D` a [Revisar el codi](../guides/lint.md).
+
+## `[bridge]`
+
+Paràmetres de `luna bridge`, que executa luna al costat d'un motor que incrusta Lua. `luna bridge init` escriu la taula.
+
+| Clau | Tipus | Per defecte | Significat |
+|---|---|---|---|
+| `std` | matriu de cadenes | `[]` | Mòduls de `@std` que `luna bridge bundle` afegeix als que troba als scripts. |
+| `modules` | ruta | `bridge` | El directori dels mòduls del costat de luna. |
+
+Vegeu [Fer servir luna dins de LÖVE, Cuberite i altres motors](../guides/bridge.md).
 
 ## `[fmt]`
 

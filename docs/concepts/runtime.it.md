@@ -35,9 +35,9 @@ Un binario contiene la VM, il runtime, il bytecode e solo i moduli `@std` che il
 
 | Modalità | Dimensione in byte | Usala quando |
 |---|---|---|
-| `-O speed` (default) | 272,152 | vuoi il codice più veloce |
-| `-O size` | 235,192 | distribuisci su una connessione lenta |
-| `-O debug` | 1,174,992 | fai il debug del binario stesso |
+| `-O speed` (default) | 282,488 | vuoi il codice più veloce |
+| `-O size` | 245,400 | distribuisci su una connessione lenta |
+| `-O debug` | 1,228,568 | fai il debug del binario stesso |
 
 Le dimensioni vengono da un progetto con una `print` e un modulo. Un programma che usa più moduli `@std` è più grande. Il report di compilazione elenca i moduli inclusi.
 

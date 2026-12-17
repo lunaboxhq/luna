@@ -5,15 +5,18 @@ order: 80
 
 # Targets
 
-Un target es el sistema operativo y la CPU en los que se ejecuta un binario. Lo indicas con `-t`, en la forma `os/arch`: `linux/amd64`, `linux/arm64` o `linux/rv64`. Luna traduce cada nombre al triple que usa su compilador. `amd64` significa `x86_64`, `arm64` significa `aarch64` y `rv64` significa `riscv64`. Un nombre sin sistema operativo, como `-t arm64`, significa Linux.
+Un target es la plataforma en la que corre un binario. Lo nombras con `-t`, en la forma `os/arch`: `linux/amd64`, `linux/arm64`, `linux/rv64`, `windows/amd64`, `macos/arm64` o `macos/amd64`. Luna traduce cada nombre al triple que usa su compilador. `amd64` significa `x86_64`, `arm64` significa `aarch64` y `rv64` significa `riscv64`. Un nombre sin el sistema operativo, como `-t arm64`, significa Linux.
 
 | Target | Triple | CPU |
 |---|---|---|
 | `linux/amd64` | `x86_64-linux-musl` | Intel y AMD de 64 bits |
 | `linux/arm64` | `aarch64-linux-musl` | ARM de 64 bits |
 | `linux/rv64` | `riscv64-linux-musl` | RISC-V de 64 bits |
+| `windows/amd64` | `x86_64-windows-gnu` | Intel y AMD de 64 bits, Windows |
+| `macos/arm64` | `aarch64-apple-darwin` | Apple silicon |
+| `macos/amd64` | `x86_64-apple-darwin` | Macs con Intel de 64 bits |
 
-Windows, macOS y WebAssembly están planificados. Nombrar uno ahora falla con un error. Para macOS, el error es `E0403: macos/arm64: operating system not supported yet`.
+Cualquiera de los sistemas en los que corre luna (Linux, macOS y Windows) compila para cada target de la tabla. WebAssembly todavía no está disponible. Nombrarlo falla con un error, como `E0403: wasm: operating system not supported yet`.
 
 ## Binarios de Linux estáticos
 
@@ -21,9 +24,9 @@ Cada target de Linux usa musl, una biblioteca C pequeña, y cada binario es est�
 
 ## Un bundle por target
 
-Un target necesita su bundle: la biblioteca C, sus cabeceras y las bibliotecas de runtime para esa CPU. El bundle de `x86_64` viene con la compilación por defecto. Para los demás, compila el bundle una vez. [Instala luna](../start/install.md) enumera los comandos.
+Un target necesita su bundle: la biblioteca C, sus cabeceras y las bibliotecas de runtime para esa CPU. Los bundles de todos los targets vienen con luna, en `lib/luna/targets/`, así que no instalas nada para compilar para otro target. [Instala luna](../start/install.md) explica de dónde vienen.
 
-Luna acepta solo targets de 64 bits con orden de bytes little-endian. El bytecode de Lua 5.1 depende del tamaño de sus números y del orden de bytes, así que los tres targets de Linux son los que coinciden.
+Luna acepta solo targets de 64 bits little-endian. El bytecode de Lua 5.1 depende del tamaño de sus números y del orden de los bytes, así que solo se aceptan los targets que coinciden con el formato del anfitrión.
 
 ## Binarios reproducibles
 
@@ -52,20 +55,20 @@ luna build -t linux/amd64 -t linux/arm64
 ```text
 ❯ luna build  hello 0.1.0 · speed · 2 targets
   ✓ resolve linux/amd64  lua: src/main.lua + 1 module
-  ✓ compile linux/amd64  3 objects
-  ✓ link linux/amd64     266 KB
+  ✓ compile linux/amd64  1 object
+  ✓ link linux/amd64     276 KB
   ✓ resolve linux/arm64  lua: src/main.lua + 1 module
-  ✓ compile linux/arm64  3 objects
-  ✓ link linux/arm64     270 KB
+  ✓ compile linux/arm64  1 object
+  ✓ link linux/arm64     276 KB
 ● built hello 0.1.0 in 0.7 s
-  dist/hello-linux-amd64   266 KB
-  dist/hello-linux-arm64   270 KB
+  dist/hello-linux-amd64   276 KB
+  dist/hello-linux-arm64   276 KB
 ```
 
 Con `-o`, solo puedes nombrar un target, porque un archivo no puede contener varios programas. El comando entonces se detiene con un error. [Tu primer proyecto](../start/project.md) compila un target a la vez.
 
 ## Los tamaños cambian según la CPU
 
-El mismo proyecto pequeño se compila a tamaños distintos para cada target. Medido aquí con el modo por defecto `-O speed`, el proyecto de [Tu primer proyecto](../start/project.md) da 266 KB para `linux/amd64`, 270 KB para `linux/arm64` y 221 KB para `linux/rv64`. Los modos `-O` cambian el tamaño en todos los targets, como muestra [Ejecutar y compilar](runtime.md).
+El mismo proyecto pequeño se compila a tamaños distintos para cada target. Medido aquí con el modo por defecto `-O speed`, el proyecto de [Tu primer proyecto](../start/project.md) da 276 KB para `linux/amd64`, 276 KB para `linux/arm64` y 226 KB para `linux/rv64`. Los modos `-O` cambian el tamaño en todos los targets, como muestra [Ejecutar y compilar](runtime.md).
 
 Consulta también: [Instala luna](../start/install.md) para los bundles de target, y la [referencia de targets](../reference/targets.md) para la tabla de modos `-O`.

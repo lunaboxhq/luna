@@ -5,7 +5,7 @@ order: 10
 
 # Un seul binaire
 
-Luna est un seul exécutable. Il contient la machine virtuelle Lua 5.1, la bibliothèque standard, la ligne de commande et un compilateur C et C++ complet. Le compilateur est Clang, avec LLVM pour la génération de code et LLD pour l'édition de liens. Le fichier fait environ 257 MiB, et la plus grande partie correspond au compilateur.
+Luna est un seul exécutable. Il contient la machine virtuelle Lua 5.1, la bibliothèque standard, la ligne de commande et un compilateur C et C++ complet. Le compilateur est Clang, avec LLVM pour la génération de code et LLD pour l'édition de liens. Le fichier fait environ 250 MiB, et la plus grande partie correspond au compilateur.
 
 Luna est organisé en deux couches. La couche avant est en C et en Lua : la machine virtuelle, les modules `@std` et les commandes. La couche arrière est en C++ : le compilateur, compilé une seule fois à partir de sources figées. Les deux couches communiquent par une petite interface C qui transmet de simples listes d'arguments. Aucun type C++ ne traverse cette interface.
 

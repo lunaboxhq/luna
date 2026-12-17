@@ -5,15 +5,18 @@ order: 80
 
 # Objectius
 
-Un objectiu és el sistema operatiu i la CPU on s'executa un binari. El nomenes amb `-t`, en la forma `os/arch`: `linux/amd64`, `linux/arm64` o `linux/rv64`. Luna tradueix cada nom al triple que fa servir el seu compilador. `amd64` vol dir `x86_64`, `arm64` vol dir `aarch64` i `rv64` vol dir `riscv64`. Un nom sense el SO, com `-t arm64`, vol dir Linux.
+Un objectiu és la plataforma on s'executa un binari. El nomenes amb `-t`, en la forma `os/arch`: `linux/amd64`, `linux/arm64`, `linux/rv64`, `windows/amd64`, `macos/arm64` o `macos/amd64`. Luna tradueix cada nom al triple que fa servir el seu compilador. `amd64` vol dir `x86_64`, `arm64` vol dir `aarch64` i `rv64` vol dir `riscv64`. Un nom sense sistema operatiu, com `-t arm64`, vol dir Linux.
 
 | Objectiu | Triple | CPU |
 |---|---|---|
 | `linux/amd64` | `x86_64-linux-musl` | Intel i AMD de 64 bits |
 | `linux/arm64` | `aarch64-linux-musl` | ARM de 64 bits |
 | `linux/rv64` | `riscv64-linux-musl` | RISC-V de 64 bits |
+| `windows/amd64` | `x86_64-windows-gnu` | Intel i AMD de 64 bits, Windows |
+| `macos/arm64` | `aarch64-apple-darwin` | Silici d'Apple |
+| `macos/amd64` | `x86_64-apple-darwin` | Macs Intel de 64 bits |
 
-Windows, macOS i WebAssembly estan previstos. Esmentar-ne un ara falla amb un error. Per a macOS, l'error és `E0403: macos/arm64: operating system not supported yet`.
+Qualsevol dels sistemes on funciona luna (Linux, macOS i Windows) compila per a tots els objectius de la taula. WebAssembly encara no està disponible. Demanar-lo falla amb un error, com `E0403: wasm: operating system not supported yet`.
 
 ## Binaris estàtics de Linux
 
@@ -21,9 +24,9 @@ Cada objectiu de Linux fa servir musl, una biblioteca de C petita, i cada binari
 
 ## Un bundle per objectiu
 
-Un objectiu necessita el seu bundle: la biblioteca de C, les seves capçaleres i les biblioteques de runtime per a aquella CPU. El bundle de `x86_64` ve amb la compilació per defecte. Per als altres, compila el bundle una vegada. [Instal·la luna](../start/install.md) enumera les ordres.
+Un objectiu necessita el seu bundle: la biblioteca de C, les seves capçaleres i les biblioteques d'execució per a aquella CPU. Els bundles de tots els objectius vénen amb luna, a `lib/luna/targets/`, així que no cal instal·lar res per compilar per a un altre objectiu. [Instal·la luna](../start/install.md) explica d'on vénen.
 
-Luna només accepta objectius de 64 bits en little-endian. El bytecode de Lua 5.1 depèn de la mida dels seus nombres i de l'ordre dels bytes, de manera que els tres objectius de Linux són els que coincideixen.
+Luna només accepta objectius de 64 bits i little-endian. El bytecode de Lua 5.1 depèn de la mida dels seus nombres i de l'ordre dels bytes, així que només s'accepten els objectius que tenen el mateix format que la màquina on es compila.
 
 ## Binaris reproduïbles
 
@@ -52,20 +55,20 @@ luna build -t linux/amd64 -t linux/arm64
 ```text
 ❯ luna build  hello 0.1.0 · speed · 2 targets
   ✓ resolve linux/amd64  lua: src/main.lua + 1 module
-  ✓ compile linux/amd64  3 objects
-  ✓ link linux/amd64     266 KB
+  ✓ compile linux/amd64  1 object
+  ✓ link linux/amd64     276 KB
   ✓ resolve linux/arm64  lua: src/main.lua + 1 module
-  ✓ compile linux/arm64  3 objects
-  ✓ link linux/arm64     270 KB
+  ✓ compile linux/arm64  1 object
+  ✓ link linux/arm64     276 KB
 ● built hello 0.1.0 in 0.7 s
-  dist/hello-linux-amd64   266 KB
-  dist/hello-linux-arm64   270 KB
+  dist/hello-linux-amd64   276 KB
+  dist/hello-linux-arm64   276 KB
 ```
 
 Amb `-o`, només pots nomenar un objectiu, perquè un sol fitxer no pot contenir diversos programes. L'ordre aleshores s'atura amb un error. [El teu primer projecte](../start/project.md) compila un objectiu alhora.
 
 ## Les mides depenen de la CPU
 
-El mateix projecte petit es compila a mides diferents per a cada objectiu. Mesurat aquí amb el mode per defecte `-O speed`, el projecte de [El teu primer projecte](../start/project.md) dona 266 KB per a `linux/amd64`, 270 KB per a `linux/arm64` i 221 KB per a `linux/rv64`. Els modes `-O` canvien la mida a cada objectiu, tal com mostra [Executar i compilar](runtime.md).
+El mateix projecte petit es compila a mides diferents per a cada objectiu. Mesurat aquí amb el mode per defecte `-O speed`, el projecte de [El teu primer projecte](../start/project.md) dona 276 KB per a `linux/amd64`, 276 KB per a `linux/arm64` i 226 KB per a `linux/rv64`. Els modes `-O` canvien la mida a cada objectiu, tal com mostra [Executar i compilar](runtime.md).
 
 Vegeu també: [Instal·la luna](../start/install.md) per als bundles d'objectius, i la [referència d'objectius](../reference/targets.md) per a la taula de modes `-O`.

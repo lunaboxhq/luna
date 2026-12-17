@@ -9,7 +9,7 @@ Un objectiu és el sistema operatiu i la CPU on s'executa un binari. `luna build
 
 ## Objectius admesos
 
-Luna compila executables estàtics per a Linux amb la biblioteca C musl. Avui funcionen tres CPUs:
+Luna compila executables estàtics per a sis objectius, des de Linux, macOS o Windows. Els de Linux fan servir la biblioteca de C musl:
 
 | Vosaltres escriviu | Triple | CPU |
 |---|---|---|
@@ -22,7 +22,18 @@ Luna compila executables estàtics per a Linux amb la biblioteca C musl. Avui fu
 
 Cada forma designa el mateix objectiu. La primera forma, `os/arch`, és la que cal usar. Un nom de CPU sol, com `arm64`, vol dir Linux. També s'accepten els triples `aarch64-linux-musl` i `x86_64-unknown-linux-musl`; qualsevol altre entorn que no sigui `musl` es rebutja.
 
-Els programes de Windows i macOS es compilen des de Linux. Encara no tots els mòduls de `@std` hi funcionen: un programa que en requereix un que no funciona es rebutja amb `E0413`, i `internals/specs/release-pipeline.md` els llista. El binari de Windows és estàtic sobre la UCRT; el de macOS només és dinàmic sobre libSystem.
+Qualsevol sistema compila per a qualsevol objectiu, i els bundles amb la biblioteca de C, les capçaleres i les biblioteques d'execució de cada objectiu vénen amb luna. Cada mòdul de `@std` està disponible per a cada objectiu. Si un sistema no pogués executar un mòdul, `luna build` rebutjaria el programa amb `E0413`, mai en temps d'execució; avui no se n'hi rebutja cap. El binari de Windows és estàtic sobre la UCRT; el de macOS és dinàmic només sobre libSystem.
+
+## Què canvia segons el sistema
+
+Els programes es comporten igual a tot arreu, excepte en allò que el mateix sistema no té:
+
+- **Windows** no té enllaços simbòlics (`fs.symlink` respon `unsupported`) ni modes de POSIX. No té `USR1` ni `USR2`, i un procés acaba amb un codi de sortida, mai amb un senyal, així que un fill no pot capturar `TERM`. Un programa no pot passar descriptors a un altre, de manera que els servidors de `@std.http` amb `workers` no funcionen. Els sockets Unix són només fluxos. NTFS no distingeix majúscules de minúscules.
+- **macOS** té un `fs.watch` per sondeig, i només els builtins de compiler-rt al seu objectiu: cap runtime de sanitizador, de cobertura, de perfil ni de safe-stack. No té sockets Unix abstractes, i el volum APFS per defecte no distingeix majúscules de minúscules.
+- **Linux a riscv64** no té runtime de safe-stack.
+- **C++** (`luna c++`) encara no està disponible per als objectius de Windows i macOS: no tenen bundle de libc++. C sí.
+
+Aquests límits són propis del sistema de l'objectiu. Estan descrits a les notes de la [versió 0.2.0](https://github.com/wux4an/luna/releases/tag/v0.2.0).
 
 ## Objectius que luna rebutja
 
@@ -33,7 +44,7 @@ Luna rebutja amb un codi d'error un objectiu que encara no compila. Els codis es
 | `wasm`, `wasi`, `freebsd`, `windows/arm64` | `E0403`: el sistema operatiu encara no és compatible. |
 | `linux/arm`, `linux/x86` | `E0403`: el format del bytecode de Lua és diferent del de la màquina (32 bits). |
 
-Luna escriu bytecode de Lua 5.1, i la seva mida i el seu ordre de bytes han de coincidir amb els de l'objectiu. Els tres objectius de dalt comparteixen el format de 64 bits i little-endian de la màquina, així que el mateix bytecode s'executa en tots tres.
+Luna writes Lua 5.1 bytecode, and its size and byte order must match the target's. The targets above share the host's 64-bit little-endian format, so the same bytecode runs on all of them.
 
 ## Modes d'optimització
 
@@ -49,7 +60,7 @@ Cap mode elimina la informació de línies del codi Lua, així que un traceback 
 
 ## Mides d'un hola món
 
-Mesurat amb aquesta versió de luna en `linux/amd64`, un programa que crida `print` ocupa uns 265 KiB amb `-O speed`, uns 230 KiB amb `-O size` i uns 1,1 MiB amb `-O debug`. Les mides canvien amb la versió de luna. Vegeu [Fer un binari més petit](../guides/size.md).
+Mesurat amb aquesta versió de luna en `linux/amd64`, un programa que crida `print` ocupa uns 275 KiB amb `-O speed`, uns 239 KiB amb `-O size` i uns 1,2 MiB amb `-O debug`. Les mides canvien amb la versió de luna. Vegeu [Fer un binari més petit](../guides/size.md).
 
 ## Vegeu també
 

@@ -35,9 +35,9 @@ Un binario contiene la máquina virtual, el runtime, el bytecode y solo los mód
 
 | Modo | Tamaño en bytes | Úsalo cuando |
 |---|---|---|
-| `-O speed` (el valor por defecto) | 272,152 | quieres el código más rápido |
-| `-O size` | 235,192 | distribuyes por un enlace lento |
-| `-O debug` | 1,174,992 | depuras el propio binario |
+| `-O speed` (el valor por defecto) | 282,488 | quieres el código más rápido |
+| `-O size` | 245,400 | distribuyes por un enlace lento |
+| `-O debug` | 1,228,568 | depuras el propio binario |
 
 Los tamaños salen de un proyecto con un `print` y un módulo. Un programa que usa más módulos de `@std` es más grande. El informe de compilación enumera los módulos que incluye.
 

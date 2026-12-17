@@ -5,15 +5,18 @@ order: 80
 
 # Targets
 
-A target is the platform that a binary runs on. You name it with `-t`, in the form `os/arch`: `linux/amd64`, `linux/arm64` or `linux/rv64`. Luna translates each name into the triple that its compiler uses. `amd64` means `x86_64`, `arm64` means `aarch64` and `rv64` means `riscv64`. A name without the OS, such as `-t arm64`, means Linux.
+A target is the platform that a binary runs on. You name it with `-t`, in the form `os/arch`: `linux/amd64`, `linux/arm64`, `linux/rv64`, `windows/amd64`, `macos/arm64` or `macos/amd64`. Luna translates each name into the triple that its compiler uses. `amd64` means `x86_64`, `arm64` means `aarch64` and `rv64` means `riscv64`. A name without the OS, such as `-t arm64`, means Linux.
 
 | Target | Triple | CPU |
 |---|---|---|
 | `linux/amd64` | `x86_64-linux-musl` | 64-bit Intel and AMD |
 | `linux/arm64` | `aarch64-linux-musl` | 64-bit ARM |
 | `linux/rv64` | `riscv64-linux-musl` | 64-bit RISC-V |
+| `windows/amd64` | `x86_64-windows-gnu` | 64-bit Intel and AMD, Windows |
+| `macos/arm64` | `aarch64-apple-darwin` | Apple silicon |
+| `macos/amd64` | `x86_64-apple-darwin` | 64-bit Intel Macs |
 
-Windows, macOS and WebAssembly are planned. Naming one now fails with an error. For macOS, the error is `E0403: macos/arm64: operating system not supported yet`.
+Any of the systems luna runs on (Linux, macOS and Windows) builds for every target in the table. WebAssembly is not available yet. Naming it fails with an error, such as `E0403: wasm: operating system not supported yet`.
 
 ## Static Linux binaries
 
@@ -21,9 +24,9 @@ Every Linux target uses musl, a small C library, and every binary is static. A b
 
 ## One bundle per target
 
-A target needs its bundle: the C library, its headers and the runtime libraries for that CPU. The bundle for `x86_64` comes with the default build. For the others, build the bundle once. [Install luna](../start/install.md) lists the commands.
+A target needs its bundle: the C library, its headers and the runtime libraries for that CPU. The bundles of every target come with luna, in `lib/luna/targets/`, so you install nothing to build for another target. [Install luna](../start/install.md) says where they come from.
 
-Luna accepts only 64-bit little-endian targets. Lua 5.1 bytecode depends on the size of its numbers and on the byte order, so the three Linux targets are the ones that match.
+Luna accepts only 64-bit little-endian targets. Lua 5.1 bytecode depends on the size of its numbers and on the byte order, so only the targets that match the host's format are accepted.
 
 ## Reproducible binaries
 
@@ -52,20 +55,20 @@ luna build -t linux/amd64 -t linux/arm64
 ```text
 ❯ luna build  hello 0.1.0 · speed · 2 targets
   ✓ resolve linux/amd64  lua: src/main.lua + 1 module
-  ✓ compile linux/amd64  3 objects
-  ✓ link linux/amd64     266 KB
+  ✓ compile linux/amd64  1 object
+  ✓ link linux/amd64     276 KB
   ✓ resolve linux/arm64  lua: src/main.lua + 1 module
-  ✓ compile linux/arm64  3 objects
-  ✓ link linux/arm64     270 KB
+  ✓ compile linux/arm64  1 object
+  ✓ link linux/arm64     276 KB
 ● built hello 0.1.0 in 0.7 s
-  dist/hello-linux-amd64   266 KB
-  dist/hello-linux-arm64   270 KB
+  dist/hello-linux-amd64   276 KB
+  dist/hello-linux-arm64   276 KB
 ```
 
 With `-o`, you can name one target only, because one file cannot hold several programs. The command then stops with an error. [Your first project](../start/project.md) builds one target at a time.
 
 ## Sizes differ by CPU
 
-The same small project builds to different sizes for each target. Measured here with the default `-O speed` mode, the project from [Your first project](../start/project.md) gives 266 KB for `linux/amd64`, 270 KB for `linux/arm64` and 221 KB for `linux/rv64`. The `-O` modes change the size on every target, as [Run and build](runtime.md) shows.
+The same small project builds to different sizes for each target. Measured here with the default `-O speed` mode, the project from [Your first project](../start/project.md) gives 276 KB for `linux/amd64`, 276 KB for `linux/arm64` and 226 KB for `linux/rv64`. The `-O` modes change the size on every target, as [Run and build](runtime.md) shows.
 
 See also: [Install luna](../start/install.md) for the target bundles, and the [reference of targets](../reference/targets.md) for the table of `-O` modes.

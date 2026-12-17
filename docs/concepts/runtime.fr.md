@@ -35,9 +35,9 @@ Un binaire contient la machine virtuelle, le runtime, le bytecode et seulement l
 
 | Mode | Taille en octets | Utilisez-le quand |
 |---|---|---|
-| `-O speed` (par défaut) | 272,152 | vous voulez le code le plus rapide |
-| `-O size` | 235,192 | vous livrez sur une liaison lente |
-| `-O debug` | 1,174,992 | vous déboguez le binaire lui-même |
+| `-O speed` (par défaut) | 282,488 | vous voulez le code le plus rapide |
+| `-O size` | 245,400 | vous livrez sur une liaison lente |
+| `-O debug` | 1,228,568 | vous déboguez le binaire lui-même |
 
 Les tailles viennent d'un même projet avec un `print` et un module. Un programme qui utilise davantage de modules `@std` est plus gros. Le rapport de construction liste les modules inclus.
 

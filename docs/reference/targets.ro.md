@@ -9,7 +9,7 @@ O țintă este sistemul de operare și procesorul pe care rulează un binar. `lu
 
 ## Ținte suportate
 
-Luna compilează executabile statice pentru Linux, cu biblioteca C musl. Trei procesoare funcționează astăzi:
+Luna compilează executabile statice pentru șase ținte, de pe Linux, macOS sau Windows. Cele pentru Linux folosesc biblioteca C musl:
 
 | Tu scrii | Triplet | Procesor |
 |---|---|---|
@@ -22,7 +22,18 @@ Luna compilează executabile statice pentru Linux, cu biblioteca C musl. Trei pr
 
 Fiecare formă numește aceeași țintă. Prima formă, `os/arch`, este cea de folosit. Un nume simplu de procesor, de exemplu `arm64`, înseamnă Linux. Triplele `aarch64-linux-musl` și `x86_64-unknown-linux-musl` sunt și ele acceptate; orice alt mediu decât `musl` este refuzat.
 
-Programele pentru Windows și macOS se compilează din Linux. Nu toate modulele `@std` funcționează încă acolo: un program care cere unul care nu funcționează este refuzat cu `E0413`, iar `internals/specs/release-pipeline.md` le listează. Binarul Windows este static peste UCRT; cel macOS este dinamic doar peste libSystem.
+Orice gazdă compilează pentru orice țintă, iar bundle-urile cu biblioteca C, anteturile ei și bibliotecile de rulare ale fiecărei ținte vin odată cu luna. Fiecare modul `@std` este disponibil pentru fiecare țintă. Dacă un sistem nu ar putea rula un modul, `luna build` ar refuza programul cu `E0413`, niciodată în timpul rulării; astăzi nu refuză niciunul. Binarul Windows este static peste UCRT; cel macOS este dinamic doar peste libSystem.
+
+## Ce diferă de la un sistem la altul
+
+Programele se comportă la fel peste tot, în afară de ce nu are sistemul însuși:
+
+- **Windows** nu are legături simbolice (`fs.symlink` răspunde `unsupported`) și nici moduri POSIX. Nu are `USR1` și `USR2`, iar un proces se termină cu un cod de ieșire, niciodată cu un semnal, deci un copil nu poate prinde `TERM`. Un program nu poate trimite descriptori altui program, deci serverele `@std.http` cu `workers` nu rulează. Socketurile Unix sunt doar fluxuri. NTFS nu face diferență între majuscule și minuscule.
+- **macOS** are un `fs.watch` care sondează și doar funcțiile integrate din compiler-rt pentru ținta sa: fără bibliotecile de rulare pentru sanitizere, acoperire, profilare sau stivă sigură. Nu are socketuri Unix abstracte, iar volumul APFS implicit nu face diferență între majuscule și minuscule.
+- **Linux pe riscv64** nu are bibliotecă de rulare pentru stivă sigură.
+- **C++** (`luna c++`) nu este disponibil încă pentru țintele Windows și macOS: nu au bundle cu libc++. C este disponibil.
+
+Aceste limite țin de sistemul țintă. Sunt listate în notele [versiunii 0.2.0](https://github.com/wux4an/luna/releases/tag/v0.2.0).
 
 ## Ținte pe care luna le refuză
 
@@ -33,7 +44,7 @@ Luna refuză o țintă pe care nu o compilează încă, cu un cod de eroare. Cod
 | `wasm`, `wasi`, `freebsd`, `windows/arm64` | `E0403`: sistemul de operare nu este încă suportat. |
 | `linux/arm`, `linux/x86` | `E0403`: formatul de bytecode Lua diferă de cel al gazdei (32 de biți). |
 
-Luna scrie bytecode Lua 5.1, iar dimensiunea și ordinea octeților lui trebuie să se potrivească cu ale țintei. Cele trei ținte de mai sus au același format al gazdei, 64 de biți little-endian, deci același bytecode rulează pe toate.
+Luna scrie bytecode Lua 5.1, iar dimensiunea și ordinea octeților lui trebuie să fie cele ale țintei. Țintele de mai sus au formatul gazdei, pe 64 de biți, cu octeți în ordine little-endian, deci același bytecode rulează pe toate.
 
 ## Moduri de optimizare
 
@@ -49,7 +60,7 @@ Niciun mod nu elimină informația de linie a codului Lua, deci un traceback ara
 
 ## Dimensiuni ale unui hello world
 
-Măsurat cu această versiune de luna pe `linux/amd64`, un program care apelează `print` are aproximativ 265 KiB cu `-O speed`, aproximativ 230 KiB cu `-O size` și aproximativ 1.1 MiB cu `-O debug`. Dimensiunile se schimbă odată cu versiunea lui luna. Vezi [Fă un binar mai mic](../guides/size.md).
+Măsurat cu această versiune de luna pe `linux/amd64`, un program care apelează `print` are aproximativ 275 KiB cu `-O speed`, aproximativ 239 KiB cu `-O size` și aproximativ 1.2 MiB cu `-O debug`. Dimensiunile se schimbă odată cu versiunea lui luna. Vezi [Fă un binar mai mic](../guides/size.md).
 
 ## Vezi și
 

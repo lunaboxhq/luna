@@ -13,6 +13,7 @@ Esta página lista todos os comandos e flags do `luna`. Cada bloco é o texto qu
 |---|---|
 | `run` | Roda um script Lua, ou a entrada do projeto. |
 | `build` | Compila um programa, ou o projeto, em executáveis estáticos. |
+| `graph` | Mostra como os módulos de um programa se encaixam: uma árvore, uma imagem, DOT ou JSON. |
 | `test` | Roda os testes escritos com [`@std.test`]. |
 | `init` | Cria um projeto com `Luna.toml`, `src/` e `tests/`. |
 | `task` | Executa as tarefas da tabela `[tasks]` do projeto. |
@@ -22,13 +23,15 @@ Esta página lista todos os comandos e flags do `luna`. Cada bloco é o texto qu
 | `fmt` | Formata o código Lua no estilo do luna. |
 | `lsp` | Atende um editor com o LuaLS, os lints e o estilo do luna. |
 | `doc` | Gera o site de documentação de um projeto, ou mostra um nome. |
+| `repl` | Inicia o REPL: Lua que você digita, com os resultados exibidos. |
+| `bridge` | Roda o luna ao lado de um motor que embute Lua. |
 | `version` | Mostra a versão. `-V` e `--version` fazem o mesmo. |
 | `completion` | Imprime um script de autocompletar para `bash`, `zsh` ou `fish`. |
 | `help` | Mostra a ajuda de um comando: `luna help run` imprime o mesmo texto que `luna run --help`. |
 
-As ferramentas de substituição `cc`, `c++`, `ar`, `ranlib`, `objcopy`, `strip`, `nm` e `readelf` também são comandos. Elas aceitam os argumentos das ferramentas LLVM que substituem. Veja [Compile C com luna cc](../guides/native.md).
+As ferramentas drop-in `cc`, `c++`, `ar`, `ranlib`, `objcopy`, `strip`, `nm`, `readelf` e `dlltool` também são comandos. Elas recebem os argumentos das ferramentas LLVM que substituem. Veja [Compilar C com o luna cc](../guides/native.md).
 
-`luna --explain <código>` explica um erro, aviso ou lint. Veja [Códigos de erro e de lint](codes.md). `luna --tour` serve a documentação do próprio luna, seus guias e a referência de `@std`, em `localhost`. `luna --llms` imprime, na saída padrão, um guia rápido para agentes de programação com IA: como usar o luna, onde fica a sua documentação e a lista de módulos de `@std`.
+`luna -e <code>` roda código Lua a partir da linha de comando, e `luna -` roda o programa da entrada padrão. `luna --explain <code>` explica um código de erro, de aviso ou de lint. Veja [Códigos de erro e de lint](codes.md). `luna --tour` serve a documentação do próprio luna, os seus guias e a referência de `@std`, em `localhost`. `luna --llms` imprime na saída padrão um resumo para agentes de programação com IA: como usar o luna, onde fica a sua documentação e a lista de módulos de `@std`.
 
 ## Códigos de saída
 
@@ -56,7 +59,8 @@ Run a Lua script, or the project's entry
 Usage: luna run [options] [file] [args...]
 
 Arguments:
-  file  the script (default: the project's entry)
+  file  the script, or - for a program on standard input (default: the project's
+        entry)
   args  the script's arguments (in `arg` and `...`)
 
 Options:
@@ -69,12 +73,15 @@ Options:
   --no-lint           when the program fails, do not ask the linter about the
                       error
   --no-prompt         never ask for a permission: refuse it
+  --offline           never use the network (an error for what must be fetched)
   --watch             restart it when a file it loaded (or Luna.toml) changes
   -h, --help          show this help
 
 Examples:
   # a script and its arguments
   luna run app.lua --port 8080
+  # a program on standard input, as luna -
+  echo 'print(1)' | luna run -
   # the project's entry, restarted on changes
   luna run --watch
 ```
@@ -97,6 +104,8 @@ Options:
   --allow-run <a,b>                  programs build.lua may run; bare: any
   --no-lint                          do not lint the program before compiling it
   --no-prompt                        never ask for a permission: refuse it
+  --offline                          never use the network (an error for what
+                                     must be fetched)
   -O, --optimize <speed|size|debug>  what to optimize for (default: speed)
   -o, --output <path>                output binary (default: dist/<name> in a
                                      project, the input without .lua in the
@@ -127,6 +136,55 @@ and the options override them.
 
 As flags `--allow-net`, `--allow-run`, `--allow-env`, `--allow-read`, `-A` e `--no-prompt` dão permissões ao script de compilação do projeto, em `luna build`, `luna run` e `luna test`. Veja [Execute código antes da compilação](../guides/build-script.md).
 
+## `luna graph`
+
+```text
+Show how a program's modules fit: a tree, an image, DOT or JSON
+
+Usage: luna graph [options] [entry]
+
+Arguments:
+  entry  the program's entry (default: the project's)
+
+Options:
+  --deps                                        the packages of Luna.lock, not
+                                                the modules
+  --depth <int>                                 cut the tree at N levels
+  --focus <module>                              only what a module depends on
+                                                and what uses it
+  --format <tree|grouped|dot|json|svg|treemap>  tree (default), grouped, dot,
+                                                json, svg or treemap (what each
+                                                module adds)
+  --layout <down|right|radial>                  for svg: down (default), right
+                                                or radial
+  -O, --optimize <speed|size|debug>             for --sizes: what to optimize
+                                                for (default: speed)
+  -o, --output <path>                           write there (default: standard
+                                                output)
+  --sizes                                       what each module adds to a
+                                                binary, and what removing it
+                                                saves
+  --std                                         expand @std: its modules,
+                                                internal parts and native cores
+  --style <box|dot>                             for svg: box (default) or dot
+  -t, --target <target>                         for --sizes: os/arch (default:
+                                                the host)
+  -h, --help                                    show this help
+
+Examples:
+  # the project's modules as a tree
+  luna graph
+  # what each module, @std's too, adds to a binary
+  luna graph --sizes --std
+  # a picture of the modules
+  luna graph --format svg -o modules.svg
+
+The graph comes from the literal requires luna build finds on bytecode; nothing
+is run.
+```
+
+Veja [Ver como os módulos se encaixam](../guides/graph.md).
+
 ## `luna test`
 
 ```text
@@ -151,6 +209,7 @@ Options:
   -j, --jobs <int>    files in parallel (default: [test] jobs, or the cores)
   --no-lint           do not ask the linter about the failures
   --no-prompt         never ask for a permission: refuse it
+  --offline           never use the network (an error for what must be fetched)
   --timeout <s>       kill a file after this many seconds, 0 = never (default:
                       [test] timeout, or 60)
   --update-snapshots  rewrite the snapshots (test.snapshot) that differ
@@ -237,7 +296,7 @@ Examples:
   luna add github.com/ana/strings@4f1c0de
 ```
 
-`luna add` nomeia cada dependência (`<host>/<caminho>`, o caminho de um repositório git), a escreve em `[dependencies]`, a resolve com o que o `Luna.lock` fixa, baixa e confere os arquivos pelo hash, e escreve `Luna.lock` e `.luna/deps/`. Imprime `+` para um pacote adicionado, `~` para um alterado e `-` para um removido. Fora de um projeto falha com `E0607`. Veja [Usar bibliotecas de outros](../guides/dependencies.md).
+`luna add` recebe o nome de cada dependência (`<host>/<path>`, o caminho de um repositório git), escreve-a em `[dependencies]`, resolve-a com o que o `Luna.lock` fixa, baixa e confere o hash dos arquivos, e escreve `Luna.lock` e `.luna/deps/`. Imprime uma linha `✓ added` para cada pacote, uma linha `✓ Luna.lock` e uma linha final que lista os pacotes com as suas versões. Fora de um projeto falha com `E0607`. Veja [Usar bibliotecas de outros](../guides/dependencies.md).
 
 ## `luna tidy`
 
@@ -397,6 +456,41 @@ A name is the project's, then @std's; it needs a project. Files and @std work
 anywhere. See internals/specs/luna-doc.md.
 ```
 
+## `luna repl`
+
+```text
+Start the REPL: Lua you type, with its results shown
+
+Usage: luna repl [options]
+
+Options:
+  -q, --quiet          no welcome and no goodbye
+  --timeout <seconds>  stop an entry after this many seconds (default: no limit)
+  -h, --help           show this help
+```
+
+Em um terminal, `luna` sem comando inicia o mesmo REPL. Em um pipe, ele lê uma entrada por linha. Veja [Experimentar código no REPL](../guides/repl.md).
+
+## `luna bridge`
+
+```text
+Run luna beside an engine that embeds Lua
+
+Usage: luna bridge <command> [options]
+
+Commands:
+  init         Write the SDK into an engine's project
+  serve        Run the host for the project in the current directory
+  add          Add luna-side libraries to the bridge's project (luna add)
+  bundle       Build a luna binary that holds only what the bridge uses
+  help         Show the help of a command
+
+Options:
+  -h, --help  show this help
+```
+
+Cada comando tem a sua própria ajuda: `luna bridge init --help`, `serve`, `add` e `bundle`. Veja [Usar o luna dentro do LÖVE, Cuberite e outros motores](../guides/bridge.md).
+
 ## `luna version`
 
 ```text
@@ -405,6 +499,7 @@ Show the version (also -V, --version)
 Usage: luna version [options]
 
 Options:
+  --verbose   print every field of the build: commit, Lua, LLVM, target
   -h, --help  show this help
 ```
 

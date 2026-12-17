@@ -5,7 +5,7 @@ order: 10
 
 # Un sol binari
 
-Luna és un sol executable. Conté la màquina virtual de Lua 5.1, la biblioteca estàndard, la línia d'ordres i un compilador complet de C i de C++. El compilador és Clang, amb LLVM per a la generació de codi i LLD per a l'enllaç. El fitxer ocupa uns 257 MiB, i la major part és el compilador.
+Luna és un sol executable. Conté la màquina virtual de Lua 5.1, la biblioteca estàndard, la línia d'ordres i un compilador complet de C i de C++. El compilador és Clang, amb LLVM per a la generació de codi i LLD per a l'enllaç. El fitxer ocupa uns 250 MiB, i la major part és el compilador.
 
 Luna s'organitza en dues capes. La capa frontal és C i Lua: la VM, els mòduls `@std` i les ordres. La capa posterior és C++: el compilador, construït una vegada a partir de codi font fixat. Les dues capes es comuniquen per una petita interfície de C que passa llistes d'arguments simples. Cap tipus de C++ creua aquesta interfície.
 

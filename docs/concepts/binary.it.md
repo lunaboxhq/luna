@@ -5,7 +5,7 @@ order: 10
 
 # Un solo binario
 
-Luna è un solo eseguibile. Contiene la macchina virtuale Lua 5.1, la libreria standard, la riga di comando e un compilatore C e C++ completo. Il compilatore è Clang, con LLVM per la generazione del codice e LLD per il linking. Il file occupa circa 257 MiB, e la maggior parte è il compilatore.
+Luna è un solo eseguibile. Contiene la macchina virtuale Lua 5.1, la libreria standard, la riga di comando e un compilatore C e C++ completo. Il compilatore è Clang, con LLVM per la generazione del codice e LLD per il linking. Il file occupa circa 250 MiB, e la maggior parte è il compilatore.
 
 Luna è costruito su due livelli. Il livello anteriore è in C e Lua: la VM, i moduli di `@std` e i comandi. Il livello posteriore è in C++: il compilatore, costruito una volta sola da sorgenti fissati. I due livelli comunicano attraverso una piccola interfaccia C che passa semplici liste di argomenti. Nessun tipo C++ attraversa quell'interfaccia.
 
