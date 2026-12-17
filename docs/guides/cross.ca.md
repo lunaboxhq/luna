@@ -53,7 +53,7 @@ luna build hello.lua -t linux/amd64 -t linux/arm64
 
 ## Què pot sortir malament
 
-- `error[E0403]` vol dir que l'objectiu encara no està suportat. WebAssembly, FreeBSD i les CPU de 32 bits encara no es compilen. Vegeu [Resolució de problemes](../help/troubleshooting.md).
+- `error[E0403]` vol dir que l'objectiu encara no és compatible. WebAssembly, FreeBSD i les CPU de 32 bits no estan disponibles. Vegeu [Resolució de problemes](../help/troubleshooting.md).
 - `error[E0408]` vol dir que s'ha donat `-o` amb diversos objectius. Treu `-o`, o compila cada objectiu per separat.
 
 ## Vegeu també

@@ -18,6 +18,7 @@ These modules help you build complete programs: their command lines, their outpu
 | [`@std.bench`] | Benchmarks that report the time and the rate of each function. |
 | [`@std.embed`] | Files that `luna build` puts inside a binary. |
 | [`@std.cc`] | Run luna's C and C++ compilers from a script under `luna run`. |
+| [`@std.bridge`] | Code in a bridge client's box that calls its engine (LÖVE, Cuberite or any program that embeds Lua). |
 
 ## See also
 

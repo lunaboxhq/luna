@@ -53,7 +53,7 @@ luna build hello.lua -t linux/amd64 -t linux/arm64
 
 ## Ce poate merge prost
 
-- `error[E0403]` înseamnă că ținta nu este încă suportată. WebAssembly, FreeBSD și procesoarele pe 32 de biți nu sunt încă compilate. Vezi [Rezolvarea problemelor](../help/troubleshooting.md).
+- `error[E0403]` înseamnă că ținta nu este încă suportată. WebAssembly, FreeBSD și procesoarele pe 32 de biți nu sunt disponibile. Vezi [Depanare](../help/troubleshooting.md).
 - `error[E0408]` înseamnă că `-o` a fost dat cu mai multe ținte. Scoate `-o` sau compilează fiecare țintă separat.
 
 ## Vezi și

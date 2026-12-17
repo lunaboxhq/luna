@@ -13,6 +13,7 @@ Aceste module păstrează parolele și datele în siguranță. Folosește-le în
 | [`@std.crypto`] | Digest-uri, HMAC, chei, semnături, criptare și derivarea cheilor. |
 | [`@std.hash`] | Hash-uri rapide, precum CRC-32 și xxHash. Nu sunt pentru parole sau secrete. |
 | [`@std.tls`] | Conexiuni și servere TLS, cu certificate. |
+| [`@std.sandbox`] | Cod Lua într-o stare proprie, cu limite de instrucțiuni, timp și memorie. |
 
 Folosește [`@std.hash`] doar pentru sume de control și tabele. O sumă de control arată că datele s-au schimbat din greșeală. Nu oprește un atacator, iar [`@std.crypto`] are digest-urile care o fac.
 

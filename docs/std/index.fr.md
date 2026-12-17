@@ -5,7 +5,7 @@ order: 60
 
 # La bibliothèque standard
 
-La bibliothèque standard, `@std`, compte 60 modules. Chaque module se charge avec `require("@std.<name>")`, et `std.<name>` fonctionne aussi. Les modules sont regroupés par sujet dans les pages de cette section. Chaque module est documenté avec chaque fonction, et chaque exemple de sa documentation est testé.
+La bibliothèque standard, `@std`, compte 62 modules. Chaque module se charge avec `require("@std.<name>")`, et `std.<name>` fonctionne aussi. Les modules sont regroupés par sujet dans les pages de cette section. Chaque module est documenté avec chaque fonction, et chaque exemple de sa documentation est testé.
 
 | Module | À quoi il sert |
 |---|---|
@@ -13,6 +13,7 @@ La bibliothèque standard, `@std`, compte 60 modules. Chaque module se charge av
 | [`@std.async`] | Tâches, groupes, canaux, délais et annulation, sur une seule boucle d'événements. |
 | [`@std.bench`] | Benchmarks qui donnent le temps et le débit de chaque fonction. |
 | [`@std.bit`] | Opérations sur les bits des entiers. |
+| [`@std.bridge`] | Code de la boîte d'un client du pont qui appelle son moteur (LÖVE, Cuberite ou tout programme qui embarque Lua). |
 | [`@std.bytes`] | Données binaires dans des chaînes : créer, lire et découper des octets. |
 | [`@std.cc`] | Lancer les compilateurs C et C++ de luna depuis un script sous `luna run`. |
 | [`@std.class`] | Classes avec héritage, et vérifications de la classe d'un objet. |
@@ -49,6 +50,7 @@ La bibliothèque standard, `@std`, compte 60 modules. Chaque module se charge av
 | [`@std.process`] | Lancer d'autres programmes, lire leur sortie et leur parler pendant qu'ils tournent. |
 | [`@std.random`] | Nombres aléatoires : un générateur initialisé pour les tests, et un générateur sûr pour les secrets. |
 | [`@std.regex`] | Expressions régulières avec PCRE2 et son JIT. |
+| [`@std.sandbox`] | Du code Lua dans un état à part, avec des limites d'instructions, de temps et de mémoire. |
 | [`@std.schema`] | Vérifie qu'une valeur a la forme qu'une description donne. |
 | [`@std.semver`] | Versions sémantiques : analyser, comparer et trouver les intervalles correspondants. |
 | [`@std.serialize`] | Valeurs Lua comme code source Lua, et dans l'autre sens, dans un ordre déterministe. |

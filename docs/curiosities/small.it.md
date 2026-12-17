@@ -5,7 +5,7 @@ order: 20
 
 # Perché hello world è piccolo
 
-Un programma che stampa una riga diventa un binario di circa 266 KB. Quel file gira su qualsiasi macchina Linux x86_64, senza nient'altro installato. Questa pagina mostra dove finiscono i byte. [Esecuzione e compilazione](../concepts/runtime.md) spiega il design che sta dietro.
+Un programma che stampa una riga diventa un binario di circa 276 KB. Quel file gira su qualsiasi macchina Linux x86_64, senza nient'altro installato. Questa pagina mostra dove finiscono i byte. [Esecuzione e compilazione](../concepts/runtime.md) spiega il design che sta dietro.
 
 ## Le dimensioni
 
@@ -13,11 +13,11 @@ Il progetto di [Il tuo primo progetto](../start/project.md) si compila in queste
 
 | Modalità | Byte |
 |---|---|
-| `-O speed` (default) | 272,152 |
-| `-O size` | 235,192 |
-| `-O debug` | 1,174,992 |
+| `-O speed` (default) | 282,488 |
+| `-O size` | 245,400 |
+| `-O debug` | 1,228,568 |
 
-`-O size` risparmia 36,960 byte. `-O debug` conserva il codice che le altre due modalità eliminano, e le informazioni di debug.
+`-O size` risparmia 37,088 byte. `-O debug` conserva il codice che le altre due modalità eliminano, e le informazioni di debug.
 
 ## Dove finiscono i byte
 
@@ -28,11 +28,11 @@ luna readelf -S dist/hello | grep -E "\.rodata|\.text"
 ```
 
 ```text
-  [ 2] .rodata           PROGBITS        0000000000200260 000260 00867c 00 AMS  0   0 32
-  [ 5] .text             PROGBITS        000000000020fdc0 00edc0 03239b 00  AX  0   0 64
+  [ 2] .rodata           PROGBITS        00000000002002a0 0002a0 0086bc 00 AMS  0   0 32
+  [ 5] .text             PROGBITS        000000000020ff80 00ef80 0339d1 00  AX  0   0 64
 ```
 
-La colonna `Size` dà la dimensione in esadecimale. `03239b` sono 205,723 byte di codice, e `00867c` sono 34,428 byte di dati di sola lettura.
+La colonna `Size` dà la dimensione in esadecimale. `0339d1` sono 211,409 byte di codice, e `0086bc` sono 34,492 byte di dati di sola lettura.
 
 Il codice è la macchina virtuale Lua, e le funzioni C che essa chiama: formattazione delle stringhe, allocazione della memoria e le parti della libreria C che Lua usa. Il tuo programma aggiunge solo il suo bytecode, che è piccolo. La maggior parte del binario è uguale per ogni programma Lua.
 

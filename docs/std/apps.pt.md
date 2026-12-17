@@ -18,6 +18,7 @@ Estes módulos ajudam você a criar programas completos: as suas linhas de coman
 | [`@std.bench`] | Benchmarks que relatam o tempo e a taxa de cada função. |
 | [`@std.embed`] | Arquivos que o `luna build` coloca dentro de um binário. |
 | [`@std.cc`] | Roda os compiladores C e C++ do luna a partir de um script, com `luna run`. |
+| [`@std.bridge`] | Código na caixa de um cliente da ponte que chama o seu motor (LÖVE, Cuberite ou qualquer programa que embute Lua). |
 
 ## Veja também
 

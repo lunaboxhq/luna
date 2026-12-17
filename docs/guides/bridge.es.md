@@ -340,7 +340,7 @@ std = ["semver", "text"]
 
 ## Límites
 
-- Solo Linux por ahora. Las tuberías son FIFOs de Unix; Windows y macOS llegarán con sus targets.
+- Linux, macOS y Windows. El anfitrión y el motor se comunican por FIFOs en Linux y macOS, y por tuberías con nombre en Windows. En Windows, un motor sin función de espera (`luna.config{ sleep = fn }`) hace que el SDK consuma CPU mientras espera.
 - El motor necesita `os` e `io`. Los motores que los quitan (mods en sandbox) no están soportados, y `require("luna")` lo dice.
 - Los campos de un handle no se proxifican. Solo los métodos.
 - Un cliente que muere sin `luna.close()` se detecta en un segundo (el host comprueba su proceso) y sus handles se liberan. Si el host muere, la siguiente llamada lanza `[luna] the host is gone`; con `server = "auto"` la llamada posterior arranca un host de nuevo. Un handle de una conexión cerrada lanza `handle of a closed connection`.

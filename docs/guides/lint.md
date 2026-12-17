@@ -26,6 +26,7 @@ print(fs.raed("x"))
 The default output shows the code, the source line and a note with the name and the group:
 
 ```text
+❯ luna lint  hello
 error[L1002]: Undefined field `raed`.
   --> src/typo.lua:2:10
    |
@@ -34,7 +35,7 @@ error[L1002]: Undefined field `raed`.
    |
    = note: `undefined-field` (correctness): `luna --explain L1002`
 
-● 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)  2.0 s
 ```
 
 The `--format short` option prints one line for each finding. It is useful in editors and in scripts:
@@ -73,12 +74,15 @@ src/unused.lua:1:7: error[L3001]: Unused local `unused`.
 The same file with `-A unused-local` gives no output:
 
 ```text
-● 0 error(s), 0 warning(s) in 0 file(s)
+❯ luna lint  hello
+
+● 0 error(s), 0 warning(s) in 0 file(s)  2.0 s
 ```
 
 The exit code of `luna lint` is `1` when there is an error, and `0` otherwise. Warnings do not change the exit code, unless `-D` makes them errors. The default output of the same file shows the warning:
 
 ```text
+❯ luna lint  hello
 warning[L3001]: Unused local `unused`.
   --> src/unused.lua:1:7
    |
@@ -87,7 +91,7 @@ warning[L3001]: Unused local `unused`.
    |
    = note: `unused-local` (style): `luna --explain L3001`
 
-● 0 error(s), 1 warning(s) in 1 file(s)
+● 0 error(s), 1 warning(s) in 1 file(s)  2.0 s
 ```
 
 ## Set the levels in Luna.toml
@@ -115,7 +119,9 @@ print(require("@std.fs").raed("x"))
 With the comment, `luna lint` reports nothing for this file:
 
 ```text
-● 0 error(s), 0 warning(s) in 0 file(s)
+❯ luna lint  hello
+
+● 0 error(s), 0 warning(s) in 0 file(s)  2.0 s
 ```
 
 ## Fix what luna can fix
@@ -130,8 +136,10 @@ print(not (x == 2))
 ```
 
 ```text
+❯ luna lint --fix  hello
   ✓ fixed 2 problem(s) in 1 file(s)
-● 0 error(s), 0 warning(s) in 0 file(s)
+
+● 0 error(s), 0 warning(s) in 0 file(s)  3.9 s
 ```
 
 After the fix, the file reads:

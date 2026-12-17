@@ -5,7 +5,7 @@ order: 60
 
 # La biblioteca estándar
 
-La biblioteca estándar, `@std`, tiene 60 módulos. Cada uno se carga con `require("@std.<nombre>")`, y `std.<nombre>` también funciona. Los módulos se agrupan por tema en las páginas de esta sección. Cada módulo documenta todas sus funciones, y cada ejemplo de su documentación se prueba.
+La biblioteca estándar, `@std`, tiene 62 módulos. Cada uno se carga con `require("@std.<nombre>")`, y `std.<nombre>` también funciona. Los módulos se agrupan por tema en las páginas de esta sección. Cada módulo documenta todas sus funciones, y cada ejemplo de su documentación se prueba.
 
 | Módulo | Para qué sirve |
 |---|---|
@@ -13,6 +13,7 @@ La biblioteca estándar, `@std`, tiene 60 módulos. Cada uno se carga con `requi
 | [`@std.async`] | Tareas, grupos, canales, límites de tiempo y cancelación, sobre un solo bucle de eventos. |
 | [`@std.bench`] | Benchmarks que informan el tiempo y la tasa de cada función. |
 | [`@std.bit`] | Operaciones de bits sobre enteros. |
+| [`@std.bridge`] | Código de la caja de un cliente del puente que llama a su motor (LÖVE, Cuberite o cualquier programa que incruste Lua). |
 | [`@std.bytes`] | Datos binarios en cadenas: construye, lee y divide bytes. |
 | [`@std.cc`] | Ejecuta los compiladores de C y C++ de luna desde un script bajo `luna run`. |
 | [`@std.class`] | Clases con herencia, y comprobaciones de la clase de un objeto. |
@@ -49,6 +50,7 @@ La biblioteca estándar, `@std`, tiene 60 módulos. Cada uno se carga con `requi
 | [`@std.process`] | Ejecuta otros programas, lee su salida y se comunica con ellos mientras se ejecutan. |
 | [`@std.random`] | Números aleatorios: un generador con semilla para pruebas y uno seguro para secretos. |
 | [`@std.regex`] | Expresiones regulares con PCRE2 y su JIT. |
+| [`@std.sandbox`] | Código Lua en un estado propio, con límites de instrucciones, tiempo y memoria. |
 | [`@std.schema`] | Comprueba que un valor tiene la forma que indica una descripción. |
 | [`@std.semver`] | Versiones semánticas: analiza, compara y busca coincidencias con rangos. |
 | [`@std.serialize`] | Valores de Lua como código fuente de Lua, y de vuelta, en un orden determinista. |

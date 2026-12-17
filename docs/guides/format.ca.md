@@ -18,7 +18,10 @@ luna fmt
 ```
 
 ```text
-● 1 of 6 file(s) formatted
+❯ luna fmt  hello · 6 files
+  ✓ src/messy.lua         formatted
+
+● 1 of 6 file(s) formatted  0.01 s
 ```
 
 Un fitxer amb espais de més i sense salts de línia, com aquest:
@@ -46,8 +49,10 @@ luna fmt --check
 ```
 
 ```text
-src/messy.lua
-● 1 of 6 file(s) would change
+❯ luna fmt --check  hello · 6 files
+  ⚠ src/messy.lua         would change
+
+● 1 of 6 file(s) would change  run luna fmt
 ```
 
 ## Formata text de l'entrada estàndard
@@ -98,9 +103,17 @@ max_line_length = 100
 Amb aquesta configuració, `luna fmt --check` enumera el fitxer que té espais, i `luna fmt` canvia la seva indentació a tabuladors:
 
 ```text
-src/tabs.lua
-● 1 of 1 file(s) would change
-● 1 of 1 file(s) formatted
+❯ luna fmt --check  tabs · 1 file
+  ⚠ src/tabs.lua  would change
+
+● 1 of 1 file(s) would change  run luna fmt
+```
+
+```text
+❯ luna fmt  tabs · 1 file
+  ✓ src/tabs.lua  formatted
+
+● 1 of 1 file(s) formatted  0.08 s
 ```
 
 Ara el fitxer té tabuladors:
@@ -138,9 +151,11 @@ Canvia l'estil a `[fmt]`, no en aquest fitxer. El següent `luna fmt` torna a es
 - `error[E0901]` vol dir que el fitxer no es pot analitzar. luna el deixa tal com està, i no el formata:
 
 ```text
+❯ luna fmt  hello · 6 files
 error[E0901]: src/broken.lua: does not parse: left as it is
    = note: `luna --explain E0901`
-● 0 of 1 file(s) formatted
+
+● 0 of 6 file(s) formatted  0.00 s
 ```
 
 Corregeix primer l'error de sintaxi. Vegeu [Resolució de problemes](../help/troubleshooting.md).

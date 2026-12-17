@@ -13,6 +13,7 @@ Ces modules gardent les mots de passe et les données en sécurité. Utilisez-le
 | [`@std.crypto`] | Empreintes, HMAC, clés, signatures, chiffrement et dérivation de clés. |
 | [`@std.hash`] | Hachages rapides comme CRC-32 et xxHash. Ils ne servent ni aux mots de passe ni aux secrets. |
 | [`@std.tls`] | Connexions et serveurs TLS, avec certificats. |
+| [`@std.sandbox`] | Du code Lua dans un état à part, avec des limites d'instructions, de temps et de mémoire. |
 
 Utilisez [`@std.hash`] seulement pour les sommes de contrôle et les tables. Une somme de contrôle montre que des données ont changé par accident. Elle n'arrête pas un attaquant, et [`@std.crypto`] propose les empreintes qui le font.
 

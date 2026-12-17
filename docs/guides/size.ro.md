@@ -23,10 +23,10 @@ Aceste dimensiuni vin de la această versiune a lui luna, compilată pentru `lin
 
 | Program | `-O speed` | `-O size` |
 |---|---|---|
-| `print("hello")` | 271,672 bytes | 234,712 bytes |
-| cere `@std.json` | 308,312 bytes | 266,296 bytes |
-| cere `@std.markdown` | 783,672 bytes | 694,808 bytes |
-| cere `@std.regex` | 973,240 bytes | 796,856 bytes |
+| `print("hello")` | 282,008 bytes | 244,920 bytes |
+| cere `@std.json` | 318,584 bytes | 276,568 bytes |
+| cere `@std.markdown` | 793,944 bytes | 704,952 bytes |
+| cere `@std.regex` | 981,400 bytes | 804,824 bytes |
 
 Dimensiunile se schimbă între versiunile lui luna. Măsoară propriul program cu `ls -l` după fiecare compilare.
 

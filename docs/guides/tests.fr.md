@@ -35,13 +35,14 @@ end)
 Exécuter le fichier affiche une ligne pour chaque test :
 
 ```text
+❯ luna test  hello · 2 files
 tests/greet_test.lua (0.23 s)
   ✓ greets by name
 
 src/greet.lua (0.18 s)
   ✓ doc: greet.hello (block 1)
 
-2 test(s) in 2 file(s): 2 passed, 0 failed (0.2 s)
+● 2 test(s) in 2 file(s): 2 passed, 0 failed (0.2 s)
 ```
 
 ## Grouper les tests avec describe
@@ -83,6 +84,7 @@ end)
 [`test.skip`] garde un test dans le fichier sans l'exécuter. [`test.todo`] nomme un test que vous devez encore écrire. Les deux sont signalés, et aucun ne fait échouer l'exécution. [`test.only`] n'exécute que les tests marqués, et il ignore les autres du fichier. Retirez `only` avant de faire un commit.
 
 ```text
+❯ luna test  1 file
 tests/features_test.lua (0.08 s)
   ✓ greet > says hello
   ✓ greet > Ada
@@ -98,7 +100,7 @@ failures:
       = help: found by the linter: L1003 param-type-mismatch: Cannot assign `integer` to parameter `string`.
   = note: `luna --explain E0801`
 
-4 test(s) in 1 file(s): 3 passed, 1 failed, 1 skipped, 1 todo (5.3 s)
+● 4 test(s) in 1 file(s): 3 passed, 1 failed, 1 skipped, 1 todo (5.3 s)
 ```
 
 Le test qui échoue dans cette sortie est `errors > raises on a number`. Sa fonction ne lève pas d'erreur, donc [`test.raises`] échoue. Le linter ajoute sa ligne `help:` parce que l'appel passe un nombre là où la fonction attend une chaîne. Le code de sortie de l'exécution vaut `1`.
@@ -112,10 +114,11 @@ luna test --filter 'greet > says' tests/features_test.lua
 ```
 
 ```text
+❯ luna test  1 file
 tests/features_test.lua (0.12 s)
   ✓ greet > says hello
 
-1 test(s) in 1 file(s): 1 passed, 0 failed (0.1 s)
+● 1 test(s) in 1 file(s): 1 passed, 0 failed (0.1 s)
 ```
 
 ## Exécuter les fichiers en parallèle et fixer une limite de temps

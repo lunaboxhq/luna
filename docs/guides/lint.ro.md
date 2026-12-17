@@ -26,6 +26,7 @@ print(fs.raed("x"))
 Afișarea implicită arată codul, linia sursă și o notă cu numele și grupul:
 
 ```text
+❯ luna lint  hello
 error[L1002]: Undefined field `raed`.
   --> src/typo.lua:2:10
    |
@@ -34,7 +35,7 @@ error[L1002]: Undefined field `raed`.
    |
    = note: `undefined-field` (correctness): `luna --explain L1002`
 
-● 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)  2.0 s
 ```
 
 Opțiunea `--format short` afișează câte o linie pentru fiecare constatare. Este utilă în editoare și în scripturi:
@@ -73,12 +74,15 @@ src/unused.lua:1:7: error[L3001]: Unused local `unused`.
 Același fișier cu `-A unused-local` nu dă niciun rezultat:
 
 ```text
-● 0 error(s), 0 warning(s) in 0 file(s)
+❯ luna lint  hello
+
+● 0 error(s), 0 warning(s) in 0 file(s)  2.0 s
 ```
 
 Codul de ieșire al lui `luna lint` este `1` când există o eroare și `0` în caz contrar. Avertismentele nu schimbă codul de ieșire, decât dacă `-D` le face erori. Afișarea implicită a aceluiași fișier arată avertismentul:
 
 ```text
+❯ luna lint  hello
 warning[L3001]: Unused local `unused`.
   --> src/unused.lua:1:7
    |
@@ -87,7 +91,7 @@ warning[L3001]: Unused local `unused`.
    |
    = note: `unused-local` (style): `luna --explain L3001`
 
-● 0 error(s), 1 warning(s) in 1 file(s)
+● 0 error(s), 1 warning(s) in 1 file(s)  2.0 s
 ```
 
 ## Setează nivelurile în Luna.toml
@@ -115,7 +119,9 @@ print(require("@std.fs").raed("x"))
 Cu comentariul, `luna lint` nu raportează nimic pentru acest fișier:
 
 ```text
-● 0 error(s), 0 warning(s) in 0 file(s)
+❯ luna lint  hello
+
+● 0 error(s), 0 warning(s) in 0 file(s)  2.0 s
 ```
 
 ## Repară ce poate repara luna
@@ -130,8 +136,10 @@ print(not (x == 2))
 ```
 
 ```text
+❯ luna lint --fix  hello
   ✓ fixed 2 problem(s) in 1 file(s)
-● 0 error(s), 0 warning(s) in 0 file(s)
+
+● 0 error(s), 0 warning(s) in 0 file(s)  3.9 s
 ```
 
 După reparare, fișierul arată așa:

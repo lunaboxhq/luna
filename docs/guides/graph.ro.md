@@ -12,6 +12,7 @@ order: 25
 Fără argumente, `luna graph` desenează intrarea proiectului și ce cere ea. Merge și un fișier: `luna graph app.lua`.
 
 ```text
+❯ luna graph  orbit · 3 modules · 2 of @std
 src/main.lua
 ├── greet
 │   ├── util
@@ -19,6 +20,8 @@ src/main.lua
 ├── util ↑
 ├── @std.tablex ↑
 └── @std.int64 ◆
+
+● 5 modules  luna graph --format svg -o graph.svg
 ```
 
 Fiecare modul atârnă sub primul modul care l-a cerut, în ordinea `require`-urilor. `↑` marchează un modul deja arătat mai sus, `↺` un require care închide un ciclu (ciclurile sunt listate la sfârșit, cu tot drumul) și `◆` un modul cu cod nativ. Modulele unei biblioteci arată pachetul între paranteze drepte. Adaugă `--std` ca să extinzi `@std`: modulele, părțile interne și nucleele native. `--depth 2` păstrează ce e cel mult la două `require`-uri de intrare, numărate pe drumul cel mai scurt (ce cere intrarea direct rămâne mereu la 1); un modul care a pierdut ce cere se termină cu `…`. Semnele estompate spun `generat` pentru un modul făcut de `build.lua` și `neobținut` pentru o dependență ai cărei fișiere nu sunt pe disc. Arborele încape în lățimea terminalului: un nume lung se taie cu `…`, iar un lanț adânc își pliază indentarea în `…(+N)`.
@@ -43,6 +46,7 @@ O imagine cere `-o fișier` sau un pipe: `luna graph --format svg -o modules.svg
 `--focus` păstrează de ce depinde un modul și ce îl folosește:
 
 ```text
+❯ luna graph  orbit · 3 modules
 used by
 ├── greet
 │   └── src/main.lua
@@ -51,6 +55,8 @@ used by
 util
 depends on
   nothing
+
+● 3 modules  luna graph --format svg -o graph.svg
 ```
 
 ## Vezi cât cântărește fiecare modul
@@ -58,15 +64,20 @@ depends on
 `--sizes` adaugă două coloane: ce adaugă fiecare modul unui binar și ce ar economisi eliminarea lui, numărând doar ce nu mai cere altceva. Modulele Lua cântăresc bytecode-ul lor, iar modulele native din `@std` obiectul compilat pentru țintă. Alege-le cu `-t` și `-O` ca în `luna build`; au sens doar cu `--sizes` (sau `--format treemap`), iar fără el sunt o eroare de utilizare.
 
 ```text
-                                                                             own size  if removed
-src/main.lua                                                                    474 B     70.0 KB
-├── greet                                                                       471 B       471 B
-│   ├── util                                                                    220 B       220 B
-│   └── @std.tablex                                                           27.5 KB     27.5 KB
-└── @std.int64 ◆                                                              41.3 KB     41.3 KB
+❯ luna graph --sizes  orbit · 3 modules · 2 of @std
+                                                         own size  if removed
+src/main.lua                                                412 B     69.6 KB
+├── greet                                                   277 B       277 B
+│   ├── util                                                 94 B        94 B
+│   └── @std.tablex                                       27.5 KB     27.5 KB
+├── util ↑
+├── @std.tablex ↑
+└── @std.int64 ◆                                          41.3 KB     41.3 KB
 
-runtime (the Lua VM): 451.1 KB
-modules: 70.0 KB
+runtime (the Lua VM): 453.6 KB
+modules: 69.6 KB
+
+● 5 modules  luna graph --format svg -o graph.svg
 ```
 
 ## Vezi pachetele

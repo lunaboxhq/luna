@@ -18,11 +18,12 @@ luna run --watch app.lua
 Luna ejecuta el script, y después espera. Cuando guardas un archivo que el script cargó, luna vuelve a ejecutar el script. Pulsa `Ctrl-C` para detener el vigilante. Así es una sesión después de un guardado que cambia `app.lua`:
 
 ```text
+❯ luna run --watch  app.lua · 1 file watched
 tick
-── exited with code 0 · watching 1 file ──
-── restarting: app.lua changed ──
+  ✓ exited with code 0 · watching 1 file
+  ↻ app.lua changed · restarted in 0.00 s
 tock
-── exited with code 0 · watching 1 file ──
+  ✓ exited with code 0 · watching 1 file
 ```
 
 Si el script falla, luna muestra el error y sigue vigilando. Guarda la corrección, y luna vuelve a ejecutar el script.

@@ -26,6 +26,7 @@ print(fs.raed("x"))
 La sortida per defecte mostra el codi, la línia del codi i una nota amb el nom i el grup:
 
 ```text
+❯ luna lint  hello
 error[L1002]: Undefined field `raed`.
   --> src/typo.lua:2:10
    |
@@ -34,7 +35,7 @@ error[L1002]: Undefined field `raed`.
    |
    = note: `undefined-field` (correctness): `luna --explain L1002`
 
-● 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)  2.0 s
 ```
 
 L'opció `--format short` escriu una línia per a cada troballa. És útil als editors i als scripts:
@@ -73,12 +74,15 @@ src/unused.lua:1:7: error[L3001]: Unused local `unused`.
 El mateix fitxer amb `-A unused-local` no dona cap sortida:
 
 ```text
-● 0 error(s), 0 warning(s) in 0 file(s)
+❯ luna lint  hello
+
+● 0 error(s), 0 warning(s) in 0 file(s)  2.0 s
 ```
 
 El codi de sortida de `luna lint` és `1` quan hi ha un error, i `0` en cas contrari. Els avisos no canvien el codi de sortida, tret que `-D` els converteixi en errors. La sortida per defecte del mateix fitxer mostra l'avís:
 
 ```text
+❯ luna lint  hello
 warning[L3001]: Unused local `unused`.
   --> src/unused.lua:1:7
    |
@@ -87,7 +91,7 @@ warning[L3001]: Unused local `unused`.
    |
    = note: `unused-local` (style): `luna --explain L3001`
 
-● 0 error(s), 1 warning(s) in 1 file(s)
+● 0 error(s), 1 warning(s) in 1 file(s)  2.0 s
 ```
 
 ## Defineix els nivells a Luna.toml
@@ -115,7 +119,9 @@ print(require("@std.fs").raed("x"))
 Amb el comentari, `luna lint` no informa de res per a aquest fitxer:
 
 ```text
-● 0 error(s), 0 warning(s) in 0 file(s)
+❯ luna lint  hello
+
+● 0 error(s), 0 warning(s) in 0 file(s)  2.0 s
 ```
 
 ## Corregeix el que luna pot corregir
@@ -130,8 +136,10 @@ print(not (x == 2))
 ```
 
 ```text
+❯ luna lint --fix  hello
   ✓ fixed 2 problem(s) in 1 file(s)
-● 0 error(s), 0 warning(s) in 0 file(s)
+
+● 0 error(s), 0 warning(s) in 0 file(s)  3.9 s
 ```
 
 Després de la correcció, el fitxer diu:

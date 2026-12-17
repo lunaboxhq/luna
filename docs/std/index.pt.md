@@ -5,7 +5,7 @@ order: 60
 
 # A biblioteca padrão
 
-A biblioteca padrão, `@std`, tem 60 módulos. Cada um é carregado com `require("@std.<name>")`, e `std.<name>` também funciona. Os módulos estão agrupados por tema nas páginas desta seção. Cada módulo é documentado com todas as suas funções, e cada exemplo da sua documentação é testado.
+A biblioteca padrão, `@std`, tem 62 módulos. Cada um é carregado com `require("@std.<name>")`, e `std.<name>` também funciona. Os módulos estão agrupados por tema nas páginas desta seção. Cada módulo é documentado com todas as suas funções, e cada exemplo da sua documentação é testado.
 
 | Módulo | Para que serve |
 |---|---|
@@ -13,6 +13,7 @@ A biblioteca padrão, `@std`, tem 60 módulos. Cada um é carregado com `require
 | [`@std.async`] | Tarefas, grupos, canais, tempos limite e cancelamento, sobre um único laço de eventos. |
 | [`@std.bench`] | Benchmarks que relatam o tempo e a taxa de cada função. |
 | [`@std.bit`] | Operações de bits sobre inteiros. |
+| [`@std.bridge`] | Código na caixa de um cliente da ponte que chama o seu motor (LÖVE, Cuberite ou qualquer programa que embute Lua). |
 | [`@std.bytes`] | Dados binários em strings: montar, ler e dividir bytes. |
 | [`@std.cc`] | Roda os compiladores C e C++ do luna a partir de um script, com `luna run`. |
 | [`@std.class`] | Classes com herança, e verificações da classe de um objeto. |
@@ -49,6 +50,7 @@ A biblioteca padrão, `@std`, tem 60 módulos. Cada um é carregado com `require
 | [`@std.process`] | Roda outros programas, lê a sua saída e conversa com eles enquanto rodam. |
 | [`@std.random`] | Números aleatórios: um gerador com semente para testes e um seguro para segredos. |
 | [`@std.regex`] | Expressões regulares com PCRE2 e o seu JIT. |
+| [`@std.sandbox`] | Código Lua em um estado próprio, com limites de instruções, tempo e memória. |
 | [`@std.schema`] | Verifica se um valor tem a forma que uma descrição indica. |
 | [`@std.semver`] | Versões semânticas: analisar, comparar e casar intervalos. |
 | [`@std.serialize`] | Valores Lua como código-fonte Lua, e de volta, em uma ordem determinística. |

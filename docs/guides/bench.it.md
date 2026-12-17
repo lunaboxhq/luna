@@ -27,10 +27,11 @@ luna test --bench
 ```
 
 ```text
+❯ luna test --bench  hello · 1 file
 tests/greet_bench.lua (1.35 s)
   hello               801 ns/op  ±12.6%  1 247 822 ops/s
 
-1 benchmark(s) in 1 file(s), 0 failed (1.4 s)
+● 1 benchmark(s) in 1 file(s), 0 failed (1.4 s)
 ```
 
 I numeri dipendono dalla macchina e da ciò che essa esegue nello stesso momento. Esegui il benchmark due volte per vedere quanto cambiano. Il valore `±` è la deviazione standard relativa dei campioni.

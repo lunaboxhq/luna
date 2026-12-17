@@ -5,7 +5,7 @@ order: 20
 
 # Why hello world is small
 
-A program that prints one line becomes a binary of about 266 KB. That file runs on any x86_64 Linux machine, with nothing else installed. This page shows where the bytes go. [Run and build](../concepts/runtime.md) explains the design behind it.
+A program that prints one line becomes a binary of about 276 KB. That file runs on any x86_64 Linux machine, with nothing else installed. This page shows where the bytes go. [Run and build](../concepts/runtime.md) explains the design behind it.
 
 ## The sizes
 
@@ -13,11 +13,11 @@ The project from [Your first project](../start/project.md) builds to these sizes
 
 | Mode | Bytes |
 |---|---|
-| `-O speed` (the default) | 272,152 |
-| `-O size` | 235,192 |
-| `-O debug` | 1,174,992 |
+| `-O speed` (the default) | 282,488 |
+| `-O size` | 245,400 |
+| `-O debug` | 1,228,568 |
 
-`-O size` saves 36,960 bytes. `-O debug` keeps the code that the other two modes drop, and the debugging information.
+`-O size` saves 37,088 bytes. `-O debug` keeps the code that the other two modes drop, and the debugging information.
 
 ## Where the bytes go
 
@@ -28,11 +28,11 @@ luna readelf -S dist/hello | grep -E "\.rodata|\.text"
 ```
 
 ```text
-  [ 2] .rodata           PROGBITS        0000000000200260 000260 00867c 00 AMS  0   0 32
-  [ 5] .text             PROGBITS        000000000020fdc0 00edc0 03239b 00  AX  0   0 64
+  [ 2] .rodata           PROGBITS        00000000002002a0 0002a0 0086bc 00 AMS  0   0 32
+  [ 5] .text             PROGBITS        000000000020ff80 00ef80 0339d1 00  AX  0   0 64
 ```
 
-The `Size` column gives the size in hexadecimal. `03239b` is 205,723 bytes of code, and `00867c` is 34,428 bytes of read-only data.
+The `Size` column gives the size in hexadecimal. `0339d1` is 211,409 bytes of code, and `0086bc` is 34,492 bytes of read-only data.
 
 The code is the Lua virtual machine, and the C functions that it calls: string formatting, memory allocation, and the parts of the C library that Lua uses. Your program adds only its bytecode, which is small. Most of the binary is the same for every Lua program.
 

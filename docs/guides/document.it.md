@@ -81,10 +81,11 @@ luna doc --check
 ```
 
 ```text
+❯ luna test  hello · 1 file
 src/greet.lua (0.08 s)
   ✓ doc: greet.hello (block 1)
 
-1 test(s) in 1 file(s): 1 passed, 0 failed (0.1 s)
+● 1 test(s) in 1 file(s): 1 passed, 0 failed (0.1 s)
 ```
 
 ## Trova i nomi senza documentazione

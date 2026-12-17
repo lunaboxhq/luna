@@ -18,11 +18,12 @@ luna run --watch app.lua
 Luna runs the script, then waits. When you save a file that the script loaded, luna runs the script again. Press `Ctrl-C` to stop the watcher. This is what a session looks like after one save that changes `app.lua`:
 
 ```text
+❯ luna run --watch  app.lua · 1 file watched
 tick
-── exited with code 0 · watching 1 file ──
-── restarting: app.lua changed ──
+  ✓ exited with code 0 · watching 1 file
+  ↻ app.lua changed · restarted in 0.00 s
 tock
-── exited with code 0 · watching 1 file ──
+  ✓ exited with code 0 · watching 1 file
 ```
 
 If the script fails, luna prints the error and keeps watching. Save the fix, and luna runs the script again.

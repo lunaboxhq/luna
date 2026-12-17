@@ -13,6 +13,7 @@ Questi moduli mantengono sicure le password e i dati. Usali al posto di codice t
 | [`@std.crypto`] | Digest, HMAC, chiavi, firme, cifratura e derivazione di chiavi. |
 | [`@std.hash`] | Hash veloci come CRC-32 e xxHash. Non sono per password o segreti. |
 | [`@std.tls`] | Connessioni e server TLS, con certificati. |
+| [`@std.sandbox`] | Codice Lua in uno stato a sé, con limiti di istruzioni, tempo e memoria. |
 
 Usa [`@std.hash`] solo per checksum e tabelle. Un checksum mostra che i dati sono cambiati per errore. Non ferma un attaccante, e [`@std.crypto`] ha i digest che lo fanno.
 

@@ -5,7 +5,7 @@ order: 60
 
 # La libreria standard
 
-La libreria standard, `@std`, ha 60 moduli. Ognuno si carica con `require("@std.<name>")`, e anche `std.<name>` funziona. I moduli sono raggruppati per argomento nelle pagine di questa sezione. Ogni modulo è documentato con ogni funzione, e ogni esempio della sua documentazione è testato.
+La libreria standard, `@std`, ha 62 moduli. Ognuno si carica con `require("@std.<name>")`, e anche `std.<name>` funziona. I moduli sono raggruppati per argomento nelle pagine di questa sezione. Ogni modulo è documentato con ogni funzione, e ogni esempio della sua documentazione è testato.
 
 | Modulo | A cosa serve |
 |---|---|
@@ -13,6 +13,7 @@ La libreria standard, `@std`, ha 60 moduli. Ognuno si carica con `require("@std.
 | [`@std.async`] | Task, gruppi, canali, timeout e cancellazione, su un solo event loop. |
 | [`@std.bench`] | Benchmark che riportano il tempo e la frequenza di ogni funzione. |
 | [`@std.bit`] | Operazioni sui bit degli interi. |
+| [`@std.bridge`] | Codice nella scatola di un client del ponte che chiama il suo motore (LÖVE, Cuberite o qualsiasi programma che incorpora Lua). |
 | [`@std.bytes`] | Dati binari nelle stringhe: costruire, leggere e dividere byte. |
 | [`@std.cc`] | Esegue i compilatori C e C++ di luna da uno script sotto `luna run`. |
 | [`@std.class`] | Classi con ereditarietà, e controlli della classe di un oggetto. |
@@ -49,6 +50,7 @@ La libreria standard, `@std`, ha 60 moduli. Ognuno si carica con `require("@std.
 | [`@std.process`] | Esegue altri programmi, legge il loro output e comunica con essi mentre girano. |
 | [`@std.random`] | Numeri casuali: un generatore con seme per i test, e uno sicuro per i segreti. |
 | [`@std.regex`] | Espressioni regolari con PCRE2 e il suo JIT. |
+| [`@std.sandbox`] | Codice Lua in uno stato a sé, con limiti di istruzioni, tempo e memoria. |
 | [`@std.schema`] | Verifica che un valore abbia la forma che una descrizione indica. |
 | [`@std.semver`] | Versioni semantiche: analizzarle, confrontarle e trovare intervalli. |
 | [`@std.serialize`] | Valori Lua come sorgente Lua, e viceversa, in un ordine deterministico. |

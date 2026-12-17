@@ -41,10 +41,14 @@ luna task gen
 ```
 
 ```text
+❯ luna task gen  hello · gen
+  ○ gen  luna run scripts/gen.lua
   ✓ gen  luna run scripts/gen.lua · 0.1 s
+
+● 1 task done  0.1 s
 ```
 
-Luna affiche l'en-tête `❯ luna task gen` sur stderr avant chaque tâche. La tâche utilise l'entrée et la sortie du terminal. Un nom utilise des lettres minuscules et des chiffres, avec `_`, `:` et `-` après le premier caractère, et au plus 64 caractères : `db:seed` et `gen-docs` sont des noms valides. Un `desc` tient sur une ligne de texte, sans caractères de contrôle.
+Luna affiche l'en-tête `❯ luna task gen` sur stderr, une ligne avant chaque tâche, une ligne `✓` après elle et une ligne de fin avec le nombre de tâches et la durée. La tâche utilise l'entrée et la sortie du terminal. Un nom utilise des lettres minuscules et des chiffres, avec `_`, `:` et `-` après le premier caractère, et au plus 64 caractères : `db:seed` et `gen-docs` sont des noms. Une `desc` tient sur une ligne, sans caractères de contrôle.
 
 ## Lancer d'autres tâches avant
 
@@ -120,7 +124,9 @@ echo "exit code: $?"
 ```
 
 ```text
-  ✓ gen  luna run scripts/gen.lua · 0.1 s
+❯ luna task check  hello · gen → check
+  ○ gen  luna run scripts/gen.lua
+  ✗ gen  task gen failed: exited with code 3 · 0.1 s
 error[E1007]: task gen failed: exited with code 3
    = note: `luna --explain E1007`
 exit code: 3

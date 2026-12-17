@@ -9,7 +9,7 @@ Aceste fapte sunt mici, iar fiecare este adevărată pentru luna de astăzi. Sun
 
 ## Versiunea
 
-`luna --version` afișează `luna 0.1.0 creciente (3f9c2a1)`: versiunea spre care se lucrează, `creciente` (crescătoare, ca luna) pentru un build al unui commit care nu este o release, și commitul. O release afișează doar `luna 0.1.0 (3f9c2a1)`. `luna version` afișează aceeași linie, iar `luna version --verbose` toate câmpurile: commitul, versiunile Lua și LLVM, ținta și API-ul backend-ului (interfața dintre cele două straturi ale lunii).
+`luna --version` afișează `luna 0.2.3 creciente (3f9c2a1)`: versiunea spre care se lucrează, `creciente` (crescând, ca luna) pentru un build al unui commit care nu este o versiune lansată, și commit-ul. O versiune lansată afișează în loc numele seriei sale, cum este `luna 0.2.3 Lucero (3f9c2a1)`. `luna version` afișează aceeași linie, iar `luna version --verbose` fiecare câmp: commit-ul, versiunile Lua și LLVM, ținta și interfața backend-ului (interfața dintre cele două straturi ale lunii).
 
 ## Numele uneltelor
 
@@ -58,6 +58,6 @@ Ejecuta un script Lua, o la entrada del proyecto
 
 ## Executabilul este mare intenționat
 
-Fișierul `luna` are aproximativ 257 MiB, pentru că în el se află compilatorul. [Un singur binar](../concepts/binary.md) explică această alegere.
+Fișierul `luna` are aproximativ 250 MiB, pentru că în el se află compilatorul. [Un singur binar](../concepts/binary.md) explică această alegere.
 
 Vezi și: [Capcanele Lua 5.1](../tour/gotchas.md) pentru diferențele care contează cel mai mult.

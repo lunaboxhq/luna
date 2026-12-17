@@ -12,13 +12,18 @@ Un projecte pot fer servir una biblioteca Lua d'un repositori git. `luna add` la
 Anomena un repositori git com a Go, sense esquema:
 
 ```sh
-luna add github.com/rxi/json.lua
-luna add github.com/kikito/inspect.lua
+luna add github.com/rxi/json.lua github.com/kikito/inspect.lua
 ```
 
 ```text
-+ github.com/rxi/json.lua v0.1.2 (json)
-+ github.com/kikito/inspect.lua v3.1.3 (inspect)
+❯ luna add  orbit · 2 packages
+  ✓ added  github.com/kikito/inspect.lua  v3.1.3 · inspect, perf
+  ✓ added  github.com/rxi/json.lua  v0.1.2 · json
+  ✓ Luna.lock
+
+● added 2 dependencies
+    github.com/kikito/inspect.lua   v3.1.3
+    github.com/rxi/json.lua         v0.1.2
 ```
 
 Luna escriu el requisit a la taula `[dependencies]` de `Luna.toml`, fixa els fitxers exactes a `Luna.lock` (puja'ls tots dos) i guarda una còpia dels mòduls a `.luna/deps/`, que llegeix l'editor. Després `require("json")` funciona.

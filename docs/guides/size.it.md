@@ -23,10 +23,10 @@ Queste dimensioni vengono da questa versione di luna, compilata per `linux/amd64
 
 | Programma | `-O speed` | `-O size` |
 |---|---|---|
-| `print("hello")` | 271.672 byte | 234.712 byte |
-| richiede `@std.json` | 308.312 byte | 266.296 byte |
-| richiede `@std.markdown` | 783.672 byte | 694.808 byte |
-| richiede `@std.regex` | 973.240 byte | 796.856 byte |
+| `print("hello")` | 282.008 byte | 244.920 byte |
+| richiede `@std.json` | 318.584 byte | 276.568 byte |
+| richiede `@std.markdown` | 793.944 byte | 704.952 byte |
+| richiede `@std.regex` | 981.400 byte | 804.824 byte |
 
 Le dimensioni cambiano tra le versioni di luna. Misura il tuo programma con `ls -l` dopo ogni compilazione.
 

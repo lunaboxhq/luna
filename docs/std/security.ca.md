@@ -13,6 +13,7 @@ Aquests mòduls mantenen les contrasenyes i les dades segures. Useu-los en lloc 
 | [`@std.crypto`] | Resums, HMAC, claus, signatures, xifrat i derivació de claus. |
 | [`@std.hash`] | Funcions de dispersió ràpides com CRC-32 i xxHash. No són per a contrasenyes ni secrets. |
 | [`@std.tls`] | Connexions i servidors TLS, amb certificats. |
+| [`@std.sandbox`] | Codi Lua en un estat propi, amb límits d'instruccions, temps i memòria. |
 
 Useu [`@std.hash`] només per a sumes de verificació i taules. Una suma de verificació mostra que les dades han canviat per accident. No aturen un atacant, i [`@std.crypto`] té els resums que sí ho fan.
 

@@ -37,14 +37,14 @@ Ejecutar `luna build` en este proyecto escribe dos binarios en `dist`:
 ```text
 ❯ luna build  greeter 0.1.0 · speed · 2 targets
   ✓ resolve linux/amd64  lua: src/main.lua + 1 module
-  ✓ compile linux/amd64  3 objects
-  ✓ link linux/amd64     266 KB
+  ✓ compile linux/amd64  1 object
+  ✓ link linux/amd64     276 KB
   ✓ resolve linux/arm64  lua: src/main.lua + 1 module
-  ✓ compile linux/arm64  3 objects
-  ✓ link linux/arm64     270 KB
+  ✓ compile linux/arm64  1 object
+  ✓ link linux/arm64     276 KB
 ● built greeter 0.1.0 in 0.8 s
-  dist/greeter-linux-amd64   266 KB
-  dist/greeter-linux-arm64   270 KB
+  dist/greeter-linux-amd64   276 KB
+  dist/greeter-linux-arm64   276 KB
 ```
 
 Las opciones de `luna build` reemplazan estos ajustes. Por ejemplo, `luna build -t linux/rv64` compila para un solo target. Ver [Compilar para otra CPU](cross.md).

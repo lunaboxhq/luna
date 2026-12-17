@@ -340,7 +340,7 @@ std = ["semver", "text"]
 
 ## Limite
 
-- Doar Linux deocamdată. Conductele sunt FIFO Unix; Windows și macOS vor veni cu țintele lor.
+- Linux, macOS și Windows. Gazda și motorul vorbesc prin FIFO-uri pe Linux și macOS și prin conducte cu nume pe Windows. Pe Windows, un motor fără funcție de somn (`luna.config{ sleep = fn }`) face ca SDK-ul să consume CPU-ul cât timp așteaptă.
 - Motorul are nevoie de `os` și `io`. Motoarele care le scot (moduri în sandbox) nu sunt suportate, iar `require("luna")` spune asta.
 - Câmpurile unui handle nu sunt proxificate. Doar metodele.
 - Un client care moare fără `luna.close()` este observat într-o secundă (gazda îi verifică procesul), iar handle-urile lui sunt eliberate. Dacă gazda moare, apelul următor ridică `[luna] the host is gone`; cu `server = "auto"` apelul de după pornește din nou o gazdă. Un handle al unei conexiuni închise ridică `handle of a closed connection`.

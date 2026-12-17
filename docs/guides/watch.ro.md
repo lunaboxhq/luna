@@ -18,11 +18,12 @@ luna run --watch app.lua
 Luna rulează scriptul, apoi așteaptă. Când salvezi un fișier pe care scriptul l-a încărcat, luna rulează scriptul din nou. Apasă `Ctrl-C` ca să oprești watcher-ul. Așa arată o sesiune după o salvare care schimbă `app.lua`:
 
 ```text
+❯ luna run --watch  app.lua · 1 file watched
 tick
-── exited with code 0 · watching 1 file ──
-── restarting: app.lua changed ──
+  ✓ exited with code 0 · watching 1 file
+  ↻ app.lua changed · restarted in 0.00 s
 tock
-── exited with code 0 · watching 1 file ──
+  ✓ exited with code 0 · watching 1 file
 ```
 
 Dacă scriptul eșuează, luna afișează eroarea și continuă să urmărească. Salvează corecția, iar luna rulează scriptul din nou.

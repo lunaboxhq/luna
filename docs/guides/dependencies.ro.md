@@ -12,13 +12,18 @@ Un proiect poate folosi o bibliotecă Lua dintr-un depozit git. `luna add` o num
 Numește un depozit git ca în Go, fără schemă:
 
 ```sh
-luna add github.com/rxi/json.lua
-luna add github.com/kikito/inspect.lua
+luna add github.com/rxi/json.lua github.com/kikito/inspect.lua
 ```
 
 ```text
-+ github.com/rxi/json.lua v0.1.2 (json)
-+ github.com/kikito/inspect.lua v3.1.3 (inspect)
+❯ luna add  orbit · 2 packages
+  ✓ added  github.com/kikito/inspect.lua  v3.1.3 · inspect, perf
+  ✓ added  github.com/rxi/json.lua  v0.1.2 · json
+  ✓ Luna.lock
+
+● added 2 dependencies
+    github.com/kikito/inspect.lua   v3.1.3
+    github.com/rxi/json.lua         v0.1.2
 ```
 
 Luna scrie cerința în tabelul `[dependencies]` din `Luna.toml`, fixează fișierele exacte în `Luna.lock` (fă commit la ambele) și ține o copie a modulelor în `.luna/deps/`, pe care o citește editorul. Apoi `require("json")` funcționează.

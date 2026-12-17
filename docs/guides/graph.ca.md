@@ -12,6 +12,7 @@ order: 25
 Sense arguments, `luna graph` dibuixa l'entrada del projecte i el que requereix. Un fitxer també serveix: `luna graph app.lua`.
 
 ```text
+❯ luna graph  orbit · 3 modules · 2 of @std
 src/main.lua
 ├── greet
 │   ├── util
@@ -19,6 +20,8 @@ src/main.lua
 ├── util ↑
 ├── @std.tablex ↑
 └── @std.int64 ◆
+
+● 5 modules  luna graph --format svg -o graph.svg
 ```
 
 Cada mòdul penja del primer mòdul que el va requerir, en l'ordre dels `require`. `↑` marca un mòdul que ja es mostra a dalt, `↺` un require que tanca un cicle (els cicles es llisten amb el camí complet al final) i `◆` un mòdul amb codi natiu. Els mòduls d'una llibreria mostren el paquet entre claudàtors. Afegeix `--std` per expandir `@std`: els seus mòduls, parts internes i nuclis natius. `--depth 2` conserva el que és com a màxim a dos `require` de l'entrada, comptats pel camí més curt (el que l'entrada requereix directament sempre queda a 1); un mòdul que ha perdut el que requereix acaba en `…`. Les marques atenuades diuen `generat` per a un mòdul que ha fet `build.lua` i `no baixat` per a una dependència els fitxers de la qual no són al disc. L'arbre cap a l'amplada del terminal: un nom llarg es talla amb `…` i una cadena profunda plega la sagnia en `…(+N)`.
@@ -43,6 +46,7 @@ Una imatge necessita `-o fitxer` o una canonada: `luna graph --format svg -o mod
 `--focus` conserva d'allò que depèn un mòdul i el que l'usa:
 
 ```text
+❯ luna graph  orbit · 3 modules
 used by
 ├── greet
 │   └── src/main.lua
@@ -51,6 +55,8 @@ used by
 util
 depends on
   nothing
+
+● 3 modules  luna graph --format svg -o graph.svg
 ```
 
 ## Veure quant pesa cada mòdul
@@ -58,15 +64,20 @@ depends on
 `--sizes` afegeix dues columnes: el que cada mòdul afegeix a un binari i el que estalviaria treure'l, comptant només el que res més requereix. Els mòduls Lua pesen el seu bytecode i els mòduls natius de `@std` el seu objecte compilat per al destí. Tria'ls amb `-t` i `-O` com a `luna build`; només tenen sentit amb `--sizes` (o `--format treemap`) i sense són un error d'ús.
 
 ```text
-                                                                             own size  if removed
-src/main.lua                                                                    474 B     70.0 KB
-├── greet                                                                       471 B       471 B
-│   ├── util                                                                    220 B       220 B
-│   └── @std.tablex                                                           27.5 KB     27.5 KB
-└── @std.int64 ◆                                                              41.3 KB     41.3 KB
+❯ luna graph --sizes  orbit · 3 modules · 2 of @std
+                                                         own size  if removed
+src/main.lua                                                412 B     69.6 KB
+├── greet                                                   277 B       277 B
+│   ├── util                                                 94 B        94 B
+│   └── @std.tablex                                       27.5 KB     27.5 KB
+├── util ↑
+├── @std.tablex ↑
+└── @std.int64 ◆                                          41.3 KB     41.3 KB
 
-runtime (the Lua VM): 451.1 KB
-modules: 70.0 KB
+runtime (the Lua VM): 453.6 KB
+modules: 69.6 KB
+
+● 5 modules  luna graph --format svg -o graph.svg
 ```
 
 ## Veure els paquets

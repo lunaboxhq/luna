@@ -340,7 +340,7 @@ std = ["semver", "text"]
 
 ## Límits
 
-- Només Linux per ara. Les canonades són FIFOs d'Unix; Windows i macOS vindran amb els seus targets.
+- Linux, macOS i Windows. El host i el motor es parlen per FIFOs a Linux i macOS, i per canonades amb nom a Windows. A Windows, un motor sense funció de dormir (`luna.config{ sleep = fn }`) fa que el SDK consumeixi CPU mentre espera.
 - El motor necessita `os` i `io`. Els motors que els treuen (mods en sandbox) no estan suportats, i `require("luna")` ho diu.
 - Els camps d'un handle no es proxifiquen. Només els mètodes.
 - Un client que mor sense `luna.close()` es detecta en un segon (el host comprova el seu procés) i els seus handles s'alliberen. Si el host mor, la crida següent llança `[luna] the host is gone`; amb `server = "auto"` la crida posterior torna a arrencar un host. Un handle d'una connexió tancada llança `handle of a closed connection`.

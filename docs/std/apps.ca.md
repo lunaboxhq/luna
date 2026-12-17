@@ -18,6 +18,7 @@ Aquests mòduls ajuden a crear programes complets: les seves línies de comandes
 | [`@std.bench`] | Punts de referència que informen del temps i de la velocitat de cada funció. |
 | [`@std.embed`] | Fitxers que `luna build` posa dins d'un binari. |
 | [`@std.cc`] | Executar els compiladors de C i C++ de luna des d'un script sota `luna run`. |
+| [`@std.bridge`] | Codi de la caixa d'un client del pont que crida el seu motor (LÖVE, Cuberite o qualsevol programa que incrusta Lua). |
 
 ## Vegeu també
 

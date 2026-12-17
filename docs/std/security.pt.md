@@ -13,6 +13,7 @@ Estes módulos mantêm as senhas e os dados seguros. Use-os em vez de código pr
 | [`@std.crypto`] | Resumos, HMAC, chaves, assinaturas, criptografia e derivação de chaves. |
 | [`@std.hash`] | Hashes rápidos como CRC-32 e xxHash. Não servem para senhas nem segredos. |
 | [`@std.tls`] | Conexões e servidores TLS, com certificados. |
+| [`@std.sandbox`] | Código Lua em um estado próprio, com limites de instruções, tempo e memória. |
 
 Use [`@std.hash`] apenas para somas de verificação e tabelas. Uma soma de verificação mostra que os dados mudaram por acidente. Ela não impede um atacante, e [`@std.crypto`] tem os resumos que impedem.
 

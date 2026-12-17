@@ -12,13 +12,18 @@ A project can use a Lua library from a git repository. `luna add` names it once,
 Name a git repository the way Go does, with no scheme:
 
 ```sh
-luna add github.com/rxi/json.lua
-luna add github.com/kikito/inspect.lua
+luna add github.com/rxi/json.lua github.com/kikito/inspect.lua
 ```
 
 ```text
-+ github.com/rxi/json.lua v0.1.2 (json)
-+ github.com/kikito/inspect.lua v3.1.3 (inspect)
+❯ luna add  orbit · 2 packages
+  ✓ added  github.com/kikito/inspect.lua  v3.1.3 · inspect, perf
+  ✓ added  github.com/rxi/json.lua  v0.1.2 · json
+  ✓ Luna.lock
+
+● added 2 dependencies
+    github.com/kikito/inspect.lua   v3.1.3
+    github.com/rxi/json.lua         v0.1.2
 ```
 
 Luna writes the requirement in the `[dependencies]` table of `Luna.toml`, pins the exact files in `Luna.lock` (commit both), and keeps a copy of the modules in `.luna/deps/`, which the editor reads. Then `require("json")` works.

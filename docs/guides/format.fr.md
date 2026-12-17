@@ -18,7 +18,10 @@ luna fmt
 ```
 
 ```text
-● 1 of 6 file(s) formatted
+❯ luna fmt  hello · 6 files
+  ✓ src/messy.lua         formatted
+
+● 1 of 6 file(s) formatted  0.01 s
 ```
 
 Un fichier avec des espaces en trop et sans sauts de ligne, comme celui-ci :
@@ -46,8 +49,10 @@ luna fmt --check
 ```
 
 ```text
-src/messy.lua
-● 1 of 6 file(s) would change
+❯ luna fmt --check  hello · 6 files
+  ⚠ src/messy.lua         would change
+
+● 1 of 6 file(s) would change  run luna fmt
 ```
 
 ## Formater du texte depuis l'entrée standard
@@ -98,9 +103,17 @@ max_line_length = 100
 Avec ces réglages, `luna fmt --check` liste le fichier qui a des espaces, et `luna fmt` remplace son indentation par des tabulations :
 
 ```text
-src/tabs.lua
-● 1 of 1 file(s) would change
-● 1 of 1 file(s) formatted
+❯ luna fmt --check  tabs · 1 file
+  ⚠ src/tabs.lua  would change
+
+● 1 of 1 file(s) would change  run luna fmt
+```
+
+```text
+❯ luna fmt  tabs · 1 file
+  ✓ src/tabs.lua  formatted
+
+● 1 of 1 file(s) formatted  0.08 s
 ```
 
 Le fichier a maintenant des tabulations :
@@ -138,9 +151,11 @@ Changez le style dans `[fmt]`, et non dans ce fichier. Le prochain `luna fmt` r�
 - `error[E0901]` signifie que le fichier ne s'analyse pas. luna laisse le fichier tel quel, et ne le formate pas :
 
 ```text
+❯ luna fmt  hello · 6 files
 error[E0901]: src/broken.lua: does not parse: left as it is
    = note: `luna --explain E0901`
-● 0 of 1 file(s) formatted
+
+● 0 of 6 file(s) formatted  0.00 s
 ```
 
 Corrigez d'abord l'erreur de syntaxe. Voir [Dépannage](../help/troubleshooting.md).

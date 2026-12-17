@@ -41,10 +41,14 @@ luna task gen
 ```
 
 ```text
+❯ luna task gen  hello · gen
+  ○ gen  luna run scripts/gen.lua
   ✓ gen  luna run scripts/gen.lua · 0.1 s
+
+● 1 task done  0.1 s
 ```
 
-Luna afișează antetul `❯ luna task gen` pe stderr înaintea fiecărei sarcini. Sarcina folosește intrarea și ieșirea terminalului. Un nume folosește litere mici și cifre, cu `_`, `:` și `-` după primul caracter, și cel mult 64 de caractere: `db:seed` și `gen-docs` sunt nume valide. Un `desc` este o singură linie de text, fără caractere de control.
+Luna afișează antetul `❯ luna task gen` pe stderr, o linie înainte de fiecare sarcină, o linie `✓` după ea și o linie de încheiere cu numărul și timpul. Sarcina folosește intrarea și ieșirea terminalului. Un nume folosește litere mici și cifre, cu `_`, `:` și `-` după primul caracter, și cel mult 64 de caractere: `db:seed` și `gen-docs` sunt nume. Un `desc` este o linie de text, fără caractere de control.
 
 ## Rulează întâi alte sarcini
 
@@ -120,7 +124,9 @@ echo "exit code: $?"
 ```
 
 ```text
-  ✓ gen  luna run scripts/gen.lua · 0.1 s
+❯ luna task check  hello · gen → check
+  ○ gen  luna run scripts/gen.lua
+  ✗ gen  task gen failed: exited with code 3 · 0.1 s
 error[E1007]: task gen failed: exited with code 3
    = note: `luna --explain E1007`
 exit code: 3

@@ -5,7 +5,7 @@ order: 60
 
 # The standard library
 
-The standard library, `@std`, has 60 modules. Each one is loaded with `require("@std.<name>")`, and `std.<name>` works too. The modules are grouped by topic in the pages of this section. Each module is documented with every function, and each example in its documentation is tested.
+The standard library, `@std`, has 62 modules. Each one is loaded with `require("@std.<name>")`, and `std.<name>` works too. The modules are grouped by topic in the pages of this section. Each module is documented with every function, and each example in its documentation is tested.
 
 | Module | What it is for |
 |---|---|
@@ -13,6 +13,7 @@ The standard library, `@std`, has 60 modules. Each one is loaded with `require("
 | [`@std.async`] | Tasks, groups, channels, timeouts and cancellation, over one event loop. |
 | [`@std.bench`] | Benchmarks that report the time and the rate of each function. |
 | [`@std.bit`] | Bit operations on integers. |
+| [`@std.bridge`] | Code in a bridge client's box that calls its engine (LÖVE, Cuberite or any program that embeds Lua). |
 | [`@std.bytes`] | Binary data in strings: build, read and split bytes. |
 | [`@std.cc`] | Run luna's C and C++ compilers from a script under `luna run`. |
 | [`@std.class`] | Classes with inheritance, and checks of an object's class. |
@@ -49,6 +50,7 @@ The standard library, `@std`, has 60 modules. Each one is loaded with `require("
 | [`@std.process`] | Run other programs, read their output and talk to them while they run. |
 | [`@std.random`] | Random numbers: a seeded generator for tests and a secure one for secrets. |
 | [`@std.regex`] | Regular expressions with PCRE2 and its JIT. |
+| [`@std.sandbox`] | Lua code in a state of its own, with limits on instructions, time and memory. |
 | [`@std.schema`] | Check that a value has the shape that a description gives. |
 | [`@std.semver`] | Semantic versions: parse, compare and match ranges. |
 | [`@std.serialize`] | Lua values as Lua source, and back, in a deterministic order. |

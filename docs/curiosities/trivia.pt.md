@@ -9,7 +9,7 @@ Estes fatos são pequenos, e cada um é verdadeiro para o luna hoje. Eles estão
 
 ## A versão
 
-`luna --version` imprime `luna 0.1.0 creciente (3f9c2a1)`: a versão para a qual se trabalha, `creciente` (como a lua) para um build de um commit que não é um release, e o commit. Um release imprime só `luna 0.1.0 (3f9c2a1)`. `luna version` imprime a mesma linha e `luna version --verbose` todos os campos: o commit, as versões de Lua e de LLVM, o target e a API do backend (a interface entre as duas camadas do luna).
+`luna --version` imprime `luna 0.2.3 creciente (3f9c2a1)`: a versão para a qual se trabalha, `creciente` (crescente, como a lua) para a compilação de um commit que não é uma release, e o commit. Uma release imprime, em vez disso, o nome da sua série, como `luna 0.2.3 Lucero (3f9c2a1)`. `luna version` imprime a mesma linha, e `luna version --verbose` imprime todos os campos: o commit, as versões do Lua e do LLVM, o alvo e a API do backend (a interface entre as duas camadas do luna).
 
 ## Nomes das ferramentas
 
@@ -58,6 +58,6 @@ O `luna test` também executa os exemplos nos comentários de documentação dos
 
 ## O executável é grande de propósito
 
-O arquivo `luna` tem cerca de 257 MiB, porque o compilador está dentro dele. [Um binário](../concepts/binary.md) explica essa escolha.
+O arquivo `luna` tem cerca de 250 MiB, porque o compilador está dentro dele. [Um binário](../concepts/binary.md) explica essa escolha.
 
 Veja também: [Armadilhas do Lua 5.1](../tour/gotchas.md), com as diferenças que mais importam.

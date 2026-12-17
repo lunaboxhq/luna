@@ -18,6 +18,7 @@ Aceste module te ajută să compilezi programe complete: linia lor de comandă, 
 | [`@std.bench`] | Benchmark-uri care raportează timpul și ritmul fiecărei funcții. |
 | [`@std.embed`] | Fișiere pe care `luna build` le pune în interiorul unui binar. |
 | [`@std.cc`] | Rulează compilatoarele C și C++ ale lui luna dintr-un script, sub `luna run`. |
+| [`@std.bridge`] | Cod din caseta unui client al punții care își apelează motorul (LÖVE, Cuberite sau orice program care încorporează Lua). |
 
 ## Vezi și
 

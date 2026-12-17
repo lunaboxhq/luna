@@ -5,7 +5,7 @@ order: 60
 
 # La biblioteca estàndard
 
-La biblioteca estàndard, `@std`, té 60 mòduls. Cada un es carrega amb `require("@std.<name>")`, i `std.<name>` també funciona. Els mòduls estan agrupats per tema a les pàgines d'aquesta secció. Cada mòdul està documentat amb cada funció, i cada exemple de la seva documentació es prova.
+La biblioteca estàndard, `@std`, té 62 mòduls. Cada un es carrega amb `require("@std.<name>")`, i `std.<name>` també funciona. Els mòduls estan agrupats per tema a les pàgines d'aquesta secció. Cada mòdul està documentat amb cada funció, i cada exemple de la seva documentació es prova.
 
 | Mòdul | Per a què serveix |
 |---|---|
@@ -13,6 +13,7 @@ La biblioteca estàndard, `@std`, té 60 mòduls. Cada un es carrega amb `requir
 | [`@std.async`] | Tasques, grups, canals, límit de temps i cancel·lació, sobre un sol bucle d'esdeveniments. |
 | [`@std.bench`] | Punts de referència que informen del temps i de la velocitat de cada funció. |
 | [`@std.bit`] | Operacions de bits sobre enters. |
+| [`@std.bridge`] | Codi de la caixa d'un client del pont que crida el seu motor (LÖVE, Cuberite o qualsevol programa que incrusta Lua). |
 | [`@std.bytes`] | Dades binàries en cadenes: crear, llegir i partir bytes. |
 | [`@std.cc`] | Executar els compiladors de C i C++ de luna des d'un script sota `luna run`. |
 | [`@std.class`] | Classes amb herència, i comprovacions de la classe d'un objecte. |
@@ -49,6 +50,7 @@ La biblioteca estàndard, `@std`, té 60 mòduls. Cada un es carrega amb `requir
 | [`@std.process`] | Executar altres programes, llegir la seva sortida i parlar-hi mentre s'executen. |
 | [`@std.random`] | Nombres aleatoris: un generador amb llavor per a proves i un de segur per a secrets. |
 | [`@std.regex`] | Expressions regulars amb PCRE2 i el seu JIT. |
+| [`@std.sandbox`] | Codi Lua en un estat propi, amb límits d'instruccions, temps i memòria. |
 | [`@std.schema`] | Comprovar que un valor té la forma que dona una descripció. |
 | [`@std.semver`] | Versions semàntiques: analitzar, comparar i comparar rangs. |
 | [`@std.serialize`] | Valors de Lua com a codi Lua, i a l'inrevés, en un ordre determinista. |

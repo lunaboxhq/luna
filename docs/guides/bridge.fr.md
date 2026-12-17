@@ -340,7 +340,7 @@ std = ["semver", "text"]
 
 ## Limites
 
-- Linux seulement pour l'instant. Les tubes sont des FIFO Unix ; Windows et macOS viendront avec leurs cibles.
+- Linux, macOS et Windows. L'hôte et le moteur se parlent par des FIFO sous Linux et macOS, et par des tubes nommés sous Windows. Sous Windows, un moteur sans fonction de sleep (`luna.config{ sleep = fn }`) fait occuper un cœur au SDK pendant qu'il attend.
 - Le moteur doit avoir `os` et `io`. Les moteurs qui les retirent (mods en sandbox) ne sont pas pris en charge, et `require("luna")` le dit.
 - Les champs d'un handle ne sont pas proxifiés. Seules les méthodes le sont.
 - Un client qui meurt sans `luna.close()` est repéré en une seconde (l'hôte vérifie son processus) et ses handles sont libérés. Si l'hôte meurt, l'appel suivant lève `[luna] the host is gone` ; avec `server = "auto"` l'appel d'après démarre un hôte de nouveau. Un handle d'une connexion fermée lève `handle of a closed connection`.

@@ -18,11 +18,12 @@ luna run --watch app.lua
 Luna executa el script i després espera. Quan desa un fitxer que el script ha carregat, luna el torna a executar. Prem `Ctrl-C` per aturar el vigilant. Així es veu una sessió després d'un desat que canvia `app.lua`:
 
 ```text
+❯ luna run --watch  app.lua · 1 file watched
 tick
-── exited with code 0 · watching 1 file ──
-── restarting: app.lua changed ──
+  ✓ exited with code 0 · watching 1 file
+  ↻ app.lua changed · restarted in 0.00 s
 tock
-── exited with code 0 · watching 1 file ──
+  ✓ exited with code 0 · watching 1 file
 ```
 
 Si el script falla, luna imprimeix l'error i continua vigilant. Desa la correcció, i luna torna a executar el script.

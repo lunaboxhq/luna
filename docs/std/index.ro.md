@@ -5,7 +5,7 @@ order: 60
 
 # Biblioteca standard
 
-Biblioteca standard, `@std`, are 60 de module. Fiecare se încarcă cu `require("@std.<name>")`, iar `std.<name>` funcționează și el. Modulele sunt grupate pe teme în paginile acestei secțiuni. Fiecare modul este documentat cu fiecare funcție, iar fiecare exemplu din documentație este testat.
+Biblioteca standard, `@std`, are 62 de module. Fiecare se încarcă cu `require("@std.<name>")`, iar `std.<name>` funcționează și el. Modulele sunt grupate pe teme în paginile acestei secțiuni. Fiecare modul este documentat cu fiecare funcție, iar fiecare exemplu din documentație este testat.
 
 | Modul | Pentru ce este |
 |---|---|
@@ -13,6 +13,7 @@ Biblioteca standard, `@std`, are 60 de module. Fiecare se încarcă cu `require(
 | [`@std.async`] | Sarcini, grupuri, canale, limite de timp și anulare, pe o singură buclă de evenimente. |
 | [`@std.bench`] | Benchmark-uri care raportează timpul și ritmul fiecărei funcții. |
 | [`@std.bit`] | Operații pe biți cu numere întregi. |
+| [`@std.bridge`] | Cod din caseta unui client al punții care își apelează motorul (LÖVE, Cuberite sau orice program care încorporează Lua). |
 | [`@std.bytes`] | Date binare în șiruri: creează, citește și împarte octeți. |
 | [`@std.cc`] | Rulează compilatoarele C și C++ ale lui luna dintr-un script, sub `luna run`. |
 | [`@std.class`] | Clase cu moștenire și verificări ale clasei unui obiect. |
@@ -49,6 +50,7 @@ Biblioteca standard, `@std`, are 60 de module. Fiecare se încarcă cu `require(
 | [`@std.process`] | Rulează alte programe, citește ieșirea lor și vorbește cu ele cât rulează. |
 | [`@std.random`] | Numere aleatoare: un generator cu sămânță pentru teste și unul sigur pentru secrete. |
 | [`@std.regex`] | Expresii regulate cu PCRE2 și JIT-ul lui. |
+| [`@std.sandbox`] | Cod Lua într-o stare proprie, cu limite de instrucțiuni, timp și memorie. |
 | [`@std.schema`] | Verifică dacă o valoare are forma pe care o descrie o descriere. |
 | [`@std.semver`] | Versiuni semantice: analizează, compară și potrivește intervale. |
 | [`@std.serialize`] | Valori Lua ca cod sursă Lua, și înapoi, într-o ordine deterministă. |

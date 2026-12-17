@@ -9,7 +9,7 @@ Aquests fets són petits, i cadascun és cert per a luna avui. Són aquí perqu�
 
 ## La versió
 
-`luna --version` imprimeix `luna 0.1.0 creciente (3f9c2a1)`: la versió cap a la qual es treballa, `creciente` (creixent, com la lluna) per a un build d'un commit que no és un release, i el commit. Un release imprimeix només `luna 0.1.0 (3f9c2a1)`. `luna version` imprimeix la mateixa línia i `luna version --verbose` tots els camps: el commit, les versions de Lua i de LLVM, el target i l'API del backend (la interfície entre les dues capes de luna).
+`luna --version` mostra `luna 0.2.3 creciente (3f9c2a1)`: la versió cap a la qual es treballa, `creciente` (creixent, com la lluna) per a una compilació d'un commit que no és una publicació, i el commit. Una publicació mostra en canvi el nom de la seva sèrie, com `luna 0.2.3 Lucero (3f9c2a1)`. `luna version` mostra la mateixa línia, i `luna version --verbose` mostra tots els camps: el commit, les versions de Lua i LLVM, l'objectiu i l'API del backend (la interfície entre les dues capes de luna).
 
 ## Noms de les eines
 
@@ -58,6 +58,6 @@ En un script, `arg[0]` és el nom que has escrit, i `arg[1]` i la resta són els
 
 ## L'executable és gran a propòsit
 
-El fitxer `luna` ocupa uns 257 MiB, perquè el compilador hi és a dins. [Un sol binari](../concepts/binary.md) explica aquesta decisió.
+El fitxer `luna` ocupa uns 250 MiB, perquè el compilador hi és a dins. [Un sol binari](../concepts/binary.md) explica aquesta decisió.
 
 Vegeu també: [Trampes de Lua 5.1](../tour/gotchas.md) per a les diferències que més importen.

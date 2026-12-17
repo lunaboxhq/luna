@@ -23,10 +23,10 @@ Ces tailles viennent de cette version de luna, compilée pour `linux/amd64`. Un 
 
 | Programme | `-O speed` | `-O size` |
 |---|---|---|
-| `print("hello")` | 271 672 octets | 234 712 octets |
-| requiert `@std.json` | 308 312 octets | 266 296 octets |
-| requiert `@std.markdown` | 783 672 octets | 694 808 octets |
-| requiert `@std.regex` | 973 240 octets | 796 856 octets |
+| `print("hello")` | 282 008 octets | 244 920 octets |
+| requiert `@std.json` | 318 584 octets | 276 568 octets |
+| requiert `@std.markdown` | 793 944 octets | 704 952 octets |
+| requiert `@std.regex` | 981 400 octets | 804 824 octets |
 
 Les tailles changent d'une version de luna à l'autre. Mesurez votre propre programme avec `ls -l` après chaque compilation.
 

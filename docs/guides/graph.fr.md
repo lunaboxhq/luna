@@ -12,6 +12,7 @@ order: 25
 Sans argument, `luna graph` dessine l'entrée du projet et ce qu'elle requiert. Un fichier convient aussi : `luna graph app.lua`.
 
 ```text
+❯ luna graph  orbit · 3 modules · 2 of @std
 src/main.lua
 ├── greet
 │   ├── util
@@ -19,6 +20,8 @@ src/main.lua
 ├── util ↑
 ├── @std.tablex ↑
 └── @std.int64 ◆
+
+● 5 modules  luna graph --format svg -o graph.svg
 ```
 
 Chaque module est suspendu au premier module qui l'a requis, dans l'ordre des `require`. `↑` marque un module déjà montré plus haut, `↺` un require qui ferme un cycle (les cycles sont listés avec leur chemin complet à la fin) et `◆` un module avec du code natif. Les modules d'une bibliothèque montrent le paquet entre crochets. Ajoutez `--std` pour déplier `@std` : ses modules, ses parties internes et ses cœurs natifs. `--depth 2` garde ce qui est à deux `require` au plus de l'entrée, comptés par le chemin le plus court (ce que l'entrée requiert elle-même reste toujours à 1) ; un module qui a perdu ce qu'il requiert finit par `…`. Les marques atténuées disent `généré` pour un module que `build.lua` a fait et `non récupéré` pour une dépendance dont les fichiers ne sont pas sur le disque. L'arbre tient dans la largeur du terminal : un nom long est coupé avec `…` et une chaîne profonde replie son indentation en `…(+N)`.
@@ -43,6 +46,7 @@ Une image demande `-o fichier` ou un tube : `luna graph --format svg -o modules.
 `--focus` garde ce dont un module dépend et ce qui l'utilise :
 
 ```text
+❯ luna graph  orbit · 3 modules
 used by
 ├── greet
 │   └── src/main.lua
@@ -51,6 +55,8 @@ used by
 util
 depends on
   nothing
+
+● 3 modules  luna graph --format svg -o graph.svg
 ```
 
 ## Voir ce que pèse chaque module
@@ -58,15 +64,20 @@ depends on
 `--sizes` ajoute deux colonnes : ce que chaque module ajoute à un binaire et ce que le retirer économiserait, en ne comptant que ce que rien d'autre ne requiert. Les modules Lua pèsent leur bytecode et les modules natifs de `@std` leur objet compilé pour la cible. Choisissez-les avec `-t` et `-O` comme dans `luna build` ; ils n'ont de sens qu'avec `--sizes` (ou `--format treemap`) et sans lui ce sont une erreur d'usage.
 
 ```text
-                                                                             own size  if removed
-src/main.lua                                                                    474 B     70.0 KB
-├── greet                                                                       471 B       471 B
-│   ├── util                                                                    220 B       220 B
-│   └── @std.tablex                                                           27.5 KB     27.5 KB
-└── @std.int64 ◆                                                              41.3 KB     41.3 KB
+❯ luna graph --sizes  orbit · 3 modules · 2 of @std
+                                                         own size  if removed
+src/main.lua                                                412 B     69.6 KB
+├── greet                                                   277 B       277 B
+│   ├── util                                                 94 B        94 B
+│   └── @std.tablex                                       27.5 KB     27.5 KB
+├── util ↑
+├── @std.tablex ↑
+└── @std.int64 ◆                                          41.3 KB     41.3 KB
 
-runtime (the Lua VM): 451.1 KB
-modules: 70.0 KB
+runtime (the Lua VM): 453.6 KB
+modules: 69.6 KB
+
+● 5 modules  luna graph --format svg -o graph.svg
 ```
 
 ## Voir les paquets

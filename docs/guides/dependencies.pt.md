@@ -12,13 +12,18 @@ Um projeto pode usar uma biblioteca Lua de um repositório git. `luna add` a nom
 Nomeie um repositório git como no Go, sem esquema:
 
 ```sh
-luna add github.com/rxi/json.lua
-luna add github.com/kikito/inspect.lua
+luna add github.com/rxi/json.lua github.com/kikito/inspect.lua
 ```
 
 ```text
-+ github.com/rxi/json.lua v0.1.2 (json)
-+ github.com/kikito/inspect.lua v3.1.3 (inspect)
+❯ luna add  orbit · 2 packages
+  ✓ added  github.com/kikito/inspect.lua  v3.1.3 · inspect, perf
+  ✓ added  github.com/rxi/json.lua  v0.1.2 · json
+  ✓ Luna.lock
+
+● added 2 dependencies
+    github.com/kikito/inspect.lua   v3.1.3
+    github.com/rxi/json.lua         v0.1.2
 ```
 
 O luna escreve o requisito na tabela `[dependencies]` do `Luna.toml`, fixa os arquivos exatos no `Luna.lock` (faça commit dos dois) e guarda uma cópia dos módulos em `.luna/deps/`, que o editor lê. Depois `require("json")` funciona.

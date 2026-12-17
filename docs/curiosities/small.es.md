@@ -5,7 +5,7 @@ order: 20
 
 # Por qué el hola mundo es pequeño
 
-Un programa que imprime una línea se convierte en un binario de unos 266 KB. Ese archivo se ejecuta en cualquier máquina Linux x86_64, sin tener nada más instalado. Esta página muestra adónde van los bytes. [Ejecutar y compilar](../concepts/runtime.md) explica el diseño que hay detrás.
+Un programa que imprime una línea se convierte en un binario de unos 276 KB. Ese archivo se ejecuta en cualquier máquina Linux x86_64, sin tener nada más instalado. Esta página muestra adónde van los bytes. [Ejecutar y compilar](../concepts/runtime.md) explica el diseño que hay detrás.
 
 ## Los tamaños
 
@@ -13,11 +13,11 @@ El proyecto de [Tu primer proyecto](../start/project.md) se compila a estos tama
 
 | Modo | Bytes |
 |---|---|
-| `-O speed` (el valor por defecto) | 272,152 |
-| `-O size` | 235,192 |
-| `-O debug` | 1,174,992 |
+| `-O speed` (el valor por defecto) | 282,488 |
+| `-O size` | 245,400 |
+| `-O debug` | 1,228,568 |
 
-`-O size` ahorra 36,960 bytes. `-O debug` conserva el código que los otros dos modos eliminan, además de la información de depuración.
+`-O size` ahorra 37,088 bytes. `-O debug` conserva el código que los otros dos modos eliminan, además de la información de depuración.
 
 ## Adónde van los bytes
 
@@ -28,11 +28,11 @@ luna readelf -S dist/hello | grep -E "\.rodata|\.text"
 ```
 
 ```text
-  [ 2] .rodata           PROGBITS        0000000000200260 000260 00867c 00 AMS  0   0 32
-  [ 5] .text             PROGBITS        000000000020fdc0 00edc0 03239b 00  AX  0   0 64
+  [ 2] .rodata           PROGBITS        00000000002002a0 0002a0 0086bc 00 AMS  0   0 32
+  [ 5] .text             PROGBITS        000000000020ff80 00ef80 0339d1 00  AX  0   0 64
 ```
 
-La columna `Size` da el tamaño en hexadecimal. `03239b` son 205,723 bytes de código, y `00867c` son 34,428 bytes de datos de solo lectura.
+La columna `Size` da el tamaño en hexadecimal. `0339d1` son 211,409 bytes de código, y `0086bc` son 34,492 bytes de datos de solo lectura.
 
 El código es la máquina virtual de Lua, y las funciones de C que llama: el formato de cadenas, la asignación de memoria y las partes de la biblioteca C que usa Lua. Tu programa añade solo su bytecode, que es pequeño. La mayor parte del binario es igual para cualquier programa de Lua.
 

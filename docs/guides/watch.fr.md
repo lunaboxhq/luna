@@ -18,11 +18,12 @@ luna run --watch app.lua
 Luna exécute le script, puis attend. Quand vous sauvegardez un fichier que le script a chargé, luna relance le script. Appuyez sur `Ctrl-C` pour arrêter la surveillance. Voici une session après une sauvegarde qui modifie `app.lua` :
 
 ```text
+❯ luna run --watch  app.lua · 1 file watched
 tick
-── exited with code 0 · watching 1 file ──
-── restarting: app.lua changed ──
+  ✓ exited with code 0 · watching 1 file
+  ↻ app.lua changed · restarted in 0.00 s
 tock
-── exited with code 0 · watching 1 file ──
+  ✓ exited with code 0 · watching 1 file
 ```
 
 Si le script échoue, luna affiche l'erreur et continue de surveiller. Sauvegardez la correction, et luna relance le script.

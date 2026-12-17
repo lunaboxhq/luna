@@ -340,7 +340,7 @@ std = ["semver", "text"]
 
 ## Limits
 
-- Linux only for now. The pipes are Unix FIFOs; Windows and macOS come with their targets.
+- Linux, macOS and Windows. The host and the engine talk through FIFOs on Linux and macOS and through named pipes on Windows. On Windows, an engine without a sleep function (`luna.config{ sleep = fn }`) makes the SDK spin the CPU while it waits.
 - The engine needs `os` and `io`. Engines that remove them (sandboxed mods) are not supported, and `require("luna")` says so.
 - Fields of a handle are not proxied. Only methods are.
 - A client that dies without `luna.close()` is noticed within a second (the host checks its process), and its handles are released. When the host dies, the next call raises `[luna] the host is gone`; with `server = "auto"` the call after it starts a host again. A handle that belongs to a closed connection raises `handle of a closed connection`.
