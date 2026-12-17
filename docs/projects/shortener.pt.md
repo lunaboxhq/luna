@@ -170,13 +170,14 @@ luna test
 ```
 
 ```text
+❯ luna test  shortener · 1 file
 tests/app_test.lua (0.08 s)
   ✓ shortener > creates a short link
   ✓ shortener > redirects and counts the hit
   ✓ shortener > refuses a url that is not http
   ✓ shortener > unknown codes are 404
 
-4 test(s) in 1 file(s): 4 passed, 0 failed (0.1 s)
+● 4 test(s) in 1 file(s): 4 passed, 0 failed (0.1 s)
 ```
 
 ## Executar o servidor

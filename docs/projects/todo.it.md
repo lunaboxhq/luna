@@ -175,11 +175,12 @@ luna test
 ```
 
 ```text
+❯ luna test  todo · 1 file
 tests/store_test.lua (0.13 s)
   ✓ store > a missing file is an empty list
   ✓ store > saves and loads the todos
 
-2 test(s) in 1 file(s): 2 passed, 0 failed (0.1 s)
+● 2 test(s) in 1 file(s): 2 passed, 0 failed (0.1 s)
 ```
 
 ## Compila il binario
