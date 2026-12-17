@@ -1154,17 +1154,18 @@ print(fs.read("notes.txt"))
 
 *the program uses an @std module its target's system cannot run yet*
 
-Some native `@std` modules need what a system does not give them yet: the
-event loop of `@std.async` is epoll's, which only Linux has until the host
-ports of macOS and Windows. `luna build` refuses a program that requires one
-of them for such a target, with the reason, instead of making a binary that
-fails when it runs. The list is in `internals/specs/release-pipeline.md`.
+A system may lack what a native `@std` module needs. `luna build` refuses a
+program that requires such a module for that system, with the reason, instead
+of making a binary that fails when it runs. Every module is available on
+Linux, macOS and Windows today, so no program is refused; the list of what a
+system cannot run is `src/cmd/build/platforms.lua` (see
+`internals/specs/release-pipeline.md`).
 
 ```lua
--- luna build -t macos/arm64 app.lua   (app.lua requires @std.async)
+-- luna build -t macos/arm64 app.lua   (app.lua requires a module macOS cannot run)
 ```
 
-Build for Linux, or leave that module out of the program:
+Build for a system that can run it, or leave that module out of the program:
 
 ```lua
 -- luna build -t linux/arm64 app.lua

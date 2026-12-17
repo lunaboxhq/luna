@@ -104,28 +104,34 @@ below are what luna printed when this README was written:
 
 ```console
 $ luna init hello
-created project "hello" in hello
-  Luna.toml
-  README.md
-  .gitignore
-  .editorconfig
-  .luarc.json
-  src/main.lua
-  src/greet.lua
-  tests/greet_test.lua
-  .git/  (an empty git repository)
+❯ luna init  hello
+  ✓ Luna.toml
+  ✓ README.md
+  ✓ .gitignore
+  ✓ .editorconfig
+  ✓ .luarc.json
+  ✓ src/main.lua
+  ✓ src/greet.lua
+  ✓ tests/greet_test.lua
+  ✓ .git        an empty git repository
+
+● hello is ready
+    cd hello && luna run   run it
+    luna test              test it
+    luna build             make a binary
 
 $ cd hello && luna run
 Hello, world!
 
 $ luna test
-tests/greet_test.lua (0.05 s)
+❯ luna test  hello · 2 files
+tests/greet_test.lua (0.06 s)
   ✓ greets by name
 
-src/greet.lua (0.05 s)
+src/greet.lua (0.06 s)
   ✓ doc: greet.hello (block 1)
 
-2 test(s) in 2 file(s): 2 passed, 0 failed (0.1 s)
+● 2 test(s) in 2 file(s): 2 passed, 0 failed (0.1 s)
 
 $ luna build
 ❯ luna build  hello 0.1.0 · speed · linux/amd64
@@ -163,6 +169,7 @@ misspelled function is found before the program runs:
 
 ```console
 $ luna lint
+❯ luna lint  hello
 error[L1002]: Undefined field `raed`.
   --> src/main.lua:2:10
    |
@@ -171,7 +178,7 @@ error[L1002]: Undefined field `raed`.
    |
    = note: `undefined-field` (correctness): `luna --explain L1002`
 
-● 1 error(s), 0 warning(s) in 1 file(s)
+● 1 error(s), 0 warning(s) in 1 file(s)  2.0 s
 ```
 
 `luna task check` is the one command to run before a commit:
