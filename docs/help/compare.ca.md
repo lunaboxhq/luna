@@ -35,8 +35,8 @@ Tria Go quan un programa necessiti tipus estàtics, o quan vulguis un ecosistema
 
 Usa una altra eina quan es compleixi una d'aquestes condicions:
 
-- Necessites un binari per a Windows, macOS o WebAssembly. Luna encara no els compila.
-- Necessites una versió estable. Luna és pre-alpha, i les seves ordres i la seva sortida poden canviar.
+- Necessites un binari per a WebAssembly. Luna encara no n'en compila cap.
+- Necessites una versió estable. Luna està en beta, i les seves ordres i la seva sortida encara poden canviar abans de la 1.0.
 - Necessites una biblioteca que només existeix amb LuaJIT.
 
 ## Vegeu també

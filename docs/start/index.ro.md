@@ -5,9 +5,9 @@ order: 10
 
 # Începe aici
 
-Aceste pagini te duc de la un checkout al sursei la un proiect care funcționează. Citește-le în ordine:
+Aceste pagini te duc de la zero la un proiect care funcționează. Citește-le în ordine:
 
-1. [Instalează luna](install.md) compilează executabilul `luna`.
+1. [Instalează luna](install.md) obține executabilul `luna`.
 2. [Primul tău program](hello.md) rulează un script și citește o eroare.
 3. [Primul tău proiect](project.md) creează un proiect, îl testează și compilează un binar.
 4. [Configurează editorul](editors.md) conectează luna la editorul tău.

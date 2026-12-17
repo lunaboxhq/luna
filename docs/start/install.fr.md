@@ -147,7 +147,7 @@ Il vous faut un seul programme : un luna. N'importe quelle version publiée conv
    luna 0.2.3 creciente (<commit>)
    ```
 
-`luna build` écrit l'exécutable dans `./luna`, à la racine du dépôt. L'exécutable pèse environ 257 MiB, parce que le compilateur est à l'intérieur. Une compilation depuis un commit qui n'est pas une version affiche `creciente` (croissante) à la place du nom de la version.
+`luna build` écrit l'exécutable dans `./luna`, à la racine du dépôt. L'exécutable pèse environ 250 MiB, parce que le compilateur est à l'intérieur. Une compilation depuis un commit qui n'est pas une version affiche `creciente` (croissante) à la place du nom de la version.
 
 Docker n'est pas nécessaire. C'est une autre façon de produire la génération 0, à partir de rien et sans luna antérieur : `luna task gen0 -- --docker`. C'est ainsi que le projet vérifie que la graine est honnête.
 

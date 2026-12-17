@@ -147,7 +147,7 @@ You need one program: a luna. Any release will do (install it with one of the wa
    luna 0.2.3 creciente (<commit>)
    ```
 
-`luna build` writes the executable to `./luna`, in the repository root. The executable is about 257 MiB, because the compiler is inside it. A build from a commit that is not a release says `creciente` (waxing) in place of the release's name.
+`luna build` writes the executable to `./luna`, in the repository root. The executable is about 250 MiB, because the compiler is inside it. A build from a commit that is not a release says `creciente` (waxing) in place of the release's name.
 
 Docker is not needed. It is one more way to make generation 0, from nothing and with no earlier luna: `luna task gen0 -- --docker`. It is how the project checks that the seed is honest.
 

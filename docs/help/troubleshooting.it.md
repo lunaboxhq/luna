@@ -102,7 +102,7 @@ error[E0403]: freebsd/amd64: operating system not supported yet
    = note: `luna --explain E0403`
 ```
 
-Causa: luna compila solo binari Linux. Windows, macOS e WebAssembly sono previsti.
+Causa: luna compila binari solo per Linux, Windows e macOS. WebAssembly, FreeBSD e `windows/arm64` non sono disponibili.
 
 Soluzione: compila per uno dei target in [Target e modalità di ottimizzazione](../reference/targets.md).
 
@@ -131,7 +131,9 @@ Soluzione: imposta `HOME`, oppure imposta `LUNA_CACHE_DIR` su una directory in c
 ## Nessun test trovato
 
 ```text
-no tests found
+❯ luna test
+
+● no tests found
 ```
 
 Causa: nessun file della directory si chiama `test_*.lua` o `*_test.lua`. In questo caso luna esce con `0`, quindi un controllo in uno script non fallisce.
@@ -152,6 +154,7 @@ Soluzione: controlla il percorso. Un percorso relativo parte dalla directory cor
 ## Un test fallisce
 
 ```text
+❯ luna test  1 file
 sample_test.lua (0.10 s)
   ✗ adds
       sample_test.lua:2: expected 3, got 2
@@ -162,7 +165,7 @@ failures:
       sample_test.lua:2: expected 3, got 2
   = note: `luna --explain E0801`
 
-2 test(s) in 1 file(s): 1 passed, 1 failed (0.1 s)
+● 2 test(s) in 1 file(s): 1 passed, 1 failed (0.1 s)
 ```
 
 Causa: un'asserzione non è valida, oppure il test ha sollevato un errore. La riga è quella dell'asserzione. Il messaggio dice che cosa ci si aspettava e che cosa è arrivato.
@@ -172,8 +175,10 @@ Soluzione: correggi il codice, oppure il valore atteso se l'aspettativa è sbagl
 ## Il formattatore cambierebbe un file
 
 ```text
-unformatted.lua
-● 1 of 1 file(s) would change
+❯ luna fmt --check  1 file
+  ⚠ unformatted.lua  would change
+
+● 1 of 1 file(s) would change  run luna fmt
 ```
 
 Causa: `luna fmt --check` confronta ogni file con il suo testo formattato. Indica i file che differiscono e termina con `1`.

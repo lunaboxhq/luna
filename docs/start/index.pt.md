@@ -5,9 +5,9 @@ order: 10
 
 # Comece aqui
 
-Estas páginas levam você de um checkout do código-fonte a um projeto funcionando. Leia-as em ordem:
+Estas páginas levam você do zero a um projeto funcionando. Leia-as em ordem:
 
-1. [Instale o luna](install.md) gera o executável `luna`.
+1. [Instale o luna](install.md) obtém o executável `luna`.
 2. [Seu primeiro programa](hello.md) roda um script e lê um erro.
 3. [Seu primeiro projeto](project.md) cria um projeto, testa-o e gera um binário.
 4. [Configure seu editor](editors.md) conecta o luna ao seu editor.

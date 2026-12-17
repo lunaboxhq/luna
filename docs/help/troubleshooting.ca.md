@@ -102,7 +102,7 @@ error[E0403]: freebsd/amd64: operating system not supported yet
    = note: `luna --explain E0403`
 ```
 
-Causa: luna només compila binaris de Linux. Windows, macOS i WebAssembly estan previstos.
+Causa: luna només compila binaris per a Linux, Windows i macOS. WebAssembly, FreeBSD i `windows/arm64` no estan disponibles.
 
 Solució: compila per a un dels objectius de [Objectius i modes d'optimització](../reference/targets.md).
 
@@ -131,7 +131,9 @@ Solució: defineix `HOME`, o defineix `LUNA_CACHE_DIR` amb un directori on pugui
 ## No es troben proves
 
 ```text
-no tests found
+❯ luna test
+
+● no tests found
 ```
 
 Causa: cap fitxer del directori es diu `test_*.lua` o `*_test.lua`. En aquest cas luna surt amb `0`, de manera que una comprovació en un script no falla.
@@ -152,6 +154,7 @@ Solució: revisa el camí. Un camí relatiu comença al directori actual.
 ## Falla una prova
 
 ```text
+❯ luna test  1 file
 sample_test.lua (0.10 s)
   ✗ adds
       sample_test.lua:2: expected 3, got 2
@@ -162,7 +165,7 @@ failures:
       sample_test.lua:2: expected 3, got 2
   = note: `luna --explain E0801`
 
-2 test(s) in 1 file(s): 1 passed, 1 failed (0.1 s)
+● 2 test(s) in 1 file(s): 1 passed, 1 failed (0.1 s)
 ```
 
 Causa: una aserció no es compleix, o la prova ha llançat un error. La línia és la de l'aserció. El missatge diu què s'esperava i què ha arribat.
@@ -172,8 +175,10 @@ Solució: corregeix el codi, o el valor esperat si l'expectativa és incorrecta.
 ## El formatador canviaria un fitxer
 
 ```text
-unformatted.lua
-● 1 of 1 file(s) would change
+❯ luna fmt --check  1 file
+  ⚠ unformatted.lua  would change
+
+● 1 of 1 file(s) would change  run luna fmt
 ```
 
 Causa: `luna fmt --check` compara cada fitxer amb el seu text formatat. Esmenta els fitxers que difereixen i surt amb `1`.

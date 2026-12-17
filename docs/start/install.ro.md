@@ -147,7 +147,7 @@ Ai nevoie de un singur program: un executabil `luna`. Orice versiune publicată 
    luna 0.2.3 creciente (<commit>)
    ```
 
-`luna build` scrie executabilul în `./luna`, în rădăcina depozitului. Executabilul are circa 257 MiB, pentru că are compilatorul în interior. O compilare dintr-un commit care nu este o versiune publicată spune `creciente` (în creștere) în locul numelui versiunii.
+`luna build` scrie executabilul în `./luna`, în rădăcina depozitului. Executabilul are circa 250 MiB, pentru că are compilatorul în interior. O compilare dintr-un commit care nu este o versiune publicată spune `creciente` (în creștere) în locul numelui versiunii.
 
 Docker nu este necesar. Este încă un mod de a face generația 0, de la zero și fără nicio luna anterioară: `luna task gen0 -- --docker`. Așa verifică proiectul că sămânța este cinstită.
 

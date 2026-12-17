@@ -147,7 +147,7 @@ Necessites un programa: un luna. Qualsevol versió publicada serveix (instal·la
    luna 0.2.3 creciente (<commit>)
    ```
 
-`luna build` escriu l'executable a `./luna`, a l'arrel del repositori. L'executable pesa uns 257 MiB, perquè el compilador hi va dins. Una compilació des d'un commit que no és una versió publicada diu `creciente` (creixent) en lloc del nom de la versió.
+`luna build` escriu l'executable a `./luna`, a l'arrel del repositori. L'executable pesa uns 250 MiB, perquè el compilador hi va dins. Una compilació des d'un commit que no és una versió publicada diu `creciente` (creixent) en lloc del nom de la versió.
 
 Docker no cal. És una manera més de fer la generació 0, des de zero i sense cap luna anterior: `luna task gen0 -- --docker`. És com el projecte comprova que la llavor és honesta.
 

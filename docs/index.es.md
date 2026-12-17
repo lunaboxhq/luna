@@ -44,9 +44,9 @@ El binario contiene la máquina virtual de Lua y solo los módulos estándar que
 
 ## Estado
 
-Luna está en beta. Las funciones marcadas como terminadas funcionan y tienen pruebas, pero espera cambios incompatibles. La versión actual es Lucero (0.2.0): [instálala o compila luna desde el código fuente](start/install.md).
+Luna está en beta. Las funciones marcadas como hechas funcionan y tienen pruebas, pero espera cambios incompatibles. La versión actual es Lucero (0.2.3), la primera beta: [instálala o compila luna desde el código fuente](start/install.md).
 
-Luna se ejecuta en Linux x86_64. Compila programas para `linux/amd64`, `linux/arm64` y `linux/rv64`. También compila programas para Windows (`windows/amd64`) y macOS (`macos/arm64`, `macos/amd64`), con menos módulos de `@std` por ahora (ver [Targets](reference/targets.md)). WebAssembly está planificado.
+Luna corre en Linux (amd64, arm64 y riscv64), macOS (Apple silicon e Intel) y Windows (amd64). Desde cualquiera de ellos compila programas para `linux/amd64`, `linux/arm64`, `linux/rv64`, `windows/amd64`, `macos/arm64` y `macos/amd64`, con todos los módulos de `@std` (consulta [Targets y modos de optimización](reference/targets.md) para ver qué cambia en cada sistema). WebAssembly todavía no está disponible.
 
 ## Para agentes de IA
 

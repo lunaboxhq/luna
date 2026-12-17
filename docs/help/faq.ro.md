@@ -19,19 +19,19 @@ Nu. Luna conține Clang, LLVM și LLD. Nu rulează niciodată o unealtă din sis
 
 ## Pot descărca o versiune lansată?
 
-Da. Fiecare versiune are o arhivă pentru fiecare sistem și un instalator; [Instalează luna](../start/install.md) le are. Poți și să compilezi luna din codul sursă cu `luna task all`, după cum descrie README-ul depozitului.
+Da. Fiecare versiune lansată de pe [pagina cu versiuni](https://github.com/wux4an/luna/releases) are o arhivă pentru fiecare sistem, iar instalatoarele `https://lunabox.org/install.sh` și `https://lunabox.org/install.ps1` descarcă una; [Instalează luna](../start/install.md) le are. Poți și să compilezi luna din sursă cu `luna task all`, cum descrie README-ul depozitului.
 
-## Pentru ce sisteme poate compila luna?
+## Pe ce sisteme rulează luna și pentru care poate compila?
 
-Luna compilează binare Linux care folosesc biblioteca C musl, pentru `linux/amd64`, `linux/arm64` și `linux/rv64`. Windows, macOS și WebAssembly sunt planificate, nu disponibile. Vezi [Ținte și moduri de optimizare](../reference/targets.md).
+Luna însăși rulează pe Linux (amd64, arm64 și riscv64), macOS (Apple silicon și Intel) și Windows (amd64, Windows 10 versiunea 1903 sau mai nouă). De pe oricare dintre ele, `luna build` face executabile statice pentru `linux/amd64`, `linux/arm64`, `linux/rv64` (cu biblioteca C musl), `windows/amd64`, `macos/arm64` și `macos/amd64`. WebAssembly nu este disponibil încă. Vezi [Ținte și moduri de optimizare](../reference/targets.md).
 
 ## Cât de mare este un binar?
 
-Un program care apelează `print` are 271,672 de octeți cu `-O speed` implicit, adică aproximativ 265 KiB. Această versiune a lunii l-a măsurat pe `linux/amd64`. Cu `-O size` are aproximativ 230 KiB. Vezi [Fă un binar mai mic](../guides/size.md).
+Un program care apelează `print` are 282,008 de octeți cu `-O speed` implicit, adică aproximativ 275 KiB. Această versiune a lunii l-a măsurat pe `linux/amd64`. Cu `-O size` are aproximativ 239 KiB. Vezi [Fă un binar mai mic](../guides/size.md).
 
 ## Luna este stabilă?
 
-Nu. Luna este pre-alpha. Comenzile, opțiunile și rezultatele pot să se schimbe de la o versiune la alta. Funcțiile pe care README-ul le marchează ca finalizate funcționează și au teste.
+Nu încă. Luna este în beta: versiunea curentă este Lucero (0.2.3), prima beta. Funcționalitățile marcate ca gata în README funcționează și au teste, dar comenzile, opțiunile, ieșirea și `@std` se pot schimba încă înainte de 1.0.
 
 ## Luna rulează codul meu Lua 5.1?
 
@@ -39,7 +39,7 @@ Da. Luna rulează Lua 5.1.5, deci codul scris pentru Lua 5.1 rulează în `luna 
 
 ## Luna are manager de pachete?
 
-Nu. `luna add` și `luna tidy` nu sunt implementate încă. Modulele proprii ale unui proiect sunt fișiere Lua din proiect. Biblioteca standard, @std, este deja integrată.
+Luna administrează bibliotecile proiectului tău și nu are un registru propriu. `luna add github.com/owner/repo` adaugă un depozit git ca dependență: scrie `[dependencies]` în `Luna.toml`, fixează fișierele exacte în `Luna.lock` și le descarcă. `luna tidy` aduce cele două fișiere în acord cu codul. Vezi [Folosește bibliotecile altora](../guides/dependencies.md). Modulele proprii ale unui proiect sunt fișiere Lua din proiect, iar biblioteca standard, @std, este inclusă.
 
 ## Unde își păstrează luna cache-ul?
 

@@ -19,19 +19,19 @@ No. Luna contiene Clang, LLVM y LLD. Nunca ejecuta una herramienta de tu sistema
 
 ## ¿Puedo descargar una versión publicada?
 
-Sí. Cada versión tiene un archivo por sistema, y un instalador; [Instala luna](../start/install.md) los tiene. También puedes compilar luna desde el código fuente con `luna task all`, como describe el README del repositorio.
+Sí. Cada versión publicada en la [página de versiones](https://github.com/wux4an/luna/releases) tiene un archivo por sistema, y los instaladores `https://lunabox.org/install.sh` y `https://lunabox.org/install.ps1` descargan uno; [Instala luna](../start/install.md) explica cómo usarlos. También puedes compilar luna desde el código fuente con `luna task all`, como describe el README del repositorio.
 
-## ¿Para qué sistemas puede compilar luna?
+## ¿En qué sistemas corre luna, y para cuáles puede compilar?
 
-Luna compila binarios de Linux que usan la biblioteca C musl, para `linux/amd64`, `linux/arm64` y `linux/rv64`. Windows, macOS y WebAssembly están planificados, no disponibles. Consulta [Targets y modos de optimización](../reference/targets.md).
+Luna corre en Linux (amd64, arm64 y riscv64), macOS (Apple silicon e Intel) y Windows (amd64, Windows 10 versión 1903 o posterior). Desde cualquiera de ellos, `luna build` genera ejecutables estáticos para `linux/amd64`, `linux/arm64`, `linux/rv64` (con la biblioteca C musl), `windows/amd64`, `macos/arm64` y `macos/amd64`. WebAssembly todavía no está disponible. Consulta [Targets y modos de optimización](../reference/targets.md).
 
 ## ¿Qué tamaño tiene un binario?
 
-Un programa que llama a `print` ocupa 271,672 bytes con el valor por defecto `-O speed`, unos 265 KiB. Esta versión de luna lo midió en `linux/amd64`. Con `-O size` ocupa unos 230 KiB. Consulta [Haz un binario más pequeño](../guides/size.md).
+Un programa que llama a `print` ocupa 282,008 bytes con el valor por defecto `-O speed`, unos 275 KiB. Esta versión de luna lo midió en `linux/amd64`. Con `-O size` ocupa unos 239 KiB. Consulta [Haz un binario más pequeño](../guides/size.md).
 
 ## ¿Es luna estable?
 
-No. Luna está en pre-alpha. Los comandos, los flags y la salida pueden cambiar de una versión a otra. Las funciones que el README marca como terminadas funcionan y tienen pruebas.
+Todavía no. Luna está en beta: la versión actual es Lucero (0.2.3), la primera beta. Las funciones que el README marca como hechas funcionan y tienen pruebas, pero los comandos, las opciones, la salida y `@std` todavía pueden cambiar antes de la 1.0.
 
 ## ¿Luna ejecuta mi código de Lua 5.1?
 
@@ -39,7 +39,7 @@ Sí. Luna ejecuta Lua 5.1.5, así que el código escrito para Lua 5.1 se ejecuta
 
 ## ¿Luna tiene un gestor de paquetes?
 
-No. `luna add` y `luna tidy` todavía no están implementados. Los módulos propios de un proyecto son archivos de Lua dentro del proyecto. La biblioteca estándar, @std, viene integrada.
+Luna gestiona las bibliotecas de tu proyecto, y no tiene un registro propio. `luna add github.com/owner/repo` añade un repositorio git como dependencia: escribe `[dependencies]` en `Luna.toml`, fija los archivos exactos en `Luna.lock` y los descarga. `luna tidy` deja los dos archivos fieles al código. Consulta [Usar bibliotecas de otros](../guides/dependencies.md). Los módulos propios de un proyecto son archivos de Lua del proyecto, y la biblioteca estándar, @std, viene incluida.
 
 ## ¿Dónde guarda luna su caché?
 

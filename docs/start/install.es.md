@@ -147,7 +147,7 @@ Necesitas un luna. Cualquier versión sirve (instálala con una de las formas de
    luna 0.2.3 creciente (<commit>)
    ```
 
-`luna build` escribe el ejecutable en `./luna`, en la raíz del repositorio. El ejecutable pesa unos 257 MiB, porque el compilador va dentro. Una compilación de un commit que no es una versión publicada dice `creciente` (creciente, en fase de luna creciente) en lugar del nombre de la versión.
+`luna build` escribe el ejecutable en `./luna`, en la raíz del repositorio. El ejecutable pesa unos 250 MiB, porque el compilador va dentro. Una compilación de un commit que no es una versión publicada dice `creciente` (creciente, en fase de luna creciente) en lugar del nombre de la versión.
 
 Docker no hace falta. Es una forma más de crear la generación 0, desde cero y sin ningún luna anterior: `luna task gen0 -- --docker`. Así es como el proyecto comprueba que la semilla es honesta.
 

@@ -102,7 +102,7 @@ error[E0403]: freebsd/amd64: operating system not supported yet
    = note: `luna --explain E0403`
 ```
 
-Cauza: luna compilează doar binare Linux. Windows, macOS și WebAssembly sunt planificate.
+Cauza: luna compilează binare doar pentru Linux, Windows și macOS. WebAssembly, FreeBSD și `windows/arm64` nu sunt disponibile.
 
 Remedierea: compilează pentru una dintre țintele din [Ținte și moduri de optimizare](../reference/targets.md).
 
@@ -131,7 +131,9 @@ Remedierea: setează `HOME`, sau setează `LUNA_CACHE_DIR` la un director în ca
 ## Niciun test găsit
 
 ```text
-no tests found
+❯ luna test
+
+● no tests found
 ```
 
 Cauza: niciun fișier din director nu se numește `test_*.lua` sau `*_test.lua`. În acest caz, luna iese cu `0`, deci o verificare dintr-un script nu eșuează.
@@ -152,6 +154,7 @@ Remedierea: verifică calea. O cale relativă pornește din directorul curent.
 ## Un test eșuează
 
 ```text
+❯ luna test  1 file
 sample_test.lua (0.10 s)
   ✗ adds
       sample_test.lua:2: expected 3, got 2
@@ -162,7 +165,7 @@ failures:
       sample_test.lua:2: expected 3, got 2
   = note: `luna --explain E0801`
 
-2 test(s) in 1 file(s): 1 passed, 1 failed (0.1 s)
+● 2 test(s) in 1 file(s): 1 passed, 1 failed (0.1 s)
 ```
 
 Cauza: o aserțiune nu s-a confirmat, sau testul a ridicat o eroare. Linia este cea a aserțiunii. Mesajul spune ce se aștepta și ce a venit.
@@ -172,8 +175,10 @@ Remedierea: repară codul sau valoarea așteptată, dacă așteptarea este greș
 ## Formatatorul ar schimba un fișier
 
 ```text
-unformatted.lua
-● 1 of 1 file(s) would change
+❯ luna fmt --check  1 file
+  ⚠ unformatted.lua  would change
+
+● 1 of 1 file(s) would change  run luna fmt
 ```
 
 Cauza: `luna fmt --check` compară fiecare fișier cu textul lui formatat. Numește fișierele care diferă și iese cu `1`.

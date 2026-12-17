@@ -35,8 +35,8 @@ Choose Go when a program needs static types, or when you want a mature ecosystem
 
 Use another tool when one of these is true:
 
-- You need a binary for Windows, macOS or WebAssembly. Luna does not build them yet.
-- You need a stable release. Luna is pre-alpha, and its commands and output can change.
+- You need a binary for WebAssembly. Luna does not build one yet.
+- You need a stable release. Luna is in beta, and its commands and output can still change before 1.0.
 - You need a library that exists only with LuaJIT.
 
 ## See also

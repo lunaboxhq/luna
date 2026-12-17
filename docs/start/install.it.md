@@ -147,7 +147,7 @@ Ti serve un solo programma: un luna. Va bene qualsiasi versione pubblicata (inst
    luna 0.2.3 creciente (<commit>)
    ```
 
-`luna build` scrive l'eseguibile in `./luna`, nella radice del repository. L'eseguibile pesa circa 257 MiB, perché il compilatore è al suo interno. Una compilazione da un commit che non è una versione pubblicata dice `creciente` (crescente, la fase della luna) al posto del nome della versione.
+`luna build` scrive l'eseguibile in `./luna`, nella radice del repository. L'eseguibile pesa circa 250 MiB, perché il compilatore è al suo interno. Una compilazione da un commit che non è una versione pubblicata dice `creciente` (crescente, la fase della luna) al posto del nome della versione.
 
 Docker non serve. È un altro modo di produrre la generazione 0, da zero e senza nessun luna precedente: `luna task gen0 -- --docker`. È il modo in cui il progetto verifica che il seme sia onesto.
 

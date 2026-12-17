@@ -5,9 +5,9 @@ order: 10
 
 # Comença aquí
 
-Aquestes pàgines us porten des d'una còpia del codi font fins a un projecte que funciona. Llegiu-les en ordre:
+Aquestes pàgines et porten de no tenir res a un projecte que funciona. Llegeix-les en ordre:
 
-1. [Instal·lar luna](install.md) compila l'executable `luna`.
+1. [Instal·la luna](install.md) obté l'executable `luna`.
 2. [El primer programa](hello.md) executa un script i llegeix un error.
 3. [El primer projecte](project.md) crea un projecte, el prova i compila un binari.
 4. [Configurar l'editor](editors.md) connecta luna amb el vostre editor.

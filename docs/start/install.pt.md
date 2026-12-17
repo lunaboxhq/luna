@@ -147,7 +147,7 @@ Você precisa de um programa: um luna. Qualquer versão publicada serve (instale
    luna 0.2.3 creciente (<commit>)
    ```
 
-O `luna build` escreve o executável em `./luna`, na raiz do repositório. O executável tem cerca de 257 MiB, porque o compilador está dentro dele. Uma compilação de um commit que não é uma versão publicada diz `creciente` (crescente) no lugar do nome da versão.
+O `luna build` escreve o executável em `./luna`, na raiz do repositório. O executável tem cerca de 250 MiB, porque o compilador está dentro dele. Uma compilação de um commit que não é uma versão publicada diz `creciente` (crescente) no lugar do nome da versão.
 
 O Docker não é necessário. Ele é mais uma forma de fazer a geração 0, do zero e sem nenhum luna anterior: `luna task gen0 -- --docker`. É assim que o projeto verifica que a semente é honesta.
 

@@ -5,9 +5,9 @@ order: 10
 
 # Empieza aquí
 
-Estas páginas te llevan desde un código fuente hasta un proyecto que funciona. Léelas en orden:
+Estas páginas te llevan de cero a un proyecto que funciona. Léelas en orden:
 
-1. [Instala luna](install.md) compila el ejecutable `luna`.
+1. [Instala luna](install.md) obtiene el ejecutable `luna`.
 2. [Tu primer programa](hello.md) ejecuta un script y explica un error.
 3. [Tu primer proyecto](project.md) crea un proyecto, lo prueba y compila un binario.
 4. [Configura tu editor](editors.md) conecta luna con tu editor.

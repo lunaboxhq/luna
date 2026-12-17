@@ -35,8 +35,8 @@ Choisissez Go quand un programme a besoin de types statiques, ou quand vous voul
 
 Utilisez un autre outil quand l'une de ces conditions est vraie :
 
-- Vous avez besoin d'un binaire pour Windows, macOS ou WebAssembly. Luna ne les compile pas encore.
-- Vous avez besoin d'une version stable. Luna est en pré-alpha, et ses commandes et sa sortie peuvent changer.
+- Vous avez besoin d'un binaire pour WebAssembly. Luna n'en compile pas encore.
+- Vous avez besoin d'une version stable. Luna est en bêta, et ses commandes et sa sortie peuvent encore changer avant la version 1.0.
 - Vous avez besoin d'une bibliothèque qui n'existe qu'avec LuaJIT.
 
 ## Voir aussi

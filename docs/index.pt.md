@@ -44,9 +44,9 @@ O binário contém a VM do Lua e apenas os módulos padrão que o programa usa. 
 
 ## Status
 
-O luna está em beta. Os recursos listados como prontos funcionam e têm testes, mas espere mudanças incompatíveis. A versão atual é a Lucero (0.2.0): [instale-a ou compile o luna a partir do código-fonte](start/install.md).
+O luna está em beta. As funcionalidades listadas como prontas funcionam e têm testes, mas espere mudanças incompatíveis. A versão atual é Lucero (0.2.3), a primeira beta: [instale-o ou compile o luna a partir do código-fonte](start/install.md).
 
-O luna roda em Linux x86_64. Ele gera programas para `linux/amd64`, `linux/arm64` e `linux/rv64`. Ele também gera programas para Windows (`windows/amd64`) e macOS (`macos/arm64`, `macos/amd64`), com menos módulos `@std` por enquanto (veja [Alvos](reference/targets.md)). WebAssembly está planejado.
+O luna roda em Linux (amd64, arm64 e riscv64), macOS (Apple silicon e Intel) e Windows (amd64). De qualquer um deles ele gera programas para `linux/amd64`, `linux/arm64`, `linux/rv64`, `windows/amd64`, `macos/arm64` e `macos/amd64`, com todos os módulos de `@std` (veja [Alvos e modos de otimização](reference/targets.md) para saber o que muda em cada sistema). WebAssembly ainda não está disponível.
 
 ## Para agentes de IA
 

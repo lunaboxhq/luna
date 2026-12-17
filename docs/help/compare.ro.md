@@ -35,8 +35,8 @@ Alege Go când un program are nevoie de tipuri statice sau când vrei un ecosist
 
 Folosește altă unealtă când este adevărat unul dintre acestea:
 
-- Ai nevoie de un binar pentru Windows, macOS sau WebAssembly. Luna nu le compilează încă.
-- Ai nevoie de o versiune lansată stabilă. Luna este pre-alpha, iar comenzile și rezultatele ei se pot schimba.
+- Ai nevoie de un binar pentru WebAssembly. Luna nu compilează unul încă.
+- Ai nevoie de o versiune stabilă. Luna este în beta, iar comenzile și ieșirea ei se pot schimba încă înainte de 1.0.
 - Ai nevoie de o bibliotecă ce există doar cu LuaJIT.
 
 ## Vezi și

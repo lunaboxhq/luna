@@ -16,22 +16,21 @@ Un projet est un dossier qui contient un fichier `Luna.toml`. Luna trouve le pro
    ```
 
    ```text
-   created project "hello" in hello
-     Luna.toml
-     README.md
-     .gitignore
-     .editorconfig
-     .luarc.json
-     src/main.lua
-     src/greet.lua
-     tests/greet_test.lua
-     .git/  (an empty git repository)
+   ❯ luna init  hello
+     ✓ Luna.toml
+     ✓ README.md
+     ✓ .gitignore
+     ✓ .editorconfig
+     ✓ .luarc.json
+     ✓ src/main.lua
+     ✓ src/greet.lua
+     ✓ tests/greet_test.lua
+     ✓ .git        an empty git repository
 
-   next steps:
-     cd hello
-     luna run
-     luna test
-     luna build
+   ● hello is ready
+       cd hello && luna run   run it
+       luna test              test it
+       luna build             make a binary
    ```
 
    `luna init` n'écrase jamais un fichier. Voici les fichiers qu'il écrit :
@@ -74,18 +73,20 @@ Un projet est un dossier qui contient un fichier `Luna.toml`. Luna trouve le pro
    ```
 
    ```text
+   ❯ luna test  hello · 2 files
    tests/greet_test.lua (0.18 s)
      ✓ greets by name
 
    src/greet.lua (0.18 s)
      ✓ doc: greet.hello (block 1)
 
-   2 test(s) in 2 file(s): 2 passed, 0 failed (0.2 s)
+   ● 2 test(s) in 2 file(s): 2 passed, 0 failed (0.2 s)
    ```
 
    Cassez maintenant le test exprès. Dans `tests/greet_test.lua`, remplacez `"Hello, Luna!"` par `"Hello, Lua!"`, puis relancez `luna test` :
 
    ```text
+   ❯ luna test  hello · 2 files
    tests/greet_test.lua (0.26 s)
      ✗ greets by name
          tests/greet_test.lua:5: expected "Hello, Lua!", got "Hello, Luna!"
@@ -98,7 +99,7 @@ Un projet est un dossier qui contient un fichier `Luna.toml`. Luna trouve le pro
          tests/greet_test.lua:5: expected "Hello, Lua!", got "Hello, Luna!"
      = note: `luna --explain E0801`
 
-   2 test(s) in 2 file(s): 1 passed, 1 failed (0.3 s)
+   ● 2 test(s) in 2 file(s): 1 passed, 1 failed (0.3 s)
    ```
 
    L'échec donne le nom du fichier et la ligne. Remettez le texte `"Hello, Luna!"`, et le test passe de nouveau.
@@ -112,10 +113,10 @@ Un projet est un dossier qui contient un fichier `Luna.toml`. Luna trouve le pro
    ```text
    ❯ luna build  hello 0.1.0 · speed · linux/amd64
      ✓ resolve     lua: src/main.lua + 1 module
-     ✓ compile     3 objects
-     ✓ link        266 KB
+     ✓ compile     1 object
+     ✓ link        276 KB
    ● built hello 0.1.0 in 4.1 s
-     dist/hello   266 KB
+     dist/hello   276 KB
    ```
 
    Sur un terminal, `luna build` dessine une ligne vivante en bas (une lune qui se remplit, une barre, le pourcentage et l'étape en cours) et garde au-dessus chaque étape terminée. Dans un tube, en CI ou avec `NO_COLOR`, il n'y a pas de ligne vivante : les étapes sont des lignes simples. `-q` n'affiche que les erreurs.
@@ -139,10 +140,10 @@ Un projet est un dossier qui contient un fichier `Luna.toml`. Luna trouve le pro
    ```text
    ❯ luna build  hello 0.1.0 · speed · linux/arm64
      ✓ resolve     lua: src/main.lua + 1 module
-     ✓ compile     3 objects
-     ✓ link        270 KB
+     ✓ compile     1 object
+     ✓ link        276 KB
    ● built hello 0.1.0 in 0.3 s
-     dist/hello-arm64   270 KB
+     dist/hello-arm64   276 KB
    ```
 
    La première compilation pour une cible prend quelques secondes. Luna compile le runtime Lua pour cette cible une seule fois, et le garde dans un cache. L'en-tête ELF du fichier nomme le processeur :

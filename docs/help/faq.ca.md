@@ -19,19 +19,19 @@ No. Luna conté Clang, LLVM i LLD. Mai no executa una eina del teu sistema. `lun
 
 ## Puc descarregar una versió publicada?
 
-Sí. Cada versió té un arxiu per sistema, i un instal·lador. [Instal·la luna](../start/install.md) els té. També pots compilar luna a partir del codi font amb `luna task all`, tal com descriu el README del repositori.
+Sí. Cada versió publicada a la [pàgina de versions](https://github.com/wux4an/luna/releases) té un arxiu per sistema, i els instal·ladors `https://lunabox.org/install.sh` i `https://lunabox.org/install.ps1` en descarreguen un; [Instal·la luna](../start/install.md) els descriu. També pots compilar luna des del codi font amb `luna task all`, tal com descriu el README del repositori.
 
-## Per a quins sistemes pot compilar luna?
+## En quins sistemes funciona luna, i per a quins pot compilar?
 
-Luna compila binaris de Linux que usen la biblioteca de C musl, per a `linux/amd64`, `linux/arm64` i `linux/rv64`. Windows, macOS i WebAssembly estan previstos, però no disponibles. Vegeu [Objectius i modes d'optimització](../reference/targets.md).
+La pròpia luna funciona a Linux (amd64, arm64 i riscv64), macOS (silici d'Apple i Intel) i Windows (amd64, Windows 10 versió 1903 o posterior). Des de qualsevol d'ells, `luna build` fa executables estàtics per a `linux/amd64`, `linux/arm64`, `linux/rv64` (amb la biblioteca de C musl), `windows/amd64`, `macos/arm64` i `macos/amd64`. WebAssembly encara no està disponible. Vegeu [Objectius i modes d'optimització](../reference/targets.md).
 
 ## Quant ocupa un binari?
 
-Un programa que crida `print` ocupa 271,672 bytes amb el `-O speed` per defecte, uns 265 KiB. Aquesta versió de luna ho ha mesurat a `linux/amd64`. Amb `-O size` ocupa uns 230 KiB. Vegeu [Fer un binari més petit](../guides/size.md).
+Un programa que crida `print` ocupa 282,008 bytes amb el `-O speed` per defecte, uns 275 KiB. Aquesta versió de luna ho ha mesurat a `linux/amd64`. Amb `-O size` ocupa uns 239 KiB. Vegeu [Fer un binari més petit](../guides/size.md).
 
 ## És estable luna?
 
-No. Luna és pre-alpha. Les ordres, les opcions i la sortida poden canviar d'una versió a una altra. Les funcions que el README marca com a fetes funcionen i tenen proves.
+Encara no. Luna està en beta: la versió actual és Lucero (0.2.3), la primera beta. Les funcions que el README marca com a fetes funcionen i tenen proves, però les ordres, les opcions, la sortida i `@std` encara poden canviar abans de la 1.0.
 
 ## Executa luna el meu codi de Lua 5.1?
 
@@ -39,7 +39,7 @@ Sí. Luna executa Lua 5.1.5, de manera que el codi escrit per a Lua 5.1 s'execut
 
 ## Té luna un gestor de paquets?
 
-No. `luna add` i `luna tidy` encara no estan implementats. Els mòduls propis d'un projecte són fitxers Lua del projecte. La biblioteca estàndard, @std, ja és integrada.
+Luna gestiona les biblioteques del teu projecte, i no té un registre propi. `luna add github.com/owner/repo` afegeix un repositori git com a dependència: escriu `[dependencies]` a `Luna.toml`, fixa els fitxers exactes a `Luna.lock` i els descarrega. `luna tidy` deixa tots dos fitxers fidels al codi. Vegeu [Fer servir biblioteques d'altres](../guides/dependencies.md). Els mòduls propis d'un projecte són fitxers Lua del projecte, i la biblioteca estàndard, @std, ve integrada.
 
 ## On guarda luna la memòria cau?
 

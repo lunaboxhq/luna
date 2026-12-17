@@ -16,22 +16,21 @@ Un proiect este un director cu un fișier `Luna.toml`. Luna găsește proiectul 
    ```
 
    ```text
-   created project "hello" in hello
-     Luna.toml
-     README.md
-     .gitignore
-     .editorconfig
-     .luarc.json
-     src/main.lua
-     src/greet.lua
-     tests/greet_test.lua
-     .git/  (an empty git repository)
+   ❯ luna init  hello
+     ✓ Luna.toml
+     ✓ README.md
+     ✓ .gitignore
+     ✓ .editorconfig
+     ✓ .luarc.json
+     ✓ src/main.lua
+     ✓ src/greet.lua
+     ✓ tests/greet_test.lua
+     ✓ .git        an empty git repository
 
-   next steps:
-     cd hello
-     luna run
-     luna test
-     luna build
+   ● hello is ready
+       cd hello && luna run   run it
+       luna test              test it
+       luna build             make a binary
    ```
 
    `luna init` nu suprascrie niciodată un fișier. Acestea sunt fișierele pe care le scrie:
@@ -74,18 +73,20 @@ Un proiect este un director cu un fișier `Luna.toml`. Luna găsește proiectul 
    ```
 
    ```text
+   ❯ luna test  hello · 2 files
    tests/greet_test.lua (0.18 s)
      ✓ greets by name
 
    src/greet.lua (0.18 s)
      ✓ doc: greet.hello (block 1)
 
-   2 test(s) in 2 file(s): 2 passed, 0 failed (0.2 s)
+   ● 2 test(s) in 2 file(s): 2 passed, 0 failed (0.2 s)
    ```
 
    Acum strici testul intenționat. În `tests/greet_test.lua`, schimbă `"Hello, Luna!"` în `"Hello, Lua!"`, apoi rulează din nou `luna test`:
 
    ```text
+   ❯ luna test  hello · 2 files
    tests/greet_test.lua (0.26 s)
      ✗ greets by name
          tests/greet_test.lua:5: expected "Hello, Lua!", got "Hello, Luna!"
@@ -98,7 +99,7 @@ Un proiect este un director cu un fișier `Luna.toml`. Luna găsește proiectul 
          tests/greet_test.lua:5: expected "Hello, Lua!", got "Hello, Luna!"
      = note: `luna --explain E0801`
 
-   2 test(s) in 2 file(s): 1 passed, 1 failed (0.3 s)
+   ● 2 test(s) in 2 file(s): 1 passed, 1 failed (0.3 s)
    ```
 
    Eșecul numește fișierul și linia. Pune textul la loc, la `"Hello, Luna!"`, și testul trece din nou.
@@ -112,10 +113,10 @@ Un proiect este un director cu un fișier `Luna.toml`. Luna găsește proiectul 
    ```text
    ❯ luna build  hello 0.1.0 · speed · linux/amd64
      ✓ resolve     lua: src/main.lua + 1 module
-     ✓ compile     3 objects
-     ✓ link        266 KB
+     ✓ compile     1 object
+     ✓ link        276 KB
    ● built hello 0.1.0 in 4.1 s
-     dist/hello   266 KB
+     dist/hello   276 KB
    ```
 
    Pe un terminal, `luna build` desenează jos o linie vie (o lună care se umple, o bară, procentul și pasul care rulează) și păstrează deasupra fiecare pas încheiat. Într-un pipe, în CI sau cu `NO_COLOR` nu există linie vie: pașii sunt linii simple. `-q` arată doar erorile.
@@ -139,10 +140,10 @@ Un proiect este un director cu un fișier `Luna.toml`. Luna găsește proiectul 
    ```text
    ❯ luna build  hello 0.1.0 · speed · linux/arm64
      ✓ resolve     lua: src/main.lua + 1 module
-     ✓ compile     3 objects
-     ✓ link        270 KB
+     ✓ compile     1 object
+     ✓ link        276 KB
    ● built hello 0.1.0 in 0.3 s
-     dist/hello-arm64   270 KB
+     dist/hello-arm64   276 KB
    ```
 
    Prima compilare pentru o țintă durează câteva secunde. Luna compilează runtime-ul Lua pentru acea țintă o singură dată și îl păstrează într-un cache. Antetul ELF al fișierului numește procesorul:

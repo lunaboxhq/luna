@@ -44,9 +44,9 @@ The binary holds the Lua VM and only the standard modules that the program uses.
 
 ## Status
 
-Luna is in beta. The features listed as done work and have tests, but expect breaking changes. The current release is Lucero (0.2.0): [install it or build luna from source](start/install.md).
+Luna is in beta. The features listed as done work and have tests, but expect breaking changes. The current release is Lucero (0.2.3), the first beta: [install it or build luna from source](start/install.md).
 
-Luna runs on x86_64 Linux. It builds programs for `linux/amd64`, `linux/arm64` and `linux/rv64`. Windows (`windows/amd64`) and macOS (`macos/arm64`, `macos/amd64`) programs are built too, with fewer `@std` modules for now (see [Targets](reference/targets.md)). WebAssembly is planned.
+Luna runs on Linux (amd64, arm64 and riscv64), macOS (Apple silicon and Intel) and Windows (amd64). From any of them it builds programs for `linux/amd64`, `linux/arm64`, `linux/rv64`, `windows/amd64`, `macos/arm64` and `macos/amd64`, with every `@std` module (see [Targets](reference/targets.md) for what differs per system). WebAssembly is not available yet.
 
 ## For AI agents
 
