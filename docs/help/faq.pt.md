@@ -19,7 +19,7 @@ Não. O luna contém Clang, LLVM e LLD. Ele nunca executa uma ferramenta do seu 
 
 ## Posso baixar uma versão publicada?
 
-Sim. Cada release na [página de releases](https://github.com/wux4an/luna/releases) tem um arquivo por sistema, e os instaladores `https://lunabox.org/install.sh` e `https://lunabox.org/install.ps1` baixam um deles; [Instale o luna](../start/install.md) os descreve. Você também pode compilar o luna a partir do código-fonte com `luna task all`, como descreve o README do repositório.
+Sim. Cada release na [página de releases](https://github.com/lunaboxhq/luna/releases) tem um arquivo por sistema, e os instaladores `https://lunabox.org/install.sh` e `https://lunabox.org/install.ps1` baixam um deles; [Instale o luna](../start/install.md) os descreve. Você também pode compilar o luna a partir do código-fonte com `luna task all`, como descreve o README do repositório.
 
 ## Em quais sistemas o luna roda, e para quais ele consegue gerar?
 

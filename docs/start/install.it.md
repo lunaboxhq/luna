@@ -66,15 +66,15 @@ Ogni versione ha due archivi per sistema, e `SHA256SUMS` con le loro somme di co
 | macOS | `luna-0.2.3-macos-arm64.tar.gz`, `luna-0.2.3-macos-amd64.tar.gz` |
 | Windows | `luna-0.2.3-windows-amd64.zip` |
 
-Sono nella [pagina delle versioni](https://github.com/wux4an/luna/releases/tag/v0.2.3). Ciascuno contiene una sola directory con `luna` (`luna.exe` su Windows), la sua `lib/` (i bundle dei target del compilatore, `@std`, il server di linguaggio e la documentazione di luna, che `luna --tour` serve) e la `LICENSE`.
+Sono nella [pagina delle versioni](https://github.com/lunaboxhq/luna/releases/tag/v0.2.3). Ciascuno contiene una sola directory con `luna` (`luna.exe` su Windows), la sua `lib/` (i bundle dei target del compilatore, `@std`, il server di linguaggio e la documentazione di luna, che `luna --tour` serve) e la `LICENSE`.
 
 L'archivio qui sopra è quello da scaricare. Lo stesso nome con `-selfhost` prima dell'estensione (`luna-0.2.3-linux-amd64-selfhost.tar.gz`) contiene gli stessi file più `lib/luna/host/`, il backend con cui luna è collegato. Nulla di ciò che esegui legge quella directory, e pesa più della metà, quindi ti serve quell'archivio solo per [compilare luna stesso](#compilare-dal-codice-sorgente) da una versione senza accesso alla rete. Gli installer prendono il primo archivio.
 
 1. Scarica l'archivio della tua macchina e il file con le somme di controllo. Cambia qui sotto il nome dell'archivio con quello tuo.
 
    ```sh
-   curl -LO https://github.com/wux4an/luna/releases/download/v0.2.3/luna-0.2.3-linux-amd64.tar.gz
-   curl -LO https://github.com/wux4an/luna/releases/download/v0.2.3/SHA256SUMS
+   curl -LO https://github.com/lunaboxhq/luna/releases/download/v0.2.3/luna-0.2.3-linux-amd64.tar.gz
+   curl -LO https://github.com/lunaboxhq/luna/releases/download/v0.2.3/SHA256SUMS
    ```
 
 2. Verifica l'archivio con le somme di controllo. Il comando stampa `OK` per esso. Su macOS, usa `shasum -a 256` al posto di `sha256sum`.
@@ -99,8 +99,8 @@ L'archivio qui sopra è quello da scaricare. Lo stesso nome con `-selfhost` prim
 Su Windows, in PowerShell, i passaggi sono questi. Confronta l'hash che stampa `Get-FileHash` con la riga dell'archivio in `SHA256SUMS`:
 
 ```powershell
-Invoke-WebRequest https://github.com/wux4an/luna/releases/download/v0.2.3/luna-0.2.3-windows-amd64.zip -OutFile luna-0.2.3-windows-amd64.zip
-Invoke-WebRequest https://github.com/wux4an/luna/releases/download/v0.2.3/SHA256SUMS -OutFile SHA256SUMS
+Invoke-WebRequest https://github.com/lunaboxhq/luna/releases/download/v0.2.3/luna-0.2.3-windows-amd64.zip -OutFile luna-0.2.3-windows-amd64.zip
+Invoke-WebRequest https://github.com/lunaboxhq/luna/releases/download/v0.2.3/SHA256SUMS -OutFile SHA256SUMS
 Get-FileHash luna-0.2.3-windows-amd64.zip -Algorithm SHA256
 Expand-Archive luna-0.2.3-windows-amd64.zip -DestinationPath .
 $env:Path = "$PWD\luna-0.2.3-windows-amd64;$env:Path"
@@ -123,7 +123,7 @@ Ti serve un solo programma: un luna. Va bene qualsiasi versione pubblicata (inst
 1. Clona il repository ed entraci.
 
    ```sh
-   git clone https://github.com/wux4an/luna
+   git clone https://github.com/lunaboxhq/luna
    cd luna
    ```
 

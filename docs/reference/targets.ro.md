@@ -33,7 +33,7 @@ Programele se comportă la fel peste tot, în afară de ce nu are sistemul însu
 - **Linux pe riscv64** nu are bibliotecă de rulare pentru stivă sigură.
 - **C++** (`luna c++`) nu este disponibil încă pentru țintele Windows și macOS: nu au bundle cu libc++. C este disponibil.
 
-Aceste limite țin de sistemul țintă. Sunt listate în notele [versiunii 0.2.0](https://github.com/wux4an/luna/releases/tag/v0.2.0).
+Aceste limite țin de sistemul țintă. Sunt listate în notele [versiunii 0.2.0](https://github.com/lunaboxhq/luna/releases/tag/v0.2.0).
 
 ## Ținte pe care luna le refuză
 

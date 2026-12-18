@@ -33,7 +33,7 @@ Los programas se comportan igual en todas partes, salvo por lo que el propio sis
 - **Linux en riscv64** no tiene runtime de safe-stack.
 - **C++** (`luna c++`) todavía no está disponible para los targets de Windows y macOS: no tienen bundle de libc++. C sí.
 
-Estos límites pertenecen al sistema del target. Están listados en las notas de [la versión 0.2.0](https://github.com/wux4an/luna/releases/tag/v0.2.0).
+Estos límites pertenecen al sistema del target. Están listados en las notas de [la versión 0.2.0](https://github.com/lunaboxhq/luna/releases/tag/v0.2.0).
 
 ## Targets que luna rechaza
 

@@ -66,15 +66,15 @@ Chaque version contient deux archives par système, ainsi qu'un `SHA256SUMS` ave
 | macOS | `luna-0.2.3-macos-arm64.tar.gz`, `luna-0.2.3-macos-amd64.tar.gz` |
 | Windows | `luna-0.2.3-windows-amd64.zip` |
 
-Elles sont sur la [page des versions](https://github.com/wux4an/luna/releases/tag/v0.2.3). Chacune contient un seul répertoire avec `luna` (`luna.exe` sous Windows), son `lib/` (les bundles de cibles du compilateur, `@std`, le serveur de langage et la documentation de luna, que sert `luna --tour`) et le `LICENSE`.
+Elles sont sur la [page des versions](https://github.com/lunaboxhq/luna/releases/tag/v0.2.3). Chacune contient un seul répertoire avec `luna` (`luna.exe` sous Windows), son `lib/` (les bundles de cibles du compilateur, `@std`, le serveur de langage et la documentation de luna, que sert `luna --tour`) et le `LICENSE`.
 
 L'archive ci-dessus est celle à télécharger. Le même nom avec `-selfhost` avant l'extension (`luna-0.2.3-linux-amd64-selfhost.tar.gz`) contient les mêmes fichiers plus `lib/luna/host/`, le backend auquel luna est lié. Rien de ce que vous lancez ne lit ce dossier, et il représente plus de la moitié de la taille : vous n'avez donc besoin de cette archive que pour [compiler luna vous-même](#compiler-depuis-les-sources) à partir d'une version, sans réseau. Les installateurs prennent la première archive.
 
 1. Téléchargez l'archive de votre machine et le fichier des sommes de contrôle. Remplacez le nom de l'archive ci-dessous par celui de la vôtre.
 
    ```sh
-   curl -LO https://github.com/wux4an/luna/releases/download/v0.2.3/luna-0.2.3-linux-amd64.tar.gz
-   curl -LO https://github.com/wux4an/luna/releases/download/v0.2.3/SHA256SUMS
+   curl -LO https://github.com/lunaboxhq/luna/releases/download/v0.2.3/luna-0.2.3-linux-amd64.tar.gz
+   curl -LO https://github.com/lunaboxhq/luna/releases/download/v0.2.3/SHA256SUMS
    ```
 
 2. Vérifiez l'archive avec les sommes de contrôle. La commande affiche `OK` pour elle. Sous macOS, utilisez `shasum -a 256` à la place de `sha256sum`.
@@ -99,8 +99,8 @@ L'archive ci-dessus est celle à télécharger. Le même nom avec `-selfhost` av
 Sous Windows, dans PowerShell, les mêmes étapes sont celles-ci. Comparez le hash qu'affiche `Get-FileHash` avec la ligne de l'archive dans `SHA256SUMS` :
 
 ```powershell
-Invoke-WebRequest https://github.com/wux4an/luna/releases/download/v0.2.3/luna-0.2.3-windows-amd64.zip -OutFile luna-0.2.3-windows-amd64.zip
-Invoke-WebRequest https://github.com/wux4an/luna/releases/download/v0.2.3/SHA256SUMS -OutFile SHA256SUMS
+Invoke-WebRequest https://github.com/lunaboxhq/luna/releases/download/v0.2.3/luna-0.2.3-windows-amd64.zip -OutFile luna-0.2.3-windows-amd64.zip
+Invoke-WebRequest https://github.com/lunaboxhq/luna/releases/download/v0.2.3/SHA256SUMS -OutFile SHA256SUMS
 Get-FileHash luna-0.2.3-windows-amd64.zip -Algorithm SHA256
 Expand-Archive luna-0.2.3-windows-amd64.zip -DestinationPath .
 $env:Path = "$PWD\luna-0.2.3-windows-amd64;$env:Path"
@@ -123,7 +123,7 @@ Il vous faut un seul programme : un luna. N'importe quelle version publiée conv
 1. Clonez le dépôt et entrez dedans.
 
    ```sh
-   git clone https://github.com/wux4an/luna
+   git clone https://github.com/lunaboxhq/luna
    cd luna
    ```
 

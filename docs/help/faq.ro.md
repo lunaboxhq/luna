@@ -19,7 +19,7 @@ Nu. Luna conține Clang, LLVM și LLD. Nu rulează niciodată o unealtă din sis
 
 ## Pot descărca o versiune lansată?
 
-Da. Fiecare versiune lansată de pe [pagina cu versiuni](https://github.com/wux4an/luna/releases) are o arhivă pentru fiecare sistem, iar instalatoarele `https://lunabox.org/install.sh` și `https://lunabox.org/install.ps1` descarcă una; [Instalează luna](../start/install.md) le are. Poți și să compilezi luna din sursă cu `luna task all`, cum descrie README-ul depozitului.
+Da. Fiecare versiune lansată de pe [pagina cu versiuni](https://github.com/lunaboxhq/luna/releases) are o arhivă pentru fiecare sistem, iar instalatoarele `https://lunabox.org/install.sh` și `https://lunabox.org/install.ps1` descarcă una; [Instalează luna](../start/install.md) le are. Poți și să compilezi luna din sursă cu `luna task all`, cum descrie README-ul depozitului.
 
 ## Pe ce sisteme rulează luna și pentru care poate compila?
 

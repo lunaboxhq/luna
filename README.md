@@ -73,14 +73,14 @@ luna 0.2.3 Lucero (<commit>)
 
 ### An archive, by hand
 
-Each release on the [releases page](https://github.com/wux4an/luna/releases/tag/v0.2.3)
+Each release on the [releases page](https://github.com/lunaboxhq/luna/releases/tag/v0.2.3)
 has two archives per system and `SHA256SUMS`; this is the default one: `luna-0.2.3-linux-{amd64,arm64,rv64}.tar.gz`,
 `luna-0.2.3-macos-{arm64,amd64}.tar.gz` and `luna-0.2.3-windows-amd64.zip`. Download
 yours and the checksums, verify, unpack, and put the directory on your `PATH`:
 
 ```sh
-curl -LO https://github.com/wux4an/luna/releases/download/v0.2.3/luna-0.2.3-linux-amd64.tar.gz
-curl -LO https://github.com/wux4an/luna/releases/download/v0.2.3/SHA256SUMS
+curl -LO https://github.com/lunaboxhq/luna/releases/download/v0.2.3/luna-0.2.3-linux-amd64.tar.gz
+curl -LO https://github.com/lunaboxhq/luna/releases/download/v0.2.3/SHA256SUMS
 sha256sum --check --ignore-missing SHA256SUMS   # on macOS: shasum -a 256 --check --ignore-missing SHA256SUMS
 tar -xzf luna-0.2.3-linux-amd64.tar.gz
 export PATH="$PWD/luna-0.2.3-linux-amd64:$PATH"
@@ -369,7 +369,7 @@ luna is built by luna. The only host requirement is a luna release (the seed's w
 in); nothing else, no other build tool and no compiler from your system.
 
 ```sh
-git clone https://github.com/wux4an/luna
+git clone https://github.com/lunaboxhq/luna
 cd luna
 luna task all             # ./luna (the first build takes a long time)
 luna task smoke           # the tests the changes reach (every test: luna task smoke -- all)
